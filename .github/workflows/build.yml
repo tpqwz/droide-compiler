@@ -1,0 +1,39 @@
+name: Build the compiler
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the version
+        shell: bash
+        run: |
+          set -euo pipefail
+          ver=$(tr -d '[:space:]' < VERSION)
+          test -n "$ver"
+          grep -q "^version = \"$ver\"$" Cargo.toml
+
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Compile
+        run: cargo build --release --locked
