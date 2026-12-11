@@ -28,6 +28,10 @@ jobs:
           ver=$(tr -d '[:space:]' < VERSION)
           test -n "$ver"
           grep -q "^version = \"$ver\"$" Cargo.toml
+          if [ "${GITHUB_REF_TYPE:-}" = "tag" ] && [ "$GITHUB_REF" != "refs/tags/v$ver" ]; then
+            echo "tag $GITHUB_REF does not match VERSION $ver"
+            exit 1
+          fi
 
       - uses: dtolnay/rust-toolchain@master
         with:
@@ -65,3 +69,31 @@ jobs:
         with:
           name: ${{ env.archive }}
           path: ${{ env.archive }}
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ver=${GITHUB_REF_NAME#v}
+          printf -v notes '%s\n\n%s\n%s\n' \
+            "Alpha release of the Droide compiler ${ver}." \
+            "Each archive contains the compiler executable droide." \
+            "droide build writes a signed APK and calls openssl on the machine where it runs."
+          gh release create "$GITHUB_REF_NAME" dist/*.zip \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Droide compiler $ver" \
+            --prerelease \
+            --notes "$notes"
