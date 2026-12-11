@@ -1,6 +1,6 @@
 # Droide compiler
 
-Version 0.1.0-alpha.1. This is the headless compiler, split out of the Droide studio so it can be built and changed on its own. It has no window. `droide build` writes a signed APK. Signing calls `openssl` on this machine.
+Version 0.1.0-alpha.1. This is the headless compiler, split out of the Droide studio so it can be built and changed on its own. It has no window. `droide build` writes a signed APK. Signing uses a debug key in `~/.local/share/droide/` and does not call another program.
 
 The license is [MIT](LICENSE).
 

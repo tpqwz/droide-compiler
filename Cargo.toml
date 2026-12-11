@@ -6,6 +6,10 @@ description = "Headless Droide compiler: forms to DEX, a manifest, and a signed 
 
 [dependencies]
 flate2 = "1"
+pem-rfc7468 = { version = "0.7", features = ["std"] }
+rand = "0.8"
+rcgen = "0.13"
+rsa = { version = "0.9", features = ["sha2", "pem"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha1 = "0.10"

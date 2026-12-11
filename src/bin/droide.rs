@@ -18,7 +18,7 @@ droide ",
   droide analyze PATH [--json] typecheck and print the explorer index
   droide new PATH --name NAME --package PKG [--title TITLE]
 
-Headless compiler. Signing calls openssl on this machine.
+Headless compiler. Signing uses a debug key on this machine.
 "
 );
 

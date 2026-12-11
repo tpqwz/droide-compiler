@@ -91,7 +91,7 @@ jobs:
           printf -v notes '%s\n\n%s\n%s\n' \
             "Alpha release of the Droide compiler ${ver}." \
             "Each archive contains the compiler executable droide." \
-            "droide build writes a signed APK and calls openssl on the machine where it runs."
+            "droide build writes a signed APK with a debug key stored on the machine where it runs."
           gh release create "$GITHUB_REF_NAME" dist/*.zip \
             --repo "$GITHUB_REPOSITORY" \
             --title "Droide compiler $ver" \

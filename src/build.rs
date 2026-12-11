@@ -758,6 +758,21 @@ mod tests {
         let bytes = fs::read(result.apk.expect("apk")).unwrap();
         assert!(bytes.starts_with(b"PK"));
         assert!(bytes.windows(16).any(|window| window == b"APK Sig Block 42"));
+        let at = bytes.len() / 2;
+        let mut bad = bytes;
+        bad[at] ^= 0xff;
+        let bad_path = dst.join("build/tampered.apk");
+        fs::write(&bad_path, &bad).unwrap();
+        if let Some(signer) = tool("apksigner") {
+            let status = Command::new(signer)
+                .args(["verify", "--min-sdk-version", "24"])
+                .arg(&bad_path)
+                .stdout(Stdio::null())
+                .stderr(Stdio::null())
+                .status()
+                .unwrap();
+            assert!(!status.success(), "a changed byte still verified");
+        }
         let _ = fs::remove_dir_all(&dst);
     }
 
@@ -2518,8 +2533,10 @@ end;
         let listing = compiled.dex.listing.join("\n");
         let create = method_body(&listing, "onCreate(");
         let frame = create.split("FrameLayout$LayoutParams").next().unwrap();
-        assert!(frame.contains("#360"), "{frame}");
+        // Outside the journal, the root is as wide as the window. 360 is the design width.
+        assert!(frame.contains("#-1"), "{frame}");
         assert!(frame.contains("#640"), "{frame}");
+        assert!(!frame.contains("#360"), "{frame}");
         assert!(!frame.contains("#900"), "{frame}");
         assert!(create.contains("#900"));
         assert!(create.contains("Landroid/widget/LinearLayout;"));

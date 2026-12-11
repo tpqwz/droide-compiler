@@ -4,10 +4,16 @@ use std::env;
 use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
 
 use flate2::write::DeflateEncoder;
 use flate2::Compression;
+use rand::rngs::OsRng;
+use rcgen::{CertificateParams, DistinguishedName, DnType, KeyPair, PKCS_RSA_SHA256};
+use rsa::pkcs1::DecodeRsaPrivateKey;
+use rsa::pkcs1v15::SigningKey;
+use rsa::pkcs8::{DecodePrivateKey, EncodePrivateKey, EncodePublicKey, LineEnding};
+use rsa::signature::{SignatureEncoding, Signer};
+use rsa::RsaPrivateKey;
 use sha2::{Digest, Sha256};
 
 use crate::error::CompileError;
@@ -68,61 +74,100 @@ fn push_u64(out: &mut Vec<u8>, value: u64) {
     out.extend_from_slice(&value.to_le_bytes());
 }
 
-fn run_openssl(mut cmd: Command, input: Option<&[u8]>) -> Result<Vec<u8>, CompileError> {
-    cmd.stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped());
-    let mut child = cmd
-        .spawn()
-        .map_err(|err| CompileError::bare(err.to_string()))?;
-    if let Some(data) = input {
-        if let Some(mut stdin) = child.stdin.take() {
-            let _ = stdin.write_all(data);
-        }
-    } else {
-        drop(child.stdin.take());
-    }
-    let output = child
-        .wait_with_output()
-        .map_err(|err| CompileError::bare(err.to_string()))?;
-    if !output.status.success() {
-        let message = String::from_utf8_lossy(&output.stderr);
-        let message = message.trim();
-        if message.is_empty() {
-            return Err(CompileError::bare("openssl failed"));
-        }
-        return Err(CompileError::bare(message.to_string()));
-    }
-    Ok(output.stdout)
+fn home_dir() -> Result<PathBuf, CompileError> {
+    env::var_os("HOME")
+        .or_else(|| env::var_os("USERPROFILE"))
+        .map(PathBuf::from)
+        .ok_or_else(|| CompileError::bare("HOME is not set"))
 }
 
-fn debug_key() -> Result<(PathBuf, Vec<u8>, Vec<u8>), CompileError> {
-    let home = env::var_os("HOME").ok_or_else(|| CompileError::bare("HOME is not set"))?;
-    let dir = PathBuf::from(home).join(".local/share/droide");
-    fs::create_dir_all(&dir).map_err(|err| CompileError::bare(err.to_string()))?;
-    let key = dir.join("debug.key.pem");
-    let cert = dir.join("debug.crt.pem");
-    if !key.exists() || !cert.exists() {
-        let mut cmd = Command::new("openssl");
-        cmd.args(["req", "-newkey", "rsa:2048", "-keyout"])
-            .arg(&key)
-            .args(["-x509", "-days", "3650", "-nodes", "-out"])
-            .arg(&cert)
-            .args(["-subj", "/CN=Droide Debug"]);
-        run_openssl(cmd, None)?;
+fn write_mode(path: &Path, bytes: &[u8], mode: u32) -> Result<(), CompileError> {
+    let mut options = fs::OpenOptions::new();
+    options.write(true).create(true).truncate(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        options.mode(mode);
     }
-    let mut public_cmd = Command::new("openssl");
-    public_cmd
-        .args(["pkey", "-in"])
-        .arg(&key)
-        .args(["-pubout", "-outform", "DER"]);
-    let public = run_openssl(public_cmd, None)?;
-    let mut cert_cmd = Command::new("openssl");
-    cert_cmd
-        .args(["x509", "-in"])
-        .arg(&cert)
-        .args(["-outform", "DER"]);
-    let certificate = run_openssl(cert_cmd, None)?;
+    let _ = mode;
+    let mut file = options
+        .open(path)
+        .map_err(|err| CompileError::bare(err.to_string()))?;
+    file.write_all(bytes)
+        .map_err(|err| CompileError::bare(err.to_string()))
+}
+
+fn load_private(pem: &str) -> Result<RsaPrivateKey, CompileError> {
+    if pem.contains("BEGIN RSA PRIVATE KEY") {
+        RsaPrivateKey::from_pkcs1_pem(pem).map_err(|err| CompileError::bare(err.to_string()))
+    } else {
+        RsaPrivateKey::from_pkcs8_pem(pem).map_err(|err| CompileError::bare(err.to_string()))
+    }
+}
+
+fn load_cert_der(pem: &str) -> Result<Vec<u8>, CompileError> {
+    let (label, der) = pem_rfc7468::decode_vec(pem.as_bytes())
+        .map_err(|err| CompileError::bare(err.to_string()))?;
+    if label != "CERTIFICATE" {
+        return Err(CompileError::bare("debug certificate is not a certificate"));
+    }
+    Ok(der)
+}
+
+fn create_debug_material(key_path: &Path, cert_path: &Path) -> Result<(), CompileError> {
+    let key = RsaPrivateKey::new(&mut OsRng, 2048)
+        .map_err(|err| CompileError::bare(err.to_string()))?;
+    let pem = key
+        .to_pkcs8_pem(LineEnding::LF)
+        .map_err(|err| CompileError::bare(err.to_string()))?;
+    write_mode(key_path, pem.as_bytes(), 0o600)?;
+    let pair = KeyPair::from_pkcs8_pem_and_sign_algo(pem.as_str(), &PKCS_RSA_SHA256)
+        .map_err(|err| CompileError::bare(err.to_string()))?;
+    let mut name = DistinguishedName::new();
+    name.push(DnType::CommonName, "Droide Debug");
+    let mut params = CertificateParams::default();
+    params.distinguished_name = name;
+    let cert = params
+        .self_signed(&pair)
+        .map_err(|err| CompileError::bare(err.to_string()))?;
+    write_mode(cert_path, cert.pem().as_bytes(), 0o644)
+}
+
+fn debug_key() -> Result<(RsaPrivateKey, Vec<u8>, Vec<u8>), CompileError> {
+    let dir = home_dir()?.join(".local/share/droide");
+    fs::create_dir_all(&dir).map_err(|err| CompileError::bare(err.to_string()))?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        fs::set_permissions(&dir, fs::Permissions::from_mode(0o700))
+            .map_err(|err| CompileError::bare(err.to_string()))?;
+    }
+    let key_path = dir.join("debug.key.pem");
+    let cert_path = dir.join("debug.crt.pem");
+    if !key_path.is_file() || !cert_path.is_file() {
+        create_debug_material(&key_path, &cert_path)?;
+    }
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        fs::set_permissions(&key_path, fs::Permissions::from_mode(0o600))
+            .map_err(|err| CompileError::bare(err.to_string()))?;
+    }
+    let key_pem = fs::read_to_string(&key_path).map_err(|err| CompileError::bare(err.to_string()))?;
+    let cert_pem = fs::read_to_string(&cert_path).map_err(|err| CompileError::bare(err.to_string()))?;
+    let key = load_private(&key_pem)?;
+    let certificate = load_cert_der(&cert_pem)?;
+    let public = key
+        .to_public_key()
+        .to_public_key_der()
+        .map_err(|err| CompileError::bare(err.to_string()))?
+        .as_bytes()
+        .to_vec();
+    if !certificate.windows(public.len()).any(|window| window == public.as_slice()) {
+        return Err(CompileError::bare(
+            "debug certificate does not match the debug key",
+        ));
+    }
     Ok((key, public, certificate))
 }
 
@@ -203,10 +248,9 @@ fn signing_block(v2_value: &[u8]) -> Vec<u8> {
     out
 }
 
-fn sign_with(key: &Path, signed_data: &[u8]) -> Result<Vec<u8>, CompileError> {
-    let mut cmd = Command::new("openssl");
-    cmd.args(["dgst", "-sha256", "-sign"]).arg(key);
-    run_openssl(cmd, Some(signed_data))
+fn sign_with(key: &RsaPrivateKey, signed_data: &[u8]) -> Result<Vec<u8>, CompileError> {
+    let signature = SigningKey::<Sha256>::new(key.clone()).sign(signed_data);
+    Ok(signature.to_bytes().into())
 }
 
 fn sign_apk(unsigned: &[u8]) -> Result<Vec<u8>, CompileError> {
@@ -413,5 +457,31 @@ mod tests {
         assert!(apk
             .windows(b"APK Sig Block 42".len())
             .any(|window| window == b"APK Sig Block 42"));
+    }
+
+    #[test]
+    fn fresh_debug_key_matches_its_certificate() {
+        use rsa::pkcs8::EncodePublicKey;
+        let dir = std::env::temp_dir().join(format!("droide-key-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let key_path = dir.join("debug.key.pem");
+        let cert_path = dir.join("debug.crt.pem");
+        super::create_debug_material(&key_path, &cert_path).unwrap();
+        let key = super::load_private(&std::fs::read_to_string(&key_path).unwrap()).unwrap();
+        let cert = super::load_cert_der(&std::fs::read_to_string(&cert_path).unwrap()).unwrap();
+        let public = key.to_public_key().to_public_key_der().unwrap();
+        assert!(
+            cert.windows(public.as_bytes().len())
+                .any(|window| window == public.as_bytes()),
+            "the certificate was not signed for this key"
+        );
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let mode = std::fs::metadata(&key_path).unwrap().permissions().mode() & 0o777;
+            assert_eq!(mode, 0o600, "debug key mode is {mode:o}");
+        }
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }
