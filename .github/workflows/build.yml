@@ -37,3 +37,31 @@ jobs:
 
       - name: Compile
         run: cargo build --release --locked
+
+      - name: Pack the executable
+        shell: bash
+        run: |
+          set -euo pipefail
+          ver=$(tr -d '[:space:]' < VERSION)
+          os=$(printf '%s' "$RUNNER_OS" | tr '[:upper:]' '[:lower:]')
+          arch=$(uname -m)
+          case "$arch" in
+            x86_64|amd64) arch=x86_64 ;;
+            aarch64|arm64) arch=aarch64 ;;
+          esac
+          mkdir -p pack
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            cp target/release/droide.exe pack/droide.exe
+          else
+            cp target/release/droide pack/droide
+            chmod +x pack/droide
+          fi
+          name="droide-compiler-${ver}-${os}-${arch}.zip"
+          py=$(command -v python3 || command -v python)
+          "$py" .github/pack.py "$name"
+          echo "archive=$name" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.archive }}
+          path: ${{ env.archive }}

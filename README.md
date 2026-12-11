@@ -19,6 +19,8 @@ cargo test --locked
 
 The toolchain is Rust 1.99.1, recorded in `rust-toolchain.toml`. `droide --version` prints the version in `Cargo.toml`.
 
+A push to `main` builds that executable on Linux, macOS, and Windows. Each run uploads one zip, `droide-compiler-<version>-<os>-<arch>.zip`, containing `droide`.
+
 ## Project
 
 ```
