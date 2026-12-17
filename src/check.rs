@@ -170,6 +170,12 @@ fn builtin_spec(name: &str) -> Option<Builtin> {
             ret: None,
             form_only: true,
         },
+        // Page fill that darkens toward the corners. Dungeon only.
+        "Gloom" => Builtin {
+            args: &["Integer"],
+            ret: None,
+            form_only: true,
+        },
         "Grow" => Builtin {
             args: &["View"],
             ret: None,
@@ -195,7 +201,19 @@ fn builtin_spec(name: &str) -> Option<Builtin> {
             ret: None,
             form_only: true,
         },
+        // Signed dp. Positive insets the right, negative the left, zero clears.
+        "WrapRows" => Builtin {
+            args: &["View", "View", "View", "Integer"],
+            ret: None,
+            form_only: true,
+        },
         "Lift" => Builtin {
+            args: &["View", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // Same dp on the left and the right. Top, bottom, and gravity stay.
+        "Sides" => Builtin {
             args: &["View", "Integer"],
             ret: None,
             form_only: true,
@@ -206,15 +224,229 @@ fn builtin_spec(name: &str) -> Option<Builtin> {
             ret: None,
             form_only: true,
         },
+        // Blueprint header: the face, then two ink lines with a 4dp gap at the bottom.
+        "Sheet" => Builtin {
+            args: &["View", "Integer", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // Broadsheet mast: a 4dp ink rule, 6dp of the page, then a 1dp ink hairline.
+        "Mast" => Builtin {
+            args: &["View", "Integer", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // Terminal bezel: an outer ink line, an inner line, and the face inside both.
+        "Bezel" => Builtin {
+            args: &["View", "Integer", "Integer", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // Catalog header: a face inset 12dp, a 1dp ink border, and a 2dp hard shadow.
+        "Slip" => Builtin {
+            args: &["View", "Integer", "Integer", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // Mac header: the face, a 1dp ink line on the bottom, and a 1dp light line on the top.
+        "Ledge" => Builtin {
+            args: &["View", "Integer", "Integer", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // Mac rail: the face, a 1dp light line on the left, and a 1dp shade line on the right.
+        "Groove" => Builtin {
+            args: &["View", "Integer", "Integer", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // Mac button: a top colour, a bottom colour, and a 1dp ink border. Radius 5dp.
+        "Stud" => Builtin {
+            args: &["View", "Integer", "Integer", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // Paints each run of digits in the ink. The words keep the view colour.
+        "InkDigits" => Builtin {
+            args: &["View", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // Surface fill, a corner of the given dp, a 1dp ring at 6% ink, and a 2dp shade at 4% ink along the bottom.
+        "Well" => Builtin {
+            args: &["View", "Integer", "Integer", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // Flat fill and a corner in dp. No ring and no shade.
+        "Fill" => Builtin {
+            args: &["View", "Integer", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // Flat fill, a corner in dp, and a 1dp stroke. No shade.
+        "Stroke" => Builtin {
+            args: &["View", "Integer", "Integer", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // A downward spot shadow. The colour is drawn at 6 percent. No ambient halo.
+        "Soft" => Builtin {
+            args: &["View", "Integer", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // The colour at a percent of its opacity. The modal scrim is 40.
+        "Veil" => Builtin {
+            args: &["View", "Integer", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // Padding in dp. Replaces every side.
+        "Pad" => Builtin {
+            args: &["View", "Integer", "Integer", "Integer", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // No background, and no button minimum, so a mark can sit in a small box.
+        "Bare" => Builtin {
+            args: &["View"],
+            ret: None,
+            form_only: true,
+        },
+        // Plaque button: the fill, a 1dp border, a 2dp corner, and a 2dp brass bar inside the bottom.
+        // The last colour is a 2dp cap inside the top. Zero leaves the top clear.
+        "Brass" => Builtin {
+            args: &["View", "Integer", "Integer", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // Dungeon frame: 3dp gold, 3dp dark, 2dp gold, then the fill.
+        "Vault" => Builtin {
+            args: &["View", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // Pressed dungeon button: gold, a light top and left, a dark bottom and right.
+        "Recess" => Builtin {
+            args: &["View"],
+            ret: None,
+            form_only: true,
+        },
+        // 4dp black drop to the right and below. Mode 0 is a bottom-anchored face.
+        // Mode 1 is a top-left face whose width was just set.
+        "Drop" => Builtin {
+            args: &["View", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // Takes the drop back off. Top, bottom, and gravity stay.
+        "Shed" => Builtin {
+            args: &["View"],
+            ret: None,
+            form_only: true,
+        },
+        // Offside frame: 1dp of ink, 3dp of the face, then 1dp of the veil, then the face.
+        "Inlay" => Builtin {
+            args: &["View", "Integer", "Integer", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // Offside plaque: a vertical gradient, a 1dp ink border, and a second line 3dp in.
+        "Crest" => Builtin {
+            args: &["View", "Integer", "Integer", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // Zero clears capitals. Any other value sets them.
+        "Caps" => Builtin {
+            args: &["View", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // A 1dp line on the left edge, or the right edge when side is not zero.
+        "Lip" => Builtin {
+            args: &["View", "Integer", "Integer", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // Letter spacing as a fraction of the em. Track(view, 1, 10) is a tenth of an em.
+        "Track" => Builtin {
+            args: &["View", "Integer", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // A square fill with one inside line. The turbo scope rail uses this.
+        "Rim" => Builtin {
+            args: &["View", "Integer", "Integer", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // Period lines, dots, and the Now mark on the scope rail. They follow the list.
+        "RailMarks" => Builtin {
+            args: &["View", "View"],
+            ret: None,
+            form_only: true,
+        },
+        // Turbo field: a face fill and a double line, square.
+        "Frame" => Builtin {
+            args: &["View", "Integer", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // Turbo lift panel: line, surface, and the hard shadow.
+        "Panel" => Builtin {
+            args: &["View", "Integer", "Integer", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // Block caret. Zero restores the platform cursor. Needs Android 10.
+        "Caret" => Builtin {
+            args: &["View", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // Face, word colour, corner or Turbo shadow, and the first-letter colour.
+        // A zero letter colour leaves the word as it is.
+        "Tune" => Builtin {
+            args: &["View", "Integer", "Integer", "Integer", "Integer"],
+            ret: None,
+            form_only: true,
+        },
         // Top colour over the bottom colour, split at one dp. Used for the Now line.
         "Wash" => Builtin {
             args: &["View", "Integer", "Integer"],
             ret: None,
             form_only: true,
         },
+        // Base colour, with `num`/`den` of the ink mixed into each channel.
+        "Tint" => Builtin {
+            args: &["Integer", "Integer", "Integer", "Integer"],
+            ret: Some("Integer"),
+            form_only: false,
+        },
         // IRIX desk: light at the top of this view, the colour in the middle, dark at the bottom.
         "Shade" => Builtin {
             args: &["View", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // 0 is a flat colour. 1–3 are ruled lines, 4–5 a grid, 6–7 a diagonal.
+        // 8–10 are Pocket, Dungeon, and tavern wood. 11 is the IRIX wash.
+        "Pattern" => Builtin {
+            args: &["View", "Integer", "Integer", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // A radial darkening on a scrolling desk. It stays with the glass.
+        "Glass" => Builtin {
+            args: &["View", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // Decode a photo file into an ImageView. A missing file clears the view.
+        "ShowPic" => Builtin {
+            args: &["View", "String"],
             ret: None,
             form_only: true,
         },
@@ -223,6 +455,38 @@ fn builtin_spec(name: &str) -> Option<Builtin> {
             args: &["Integer"],
             ret: None,
             form_only: true,
+        },
+        // Walks the page and sets the system family for the stored face index.
+        "FacePage" => Builtin {
+            args: &["Integer"],
+            ret: None,
+            form_only: true,
+        },
+        "MarkFace" => Builtin {
+            args: &["View", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        // Wordmark weight. 600 is the website's font-semibold. Below Android 9 it is bold.
+        "Strong" => Builtin {
+            args: &["View", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        "Inset" => Builtin {
+            args: &["View", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        "Strike" => Builtin {
+            args: &["View", "Integer"],
+            ret: None,
+            form_only: true,
+        },
+        "Upper" => Builtin {
+            args: &["String"],
+            ret: Some("String"),
+            form_only: false,
         },
         "IntToStr" => Builtin {
             args: &["Integer"],
@@ -246,6 +510,16 @@ fn builtin_spec(name: &str) -> Option<Builtin> {
         },
         "Before" => Builtin {
             args: &["String", "String"],
+            ret: Some("String"),
+            form_only: false,
+        },
+        "After" => Builtin {
+            args: &["String", "String"],
+            ret: Some("String"),
+            form_only: false,
+        },
+        "Soften" => Builtin {
+            args: &["String"],
             ret: Some("String"),
             form_only: false,
         },
@@ -284,6 +558,12 @@ fn builtin_spec(name: &str) -> Option<Builtin> {
             ret: None,
             form_only: true,
         },
+        // Opens an address in whatever app handles it. False when nothing does.
+        "OpenUrl" => Builtin {
+            args: &["String"],
+            ret: Some("Boolean"),
+            form_only: true,
+        },
         "CopyText" => Builtin {
             args: &["String"],
             ret: None,
@@ -319,6 +599,11 @@ fn builtin_spec(name: &str) -> Option<Builtin> {
             ret: Some("Integer"),
             form_only: false,
         },
+        "StoreBytes" => Builtin {
+            args: &["Integer"],
+            ret: Some("Integer"),
+            form_only: true,
+        },
         "ToggleLine" => Builtin {
             args: &["String", "String"],
             ret: Some("String"),
@@ -351,6 +636,11 @@ fn builtin_spec(name: &str) -> Option<Builtin> {
         },
         "JournalItems" => Builtin {
             args: &["String", "String"],
+            ret: Some("String"),
+            form_only: false,
+        },
+        "PlaceOf" => Builtin {
+            args: &["String", "String", "Integer"],
             ret: Some("String"),
             form_only: false,
         },
@@ -441,21 +731,67 @@ fn builtin_canon(lower: &str) -> Option<&'static str> {
         "argbool" => Some("ArgBool"),
         "finish" => Some("Finish"),
         "page" => Some("Page"),
+        "gloom" => Some("Gloom"),
         "grow" => Some("Grow"),
         "place" => Some("Place"),
         "span" => Some("Span"),
         "widen" => Some("Widen"),
         "edge" => Some("Edge"),
+        "wraprows" => Some("WrapRows"),
         "lift" => Some("Lift"),
+        "sides" => Some("Sides"),
         "bevel" => Some("Bevel"),
+        "sheet" => Some("Sheet"),
+        "mast" => Some("Mast"),
+        "bezel" => Some("Bezel"),
+        "ledge" => Some("Ledge"),
+        "slip" => Some("Slip"),
+        "groove" => Some("Groove"),
+        "stud" => Some("Stud"),
+        "inkdigits" => Some("InkDigits"),
+        "well" => Some("Well"),
+        "fill" => Some("Fill"),
+        "stroke" => Some("Stroke"),
+        "soft" => Some("Soft"),
+        "veil" => Some("Veil"),
+        "pad" => Some("Pad"),
+        "bare" => Some("Bare"),
+        "brass" => Some("Brass"),
+        "inlay" => Some("Inlay"),
+        "vault" => Some("Vault"),
+        "recess" => Some("Recess"),
+        "drop" => Some("Drop"),
+        "shed" => Some("Shed"),
+        "crest" => Some("Crest"),
+        "caps" => Some("Caps"),
+        "lip" => Some("Lip"),
+        "rim" => Some("Rim"),
+        "railmarks" => Some("RailMarks"),
+        "track" => Some("Track"),
+        "frame" => Some("Frame"),
+        "panel" => Some("Panel"),
+        "caret" => Some("Caret"),
+        "tune" => Some("Tune"),
         "wash" => Some("Wash"),
+        "tint" => Some("Tint"),
         "shade" => Some("Shade"),
+        "pattern" => Some("Pattern"),
+        "glass" => Some("Glass"),
+        "showpic" => Some("ShowPic"),
         "desk" => Some("Desk"),
+        "facepage" => Some("FacePage"),
+        "markface" => Some("MarkFace"),
+        "strong" => Some("Strong"),
+        "inset" => Some("Inset"),
+        "strike" => Some("Strike"),
+        "upper" => Some("Upper"),
         "inttostr" => Some("IntToStr"),
         "strtoint" => Some("StrToInt"),
         "isint" => Some("IsInt"),
         "length" => Some("Length"),
         "before" => Some("Before"),
+        "after" => Some("After"),
+        "soften" => Some("Soften"),
         "writetext" => Some("WriteText"),
         "readtext" => Some("ReadText"),
         "where" => Some("Where"),
@@ -463,6 +799,7 @@ fn builtin_canon(lower: &str) -> Option<&'static str> {
         "takephoto" => Some("TakePhoto"),
         "opendocument" => Some("OpenDocument"),
         "share" => Some("Share"),
+        "openurl" => Some("OpenUrl"),
         "copytext" => Some("CopyText"),
         "pastetext" => Some("PasteText"),
         "incoming" => Some("Incoming"),
@@ -470,6 +807,7 @@ fn builtin_canon(lower: &str) -> Option<&'static str> {
         "today" => Some("Today"),
         "time" => Some("Time"),
         "linecount" => Some("LineCount"),
+        "storebytes" => Some("StoreBytes"),
         "toggleline" => Some("ToggleLine"),
         "dropnames" => Some("DropNames"),
         "dropparallel" => Some("DropParallel"),
@@ -477,6 +815,7 @@ fn builtin_canon(lower: &str) -> Option<&'static str> {
         "joinnotes" => Some("JoinNotes"),
         "samedays" => Some("SameDays"),
         "journalitems" => Some("JournalItems"),
+        "placeof" => Some("PlaceOf"),
         "journaldetails" => Some("JournalDetails"),
         "datepart" => Some("DatePart"),
         "weave" => Some("Weave"),
@@ -1517,6 +1856,8 @@ impl Checker {
                 "OnCreate handler parameter must be a View".to_string()
             } else if event == "OnItemClick" || event == "OnItemLongClick" || event == "OnItemSelected" {
                 format!("{handler} takes no parameters, a String, an Integer, or the row View")
+            } else if event == "OnScroll" {
+                format!("{handler} takes no parameters, or the first visible row as an Integer")
             } else if event == "OnChange" {
                 change_hint(kind, handler)
             } else if event == "OnEnter" {
@@ -2628,6 +2969,7 @@ fn handler_param_ok(event: &str, kind: &str, ty: &str) -> bool {
         "OnItemClick" | "OnItemLongClick" | "OnItemSelected" => {
             matches!(ty, "View" | "String" | "Integer")
         }
+        "OnScroll" => ty == "Integer",
         "OnTimer" => false,
         "OnChange" => match kind {
             "Edit" | "Memo" | "Number" | "Password" | "Email" | "Phone" => ty == "String",

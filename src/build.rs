@@ -709,7 +709,8 @@ mod tests {
         match op {
             0x00 | 0x0E | 0x0F | 0x11 | 0x12 | 0x01 | 0x07 | 0x0A | 0x0B | 0x0C | 0x21 | 0x7B | 0x81 | 0x82 | 0x87 => 1,
             0x13 | 0x16 | 0x1A | 0x1C | 0x1F | 0x22 | 0x23 | 0x29 | 0x32 | 0x33 | 0x34 | 0x35
-            | 0x36 | 0x37 | 0x38 | 0x39 | 0x46 | 0x4B | 0x4D | 0x52 | 0x54 | 0x55 | 0x59 | 0x5B | 0x5C | 0x60 | 0x62 | 0x90 | 0x91 | 0x92
+            | 0x36 | 0x37 | 0x38 | 0x39 | 0x44 | 0x46 | 0x4B | 0x4D | 0x52 | 0x54 | 0x55 | 0x59 | 0x5B | 0x5C | 0x60 | 0x62 | 0x90 | 0x91 | 0x92
+            | 0x95 | 0x96 | 0x97 | 0x98 | 0x99 | 0x9A
             | 0x93 | 0x94 | 0xA6 | 0xA7 | 0xA8 | 0xA9 => 2,
             0x14 | 0x6E | 0x6F | 0x70 | 0x71 | 0x72 => 3,
             other => panic!("unknown opcode {other:#x}"),
@@ -1329,11 +1330,14 @@ end;
             "Landroid/widget/AbsSpinner;->setAdapter",
             "Landroid/widget/AbsListView;->setAdapter",
             "Landroid/widget/ArrayAdapter;",
-            "const v2, #17367043",
+            "setDropDownViewResource",
             "Landroid/widget/Spinner;",
         ] {
             assert!(listing.contains(needle), "missing {needle}");
         }
+        let spin = method_body(&listing, "setSpinner(");
+        assert!(spin.contains("#17367048"), "{spin}");
+        assert!(spin.contains("#17367049"), "{spin}");
         let main = class_body(&listing, "Lcom/example/spin/Main;");
         let spin_at = main.find("->setSpinner").expect("setSpinner");
         let lines_at = main.find("->setLines").expect("setLines");
@@ -1453,6 +1457,27 @@ end;
             "check-cast v2, Landroid/widget/TextView;",
             "setCornerRadius",
             "setDivider",
+            "Now",
+            "NOW",
+            "setLayerInsetTop",
+            "faceOf",
+            "periodColor",
+            "parseColor",
+            ":pat_wood",
+            "macStripe",
+            "quoteMarks",
+            "liftSee",
+            "liftBody",
+            "paintTag",
+            "placeKind",
+            "soften",
+            "markFace",
+            "inset",
+            "upper",
+            "markLine",
+            "toUpperCase",
+            "storeBytes",
+            "nowDouble",
         ] {
             assert!(listing.contains(needle), "missing {needle}");
         }
@@ -1484,6 +1509,219 @@ end;
                 && field.name == "details"
                 && field.ty == "[Ljava/lang/String;"
         }));
+        verify_image(image).unwrap();
+        let _ = fs::remove_dir_all(&dst);
+    }
+
+    #[test]
+    fn list_scroll_compiles() {
+        let dst = events_form("scroll", "Scroll", "com.example.scroll");
+        let form_path = dst.join("forms/Main.form.json");
+        let mut form: Value = serde_json::from_str(&fs::read_to_string(&form_path).unwrap()).unwrap();
+        let mut rows = crate::widgets::new_component("List", "Rows", 16, 16);
+        rows["props"]["Items"] = json!("2026\nNovember\nWednesday, November 11\nAda");
+        rows["props"]["Details"] = json!("Year\nMonth\nDay\nNote");
+        rows["events"] = json!({"OnScroll": "Moved"});
+        form["components"] = json!([rows]);
+        fs::write(&form_path, serde_json::to_string(&form).unwrap()).unwrap();
+        fs::write(
+            dst.join("forms/Main.droid"),
+            "\
+procedure Moved(At: Integer);
+var
+  Place: String;
+begin
+  Place := PlaceOf(Rows.Items, Rows.Details, At)
+  Rows.Scroll := At
+end;
+",
+        )
+        .unwrap();
+        let project = Project::open(&dst).unwrap();
+        let (meta, mut model, mut errors) = project.load(&BTreeMap::new());
+        let checked = check_model(&mut model);
+        errors.extend(checked.errors.iter().cloned());
+        errors.extend(structural(&meta, &checked));
+        assert!(errors.is_empty(), "{errors:?}");
+        let compiled = compile_dex("com.example.scroll", &checked).unwrap();
+        let listing = compiled.dex.listing.join("\n");
+        let main = class_body(&listing, "Lcom/example/scroll/Main;");
+        assert!(main.contains("setOnScrollListener"), "{main}");
+        let moved = method_body(&listing, "Moved(");
+        assert!(moved.contains("->placeOf"), "{moved}");
+        assert!(moved.contains("setSelectionFromTop"), "{moved}");
+        let listen = class_body(&listing, "Lcom/example/scroll/Main$Scroll$Rows;");
+        assert!(listen.contains("onScroll"), "{listen}");
+        let image = compiled.dex.image.as_ref().unwrap();
+        assert!(image.methods.iter().any(|method| {
+            method.owner == "Lcom/example/scroll/DroideRt;" && method.name == "placeOf"
+        }));
+        verify_image(image).unwrap();
+        let _ = fs::remove_dir_all(&dst);
+    }
+
+    #[test]
+    fn list_wrap_compiles() {
+        let dst = events_form("wrap", "Wrap", "com.example.wrap");
+        let form_path = dst.join("forms/Main.form.json");
+        let mut form: Value = serde_json::from_str(&fs::read_to_string(&form_path).unwrap()).unwrap();
+        let rows = crate::widgets::new_component("List", "Rows", 16, 16);
+        let top = crate::widgets::new_component("Button", "Top", 16, 80);
+        let bottom = crate::widgets::new_component("Button", "Bottom", 16, 128);
+        form["components"] = json!([rows, top, bottom]);
+        fs::write(&form_path, serde_json::to_string(&form).unwrap()).unwrap();
+        fs::write(
+            dst.join("forms/Main.droid"),
+            "\
+procedure Step();
+begin
+  WrapRows(Rows, Top, Bottom, 64)
+end;
+",
+        )
+        .unwrap();
+        let project = Project::open(&dst).unwrap();
+        let (meta, mut model, mut errors) = project.load(&BTreeMap::new());
+        let checked = check_model(&mut model);
+        errors.extend(checked.errors.iter().cloned());
+        errors.extend(structural(&meta, &checked));
+        assert!(errors.is_empty(), "{errors:?}");
+        let compiled = compile_dex("com.example.wrap", &checked).unwrap();
+        let listing = compiled.dex.listing.join("\n");
+        let step = method_body(&listing, "Step(");
+        assert!(step.contains("->wrapRows"), "{step}");
+        let image = compiled.dex.image.as_ref().unwrap();
+        assert!(image.methods.iter().any(|method| {
+            method.owner == "Lcom/example/wrap/DroideRt;" && method.name == "wrapRows"
+        }));
+        assert!(image.methods.iter().any(|method| {
+            method.owner == "Lcom/example/wrap/DroideRt;" && method.name == "stepRow"
+        }));
+        let rows = method_body(&listing, "wrapRows(");
+        assert!(rows.contains("getLocationOnScreen"), "{rows}");
+        assert!(rows.contains("getChildAt"), "{rows}");
+        assert!(rows.contains("getWidth"), "{rows}");
+        assert!(rows.contains("->armRow"), "{rows}");
+        let arm = method_body(&listing, "armRow(");
+        assert!(arm.contains("->stepRow"), "{arm}");
+        assert!(arm.contains("->stepFoot"), "{arm}");
+        let foot = method_body(&listing, "stepFoot(");
+        assert!(foot.contains("getRules"), "{foot}");
+        assert!(foot.contains("setMargins"), "{foot}");
+        assert!(foot.contains("setPadding"), "{foot}");
+        assert!(arm.contains("setNotch"), "{arm}");
+        assert!(arm.matches("getTag").count() >= 2, "{arm}");
+        let card = method_body(&listing, "stepRow(");
+        assert!(card.contains("setLayerInsetRight"), "{card}");
+        assert!(card.contains("setLayerInsetLeft"), "{card}");
+        assert!(card.contains("setPadding"), "{card}");
+        let shape = class_body(&listing, "Lcom/example/wrap/DroideCard;");
+        assert!(shape.contains("clipRect"), "{shape}");
+        assert!(shape.contains("->draw"), "{shape}");
+        assert!(shape.contains("translate"), "{shape}");
+        assert!(shape.contains("FILL"), "{shape}");
+        assert!(arm.contains("castX"), "{arm}");
+        assert!(arm.contains("setBow"), "{arm}");
+        let prose = class_body(&listing, "Lcom/example/wrap/DroideProse;");
+        assert!(prose.contains("setIndents"), "{prose}");
+        let glow = method_body(&listing, "glow(");
+        assert!(glow.contains("ofInt"), "{glow}");
+        assert!(glow.contains("setGlow"), "{glow}");
+        assert!(image.methods.iter().any(|method| {
+            method.owner == "Lcom/example/wrap/DroideCard;" && method.name == "setNotch"
+        }));
+        assert!(image.methods.iter().any(|method| {
+            method.owner == "Lcom/example/wrap/DroideCard;" && method.name == "setGlow"
+        }));
+        assert!(listing.contains("setLocalMatrix"), "desk tile does not scroll");
+        assert!(listing.contains("setGradientRadius"), "vignette does not stay");
+        assert!(image.methods.iter().any(|method| {
+            method.owner == "Lcom/example/wrap/DroideRt;" && method.name == "drift"
+        }));
+        assert!(image.methods.iter().any(|method| {
+            method.owner == "Lcom/example/wrap/DroideRt;" && method.name == "glass"
+        }));
+        assert!(image.methods.iter().any(|method| {
+            method.owner == "Lcom/example/wrap/DroideRt;" && method.name == "catalogFace"
+        }));
+        assert!(listing.contains("setCornerRadii"), "catalog corner is round");
+        assert!(image.methods.iter().any(|method| {
+            method.owner == "Lcom/example/wrap/DroideCard;" && method.name == "setLip"
+        }));
+        assert!(image.methods.iter().any(|method| {
+            method.owner == "Lcom/example/wrap/DroideCard;" && method.name == "drawPlate"
+        }));
+        let kind = method_body(&listing, "placeKind(");
+        assert!(kind.contains("getPaddingTop"), "{kind}");
+        assert!(kind.contains("defaultFromStyle"), "{kind}");
+        assert!(kind.contains("->dp"), "{kind}");
+        let band = method_body(&listing, "ruleBand(");
+        assert!(band.contains("createBitmap"), "{band}");
+        assert!(band.contains("setTileModeXY"), "{band}");
+        let now = method_body(&listing, "nowLine(");
+        assert!(now.contains("setStroke"), "{now}");
+        assert!(now.contains("setTileModeXY"), "{now}");
+        assert!(now.contains("setLayerInsetLeft"), "{now}");
+        let sheet = method_body(&listing, "sheet(");
+        assert!(sheet.contains("setLayerGravity"), "{sheet}");
+        assert!(sheet.contains("setLayerHeight"), "{sheet}");
+        let lip = method_body(&listing, "lip(");
+        assert!(lip.contains("setLayerWidth"), "{lip}");
+        let mast = method_body(&listing, "mast(");
+        assert!(mast.contains("setLayerInsetBottom"), "{mast}");
+        let bezel = method_body(&listing, "bezel(");
+        assert!(bezel.contains("setStroke"), "{bezel}");
+        assert!(bezel.contains("setLayerInsetLeft"), "{bezel}");
+        let ledge = method_body(&listing, "ledge(");
+        assert!(ledge.contains("setLayerHeight"), "{ledge}");
+        let groove = method_body(&listing, "groove(");
+        assert!(groove.contains("setLayerWidth"), "{groove}");
+        let stud = method_body(&listing, "stud(");
+        assert!(stud.contains("setColors"), "{stud}");
+        assert!(stud.contains("setStroke"), "{stud}");
+        assert!(stud.contains("setLayerHeight"), "{stud}");
+        let inlay = method_body(&listing, "inlay(");
+        assert!(inlay.contains("setStroke"), "{inlay}");
+        assert!(inlay.contains("setLayerInsetLeft"), "{inlay}");
+        let crest = method_body(&listing, "crest(");
+        assert!(crest.contains("setColors"), "{crest}");
+        assert!(crest.contains("setAllCaps"), "{crest}");
+        assert!(crest.contains("setLayerWidth"), "{crest}");
+        let slip = method_body(&listing, "slip(");
+        assert!(slip.contains("setStroke"), "{slip}");
+        assert!(slip.contains("setLayerInsetLeft"), "{slip}");
+        let glow = method_body(&listing, "setGlow(");
+        assert!(glow.contains("getNumberOfLayers"), "{glow}");
+        assert!(image.methods.iter().any(|method| {
+            method.owner == "Lcom/example/wrap/DroideCard;" && method.name == "setFoot"
+        }));
+        assert!(image.methods.iter().any(|method| {
+            method.owner == "Lcom/example/wrap/DroideCard;" && method.name == "setBar"
+        }));
+        assert!(image.methods.iter().any(|method| {
+            method.owner == "Lcom/example/wrap/DroideCard;" && method.name == "setRise"
+        }));
+        assert!(image.methods.iter().any(|method| {
+            method.owner == "Lcom/example/wrap/DroideCard;" && method.name == "setShade"
+        }));
+        let shade = method_body(&listing, "drawShade(");
+        assert!(shade.contains("addRoundRect"), "{shade}");
+        assert!(image.methods.iter().any(|method| {
+            method.owner == "Lcom/example/wrap/DroideCard;" && method.name == "setSeam"
+        }));
+        let seam = method_body(&listing, "drawSeam(");
+        assert!(seam.contains("drawRect"), "{seam}");
+        let gap = method_body(&listing, "rowGap(");
+        assert!(gap.contains("->dp"), "{gap}");
+        assert!(gap.contains("setLayerInsetRight"), "{gap}");
+        let foot = method_body(&listing, "drawFoot(");
+        assert!(foot.contains("seat"), "{foot}");
+        assert!(foot.contains("rail"), "{foot}");
+        let step = method_body(&listing, "stepRow(");
+        assert!(step.contains("rail"), "{step}");
+        let marked = method_body(&listing, "markYear(");
+        assert!(marked.contains("setLayerInsetRight"), "{marked}");
+        assert!(marked.contains("setMargins"), "{marked}");
         verify_image(image).unwrap();
         let _ = fs::remove_dir_all(&dst);
     }

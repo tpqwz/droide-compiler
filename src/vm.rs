@@ -66,7 +66,7 @@ fn len_at(words: &[u16], pc: usize) -> Result<usize, CompileError> {
     let op = words[pc] & 0xFF;
     if matches!(
         op,
-        0x00 | 0x0E | 0x0F | 0x11 | 0x12 | 0x01 | 0x07 | 0x0A | 0x0B | 0x0C | 0x21 | 0x7B | 0x81 | 0x82 | 0x87
+        0x00 | 0x0E | 0x0F | 0x11 | 0x12 | 0x01 | 0x07 | 0x0A | 0x0B | 0x0C | 0x21 | 0x7B | 0x81 | 0x82 | 0x84 | 0x87
     ) {
         return Ok(1);
     }
@@ -76,6 +76,7 @@ fn len_at(words: &[u16], pc: usize) -> Result<usize, CompileError> {
             | 0x1A
             | 0x1C
             | 0x1F
+            | 0x20
             | 0x22
             | 0x23
             | 0x29
@@ -100,6 +101,13 @@ fn len_at(words: &[u16], pc: usize) -> Result<usize, CompileError> {
             | 0x92
             | 0x93
             | 0x94
+            | 0x95
+            | 0x96
+            | 0x97
+            | 0x98
+            | 0x99
+            | 0x9A
+            | 0x44
             | 0x46
             | 0x4B
             | 0x4D
@@ -110,7 +118,10 @@ fn len_at(words: &[u16], pc: usize) -> Result<usize, CompileError> {
     ) {
         return Ok(2);
     }
-    if matches!(op, 0x14 | 0x6E | 0x6F | 0x70 | 0x71 | 0x72) {
+    if matches!(
+        op,
+        0x14 | 0x6E | 0x6F | 0x70 | 0x71 | 0x72 | 0x74 | 0x75 | 0x76 | 0x77 | 0x78
+    ) {
         return Ok(3);
     }
     Err(CompileError::bare(format!(
@@ -450,13 +461,27 @@ fn verify_method(
                     need(&regs, src, "int", pc)?;
                     put(&mut regs, dest, Ty::Float, pc)?;
                 }
+                0x84 => {
+                    // long-to-int. The long occupies src and src + 1, so src is even.
+                    let dest = ((words[pc] >> 8) & 0xF) as usize;
+                    let src = ((words[pc] >> 12) & 0xF) as usize;
+                    if src % 2 != 0 {
+                        return Err(CompileError::bare(format!(
+                            "long-to-int v{src} is odd"
+                        )));
+                    }
+                    need(&regs, src, "int", pc)?;
+                    need(&regs, src + 1, "int", pc)?;
+                    put(&mut regs, dest, Ty::Int, pc)?;
+                }
                 0x87 => {
                     let dest = ((words[pc] >> 8) & 0xF) as usize;
                     let src = ((words[pc] >> 12) & 0xF) as usize;
                     need(&regs, src, "float", pc)?;
                     put(&mut regs, dest, Ty::Int, pc)?;
                 }
-                0x90 | 0x91 | 0x92 | 0x93 | 0x94 | 0xA6 | 0xA7 | 0xA8 | 0xA9 => {
+                0x90 | 0x91 | 0x92 | 0x93 | 0x94 | 0x95 | 0x96 | 0x97 | 0x98 | 0x99 | 0x9A
+                | 0xA6 | 0xA7 | 0xA8 | 0xA9 => {
                     let dest = ((words[pc] >> 8) & 0xFF) as usize;
                     let a = (words[pc + 1] & 0xFF) as usize;
                     let b = ((words[pc + 1] >> 8) & 0xFF) as usize;
@@ -488,6 +513,30 @@ fn verify_method(
                         _ => "int",
                     };
                     need(&regs, src, kind, pc)?;
+                }
+                0x74 | 0x75 | 0x76 | 0x77 | 0x78 => {
+                    let count = ((words[pc] >> 8) & 0xFF) as usize;
+                    let method_index = words[pc + 1] as usize;
+                    let first = words[pc + 2] as usize;
+                    let args: Vec<usize> = (first..first + count).collect();
+                    let ret = method_ret(image, method_index)?;
+                    let called = image.methods.get(method_index).ok_or_else(|| {
+                        CompileError::bare(format!("bad method index {method_index}"))
+                    })?;
+                    for reg in &args {
+                        let ty = regs.get(*reg).copied().ok_or_else(|| {
+                            CompileError::bare(format!("v{reg} out of range at {pc:#x}"))
+                        })?;
+                        if ty == Ty::Bottom {
+                            return Err(CompileError::bare(format!(
+                                "invoke uses undefined v{reg}"
+                            )));
+                        }
+                    }
+                    if called.name == "<init>" && !args.is_empty() {
+                        put(&mut regs, args[0], Ty::Ref, pc)?;
+                    }
+                    pending = ret;
                 }
                 0x6E | 0x6F | 0x70 | 0x71 | 0x72 => {
                     let method_index = words[pc + 1] as usize;
@@ -534,6 +583,12 @@ fn verify_method(
                     need(&regs, reg, "ref", pc)?;
                     put(&mut regs, reg, Ty::Ref, pc)?;
                 }
+                0x20 => {
+                    let dest = ((words[pc] >> 8) & 0xF) as usize;
+                    let src = ((words[pc] >> 12) & 0xF) as usize;
+                    need(&regs, src, "ref", pc)?;
+                    put(&mut regs, dest, Ty::Int, pc)?;
+                }
                 0x21 => {
                     let dest = ((words[pc] >> 8) & 0xF) as usize;
                     let array = ((words[pc] >> 12) & 0xF) as usize;
@@ -545,6 +600,14 @@ fn verify_method(
                     let size = ((words[pc] >> 12) & 0xF) as usize;
                     need(&regs, size, "int", pc)?;
                     put(&mut regs, dest, Ty::Ref, pc)?;
+                }
+                0x44 => {
+                    let dest = ((words[pc] >> 8) & 0xFF) as usize;
+                    let array = (words[pc + 1] & 0xFF) as usize;
+                    let index = ((words[pc + 1] >> 8) & 0xFF) as usize;
+                    need(&regs, array, "ref", pc)?;
+                    need(&regs, index, "int", pc)?;
+                    put(&mut regs, dest, Ty::Int, pc)?;
                 }
                 0x46 => {
                     let dest = ((words[pc] >> 8) & 0xFF) as usize;
@@ -563,10 +626,19 @@ fn verify_method(
                     need(&regs, index, "int", pc)?;
                 }
                 0x4B => {
+                    // aput stores an int or a float. Dalvik uses this one opcode for both.
                     let value = ((words[pc] >> 8) & 0xFF) as usize;
                     let array = (words[pc + 1] & 0xFF) as usize;
                     let index = ((words[pc + 1] >> 8) & 0xFF) as usize;
-                    need(&regs, value, "int", pc)?;
+                    let ty = *regs.get(value).ok_or_else(|| {
+                        CompileError::bare(format!("v{value} out of range at {pc:#x}"))
+                    })?;
+                    if !(ty.ok_int() || ty == Ty::Float) {
+                        return Err(CompileError::bare(format!(
+                            "v{value} is {}, expected int or float at {pc:#x}",
+                            ty.name()
+                        )));
+                    }
                     need(&regs, array, "ref", pc)?;
                     need(&regs, index, "int", pc)?;
                 }
@@ -591,7 +663,35 @@ fn verify_method(
                     end = true;
                     nxt = Some(pc + 2);
                 }
-                0x32 | 0x33 | 0x34 | 0x35 | 0x36 | 0x37 => {
+                0x32 | 0x33 => {
+                    // if-eq and if-ne compare two ints or two references.
+                    let a = ((words[pc] >> 8) & 0xF) as usize;
+                    let b = ((words[pc] >> 12) & 0xF) as usize;
+                    let ta = *regs.get(a).ok_or_else(|| {
+                        CompileError::bare(format!("v{a} out of range at {pc:#x}"))
+                    })?;
+                    let tb = *regs.get(b).ok_or_else(|| {
+                        CompileError::bare(format!("v{b} out of range at {pc:#x}"))
+                    })?;
+                    let ints = ta.ok_int() && tb.ok_int();
+                    let refs = ta.ok_ref() && tb.ok_ref();
+                    if !ints && !refs {
+                        return Err(CompileError::bare(format!(
+                            "v{a} is {} and v{b} is {}, expected two ints or two refs at {pc:#x}",
+                            ta.name(),
+                            tb.name()
+                        )));
+                    }
+                    jump(
+                        &mut state,
+                        &mut work,
+                        branch_target(pc, words[pc + 1])?,
+                        &regs,
+                    )?;
+                    end = true;
+                    nxt = Some(pc + 2);
+                }
+                0x34 | 0x35 | 0x36 | 0x37 => {
                     let a = ((words[pc] >> 8) & 0xF) as usize;
                     let b = ((words[pc] >> 12) & 0xF) as usize;
                     need(&regs, a, "int", pc)?;
@@ -611,7 +711,9 @@ fn verify_method(
                     )))
                 }
             }
-            if pending.is_some() && !matches!(op, 0x6E | 0x6F | 0x70 | 0x71 | 0x72) {
+            if pending.is_some()
+                && !matches!(op, 0x6E | 0x6F | 0x70 | 0x71 | 0x72 | 0x74 | 0x75 | 0x76 | 0x77 | 0x78)
+            {
                 return Err(CompileError::bare("invoke result was not moved"));
             }
             if !end {
@@ -760,7 +862,7 @@ fn run_method(
                     s32(-value);
                 pc += 1;
             }
-            0x90 | 0x91 | 0x92 | 0x93 | 0x94 => {
+            0x90 | 0x91 | 0x92 | 0x93 | 0x94 | 0x95 | 0x96 | 0x97 | 0x98 | 0x99 | 0x9A => {
                 let dest = ((words[pc] >> 8) & 0xFF) as usize;
                 let a = (words[pc + 1] & 0xFF) as usize;
                 let b = ((words[pc + 1] >> 8) & 0xFF) as usize;
@@ -770,10 +872,17 @@ fn run_method(
                 let right = *regs
                     .get(b)
                     .ok_or_else(|| CompileError::bare(format!("v{b} out of range")))?;
+                let shift = (right as u32) & 31;
                 let value = match op {
                     0x90 => s32(left + right),
                     0x91 => s32(left - right),
                     0x92 => s32(left * right),
+                    0x95 => left & right,
+                    0x96 => left | right,
+                    0x97 => left ^ right,
+                    0x98 => (left as i32).wrapping_shl(shift) as i64,
+                    0x99 => (left as i32).wrapping_shr(shift) as i64,
+                    0x9A => ((left as u32).wrapping_shr(shift) as i32) as i64,
                     0x93 | 0x94 => {
                         if right == 0 {
                             return Err(CompileError::bare("division by zero"));
@@ -874,6 +983,11 @@ fn run_method(
                 }
                 pending = run_method(image, target, &call_args, depth + 1)?;
                 pc += 3;
+            }
+            0x20 => {
+                let dest = ((words[pc] >> 8) & 0xF) as usize;
+                regs[dest] = 0;
+                pc += 2;
             }
             _ => {
                 return Err(CompileError::bare(format!(

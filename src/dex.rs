@@ -360,6 +360,15 @@ impl Asm {
         );
     }
 
+    /// `instance-of` is format 22c. Both registers are 4-bit. The result is 0 or 1.
+    pub fn instance_of(&mut self, dest: u16, src: u16, desc: &str) {
+        let word = 0x20u16 | ((dest & 0xF) << 8) | ((src & 0xF) << 12);
+        self.op(
+            vec![Part::Word(word), Part::Type(desc.to_string())],
+            format!("instance-of v{dest}, v{src}, {desc}"),
+        );
+    }
+
     /// `new-array` is format 22c: destination and size are both 4-bit registers.
     pub fn new_array(&mut self, dest: u16, size: u16, desc: &str) {
         let word = 0x23u16 | ((dest & 0xF) << 8) | ((size & 0xF) << 12);
@@ -395,6 +404,16 @@ impl Asm {
         self.op(
             vec![Part::Word(word0), Part::Word(word1)],
             format!("aput-object v{value}, v{array}, v{index}"),
+        );
+    }
+
+    /// `aget vAA, vBB, vCC`: int destination, array, index.
+    pub fn aget(&mut self, dest: u16, array: u16, index: u16) {
+        let word0 = 0x44u16 | ((dest & 0xFF) << 8);
+        let word1 = (array & 0xFF) | ((index & 0xFF) << 8);
+        self.op(
+            vec![Part::Word(word0), Part::Word(word1)],
+            format!("aget v{dest}, v{array}, v{index}"),
         );
     }
 
@@ -460,6 +479,32 @@ impl Asm {
         let text = format!("invoke-{kind} {{{args}}}, {}->{}", key.owner, key.name);
         self.op(
             vec![Part::Word(word0), Part::Method(key), Part::Word(word2)],
+            text,
+        );
+    }
+
+    /// `invoke-*/range`. `count` registers begin at `first` and must be contiguous.
+    pub fn invoke_range(&mut self, kind: &str, key: MethodRef, first: u16, count: u16) {
+        let opcode = match kind {
+            "virtual" => 0x74u16,
+            "super" => 0x75,
+            "direct" => 0x76,
+            "static" => 0x77,
+            "interface" => 0x78,
+            other => {
+                self.fail(format!("unknown invoke kind {other}"));
+                return;
+            }
+        };
+        if count == 0 || count > 16 {
+            self.fail("invoke-range count is out of range");
+            return;
+        }
+        let word0 = opcode | (count << 8);
+        let args = format!("v{first} .. v{}", first + count - 1);
+        let text = format!("invoke-{kind}/range {{{args}}}, {}->{}", key.owner, key.name);
+        self.op(
+            vec![Part::Word(word0), Part::Method(key), Part::Word(first)],
             text,
         );
     }

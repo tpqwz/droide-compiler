@@ -41,7 +41,7 @@ pub static WIDGETS: &[WidgetSpec] = &[
         group: "Buttons",
         width: 160,
         height: 44,
-        props: &["Text", "TextSize", "TextColor", "Color", "Bend", "Enabled", "Visible"],
+        props: &["Text", "TextSize", "TextColor", "Color", "Bend", "Height", "Enabled", "Visible"],
         events: &["OnClick", "OnLongClick"],
     },
     WidgetSpec {
@@ -61,7 +61,7 @@ pub static WIDGETS: &[WidgetSpec] = &[
         group: "Input",
         width: 240,
         height: 44,
-        props: &["Text", "Hint", "TextSize", "TextColor", "HintColor", "Color", "Enabled", "Visible"],
+        props: &["Text", "Hint", "TextSize", "TextColor", "HintColor", "Color", "Height", "Enabled", "Visible"],
         events: &["OnClick", "OnLongClick", "OnChange", "OnEnter"],
     },
     WidgetSpec {
@@ -231,8 +231,8 @@ pub static WIDGETS: &[WidgetSpec] = &[
         group: "Lists",
         width: 328,
         height: 200,
-        props: &["Items", "Details", "Color", "Bottom", "Paper", "Card", "Ink", "Muted", "RowSize", "Bend", "Rule", "Shade", "Picked", "Enabled", "Visible"],
-        events: &["OnItemClick", "OnItemLongClick"],
+        props: &["Items", "Details", "Color", "Bottom", "Scroll", "Paper", "Card", "Ink", "Muted", "RowSize", "Bend", "Rule", "Shade", "Accent", "Weight", "Face", "Chrome", "Key", "Hand", "Plain", "Picked", "Enabled", "Visible"],
+        events: &["OnItemClick", "OnItemLongClick", "OnScroll"],
     },
     WidgetSpec {
         name: "Spinner",
@@ -243,6 +243,16 @@ pub static WIDGETS: &[WidgetSpec] = &[
         height: 48,
         props: &["Items", "Selection", "Color", "Enabled", "Visible"],
         events: &["OnItemSelected"],
+    },
+    WidgetSpec {
+        name: "Picture",
+        android: "android.widget.ImageView",
+        desc: "Landroid/widget/ImageView;",
+        group: "Media",
+        width: 328,
+        height: 200,
+        props: &["Enabled", "Visible"],
+        events: &["OnClick", "OnLongClick"],
     },
     WidgetSpec {
         name: "Web",
@@ -337,6 +347,7 @@ pub static PROP_TYPES: &[(&str, &str)] = &[
     ("Items", "String"),
     ("Details", "String"),
     ("Selection", "Integer"),
+    ("Scroll", "Integer"),
     ("Direction", "String"),
     ("Interval", "Integer"),
     ("Bottom", "Boolean"),
@@ -348,6 +359,13 @@ pub static PROP_TYPES: &[(&str, &str)] = &[
     ("Bend", "Integer"),
     ("Rule", "Integer"),
     ("Shade", "Integer"),
+    ("Accent", "Integer"),
+    ("Weight", "Integer"),
+    ("Face", "Integer"),
+    ("Chrome", "Integer"),
+    ("Key", "Integer"),
+    ("Hand", "Integer"),
+    ("Plain", "Integer"),
     ("Picked", "String"),
     ("Height", "Integer"),
 ];
@@ -376,6 +394,13 @@ pub static SETTERS: &[(&str, MethodRef)] = &[
     ("RowSize", MethodRef { owner: "Landroid/widget/ListView;", name: "paintRow", ret: "V", params: &["I", "I"], mode: "row" }),
     ("Rule", MethodRef { owner: "Landroid/widget/ListView;", name: "paintRow", ret: "V", params: &["I", "I"], mode: "row" }),
     ("Shade", MethodRef { owner: "Landroid/widget/ListView;", name: "paintRow", ret: "V", params: &["I", "I"], mode: "row" }),
+    ("Accent", MethodRef { owner: "Landroid/widget/ListView;", name: "paintRow", ret: "V", params: &["I", "I"], mode: "row" }),
+    ("Weight", MethodRef { owner: "Landroid/widget/ListView;", name: "paintRow", ret: "V", params: &["I", "I"], mode: "row" }),
+    ("Face", MethodRef { owner: "Landroid/widget/ListView;", name: "paintRow", ret: "V", params: &["I", "I"], mode: "row" }),
+    ("Chrome", MethodRef { owner: "Landroid/widget/ListView;", name: "paintRow", ret: "V", params: &["I", "I"], mode: "row" }),
+    ("Key", MethodRef { owner: "Landroid/widget/ListView;", name: "paintRow", ret: "V", params: &["I", "I"], mode: "row" }),
+    ("Hand", MethodRef { owner: "Landroid/widget/ListView;", name: "paintRow", ret: "V", params: &["I", "I"], mode: "row" }),
+    ("Plain", MethodRef { owner: "Landroid/widget/ListView;", name: "paintRow", ret: "V", params: &["I", "I"], mode: "row" }),
     ("Bend", MethodRef { owner: "Landroid/view/View;", name: "bend", ret: "V", params: &["I"], mode: "bend" }),
     ("Picked", MethodRef { owner: "Landroid/widget/ListView;", name: "paintPicked", ret: "V", params: &["Ljava/lang/String;"], mode: "picked" }),
     ("Height", MethodRef { owner: "Landroid/view/View;", name: "setDpHeight", ret: "V", params: &["I"], mode: "dp-h" }),
@@ -408,6 +433,8 @@ pub static SETTERS: &[(&str, MethodRef)] = &[
     ("Details", MethodRef { owner: "Landroid/widget/ListView;", name: "setAdapter", ret: "V", params: &["Landroid/widget/ListAdapter;"], mode: "details" }),
     // Applied after the adapter. The listener is attached later, so the first index does not fire.
     ("Selection", MethodRef { owner: "Landroid/widget/AdapterView;", name: "setSelection", ret: "V", params: &["I"], mode: "int" }),
+    // Puts that row at the top of the list. The y offset stays 0.
+    ("Scroll", MethodRef { owner: "Landroid/widget/AbsListView;", name: "setSelectionFromTop", ret: "V", params: &["I", "I"], mode: "scroll" }),
     // Vertical is 1 and Horizontal is 0. place_widget writes the design-time value.
     ("Direction", MethodRef { owner: "Landroid/widget/LinearLayout;", name: "setOrientation", ret: "V", params: &["I"], mode: "orient" }),
     // Stored on the timer object. The call site is DroideTick.setInterval, not a view method.

@@ -210,6 +210,89 @@ impl Compiler {
             3,
             5,
         ));
+        let mut step_row = Asm::new();
+        emit_step_row(&mut step_row, &class_desc(&self.package, "DroideCard"));
+        cls.method(MethodModel::new(
+            "stepRow",
+            "V",
+            vec!["Landroid/view/View;".into(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(step_row),
+            16,
+            2,
+            5,
+        ));
+        let mut wrap_rows = Asm::new();
+        emit_wrap_rows(&mut wrap_rows, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "wrapRows",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "Landroid/view/View;".into(),
+                "Landroid/view/View;".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(wrap_rows),
+            16,
+            4,
+            4,
+        ));
+        let mut arm_row = Asm::new();
+        emit_arm_row(
+            &mut arm_row,
+            &self.rt_desc,
+            &class_desc(&self.package, "DroideCard"),
+        );
+        cls.method(MethodModel::new(
+            "armRow",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(arm_row),
+            16,
+            4,
+            4,
+        ));
+        let mut step_foot = Asm::new();
+        emit_step_foot(&mut step_foot, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "stepFoot",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(step_foot),
+            16,
+            4,
+            5,
+        ));
+        let mut row_view = Asm::new();
+        emit_row_view(&mut row_view, &self.package);
+        cls.method(MethodModel::new(
+            "rowView",
+            "Landroid/view/View;",
+            vec![
+                "Landroid/content/Context;".into(),
+                "Landroid/view/View;".into(),
+                "Ljava/lang/Object;".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(row_view),
+            12,
+            3,
+            4,
+        ));
         let mut lift = Asm::new();
         emit_lift(&mut lift, &self.rt_desc);
         cls.method(MethodModel::new(
@@ -218,6 +301,18 @@ impl Compiler {
             vec!["Landroid/view/View;".into(), "I".into()],
             ACC_PUBLIC | ACC_STATIC,
             Some(lift),
+            8,
+            2,
+            2,
+        ));
+        let mut sides = Asm::new();
+        emit_sides(&mut sides, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "sides",
+            "V",
+            vec!["Landroid/view/View;".into(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(sides),
             8,
             2,
             2,
@@ -240,6 +335,537 @@ impl Compiler {
             5,
             3,
         ));
+        let mut sheet = Asm::new();
+        emit_sheet(&mut sheet, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "sheet",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(sheet),
+            16,
+            3,
+            3,
+        ));
+        let mut mast = Asm::new();
+        emit_mast(&mut mast, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "mast",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(mast),
+            16,
+            3,
+            3,
+        ));
+        let mut bezel = Asm::new();
+        emit_bezel(&mut bezel, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "bezel",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(bezel),
+            16,
+            4,
+            3,
+        ));
+        let mut lip = Asm::new();
+        emit_lip(&mut lip, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "lip",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(lip),
+            16,
+            4,
+            3,
+        ));
+        let mut ledge = Asm::new();
+        emit_ledge(&mut ledge, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "ledge",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(ledge),
+            16,
+            4,
+            3,
+        ));
+        let mut groove = Asm::new();
+        emit_groove(&mut groove, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "groove",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(groove),
+            16,
+            4,
+            3,
+        ));
+        let mut stud = Asm::new();
+        emit_stud(&mut stud, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "stud",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(stud),
+            16,
+            4,
+            3,
+        ));
+        let mut digits = Asm::new();
+        emit_ink_digits(&mut digits);
+        cls.method(MethodModel::new(
+            "inkDigits",
+            "V",
+            vec!["Landroid/view/View;".into(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(digits),
+            16,
+            2,
+            5,
+        ));
+        let mut well = Asm::new();
+        emit_well(&mut well, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "well",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(well),
+            16,
+            4,
+            5,
+        ));
+        let mut fill = Asm::new();
+        emit_fill(&mut fill, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "fill",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(fill),
+            16,
+            3,
+            3,
+        ));
+        let mut stroke = Asm::new();
+        emit_stroke(&mut stroke, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "stroke",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(stroke),
+            16,
+            4,
+            3,
+        ));
+        let mut soft = Asm::new();
+        emit_soft(&mut soft, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "soft",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(soft),
+            16,
+            3,
+            3,
+        ));
+        let mut veil = Asm::new();
+        emit_veil(&mut veil);
+        cls.method(MethodModel::new(
+            "veil",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(veil),
+            16,
+            3,
+            3,
+        ));
+        let mut pad = Asm::new();
+        emit_pad(&mut pad, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "pad",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(pad),
+            16,
+            5,
+            5,
+        ));
+        let mut bare = Asm::new();
+        emit_bare(&mut bare);
+        cls.method(MethodModel::new(
+            "bare",
+            "V",
+            vec!["Landroid/view/View;".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(bare),
+            8,
+            1,
+            5,
+        ));
+        let mut brass = Asm::new();
+        emit_brass(&mut brass, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "brass",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(brass),
+            16,
+            4,
+            3,
+        ));
+        let mut inlay = Asm::new();
+        emit_inlay(&mut inlay, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "inlay",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(inlay),
+            16,
+            4,
+            3,
+        ));
+        let mut recess = Asm::new();
+        emit_recess(&mut recess, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "recess",
+            "V",
+            vec!["Landroid/view/View;".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(recess),
+            16,
+            1,
+            3,
+        ));
+        let mut drop_mark = Asm::new();
+        emit_drop(&mut drop_mark, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "drop",
+            "V",
+            vec!["Landroid/view/View;".into(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(drop_mark),
+            16,
+            2,
+            5,
+        ));
+        let mut shed = Asm::new();
+        emit_shed(&mut shed, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "shed",
+            "V",
+            vec!["Landroid/view/View;".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(shed),
+            16,
+            1,
+            5,
+        ));
+        let mut vault = Asm::new();
+        emit_vault(&mut vault, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "vault",
+            "V",
+            vec!["Landroid/view/View;".into(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(vault),
+            16,
+            2,
+            3,
+        ));
+        let mut crest = Asm::new();
+        emit_crest(&mut crest, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "crest",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(crest),
+            16,
+            4,
+            3,
+        ));
+        let mut caps = Asm::new();
+        emit_caps(&mut caps);
+        cls.method(MethodModel::new(
+            "caps",
+            "V",
+            vec!["Landroid/view/View;".into(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(caps),
+            8,
+            2,
+            2,
+        ));
+        let mut track = Asm::new();
+        emit_track(&mut track);
+        cls.method(MethodModel::new(
+            "track",
+            "V",
+            vec![
+                "Landroid/widget/TextView;".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(track),
+            8,
+            3,
+            2,
+        ));
+        let mut slip = Asm::new();
+        emit_slip(&mut slip, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "slip",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(slip),
+            16,
+            4,
+            3,
+        ));
+        let mut mark_year = Asm::new();
+        emit_mark_year(&mut mark_year, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "markYear",
+            "V",
+            vec!["Landroid/widget/TextView;".into(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(mark_year),
+            16,
+            2,
+            5,
+        ));
+        let mut fold_head = Asm::new();
+        emit_fold_head(&mut fold_head, &class_desc(&self.package, "DroideRows"));
+        cls.method(MethodModel::new(
+            "foldHead",
+            "I",
+            vec![
+                "Landroid/view/View;".into(),
+                class_desc(&self.package, "DroideRows"),
+                "I".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(fold_head),
+            16,
+            5,
+            5,
+        ));
+        let mut row_gap = Asm::new();
+        emit_row_gap(&mut row_gap, &class_desc(&self.package, "DroideRows"));
+        cls.method(MethodModel::new(
+            "rowGap",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                class_desc(&self.package, "DroideRows"),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(row_gap),
+            8,
+            3,
+            5,
+        ));
+        let mut rim = Asm::new();
+        emit_rim(&mut rim, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "rim",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(rim),
+            8,
+            4,
+            3,
+        ));
+        let mut rail_marks = Asm::new();
+        emit_rail_marks(
+            &mut rail_marks,
+            &class_desc(&self.package, "DroideRows"),
+            &self.rt_desc,
+            &class_desc(&self.package, "DroideRailLater"),
+        );
+        cls.method(MethodModel::new(
+            "railMarks",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "Landroid/view/View;".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(rail_marks),
+            16,
+            2,
+            5,
+        ));
+        let mut frame = Asm::new();
+        emit_frame(&mut frame, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "frame",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(frame),
+            16,
+            3,
+            5,
+        ));
+        let mut panel = Asm::new();
+        emit_panel(&mut panel, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "panel",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(panel),
+            16,
+            4,
+            5,
+        ));
+        let mut caret = Asm::new();
+        emit_caret(&mut caret, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "caret",
+            "V",
+            vec!["Landroid/view/View;".into(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(caret),
+            8,
+            2,
+            3,
+        ));
+        let mut tune = Asm::new();
+        emit_tune(&mut tune, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "tune",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(tune),
+            16,
+            5,
+            5,
+        ));
         let mut wash = Asm::new();
         emit_wash(&mut wash, &self.rt_desc);
         cls.method(MethodModel::new(
@@ -256,6 +882,64 @@ impl Compiler {
             3,
             3,
         ));
+        let mut tint = Asm::new();
+        emit_tint(&mut tint);
+        cls.method(MethodModel::new(
+            "tint",
+            "I",
+            vec!["I".into(), "I".into(), "I".into(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(tint),
+            16,
+            4,
+            0,
+        ));
+        let mut mix_ink = Asm::new();
+        emit_mix_ink(&mut mix_ink, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "mixInk",
+            "I",
+            vec!["I".into(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(mix_ink),
+            8,
+            2,
+            4,
+        ));
+        let mut rule_band = Asm::new();
+        emit_rule_band(&mut rule_band);
+        cls.method(MethodModel::new(
+            "ruleBand",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(rule_band),
+            16,
+            4,
+            4,
+        ));
+        let mut glow = Asm::new();
+        emit_glow(&mut glow, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "glow",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "Ljava/lang/String;".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(glow),
+            16,
+            4,
+            4,
+        ));
         let mut shade = Asm::new();
         emit_shade(&mut shade);
         cls.method(MethodModel::new(
@@ -267,6 +951,205 @@ impl Compiler {
             16,
             2,
             3,
+        ));
+        let mut pattern = Asm::new();
+        emit_pattern(&mut pattern, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "pattern",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(pattern),
+            16,
+            4,
+            4,
+        ));
+        let mut glass = Asm::new();
+        emit_glass(&mut glass, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "glass",
+            "V",
+            vec!["Landroid/view/View;".into(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(glass),
+            16,
+            2,
+            3,
+        ));
+        let mut drift = Asm::new();
+        emit_drift(&mut drift, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "drift",
+            "V",
+            vec!["Landroid/view/View;".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(drift),
+            16,
+            1,
+            4,
+        ));
+        let mut show_pic = Asm::new();
+        emit_show_pic(&mut show_pic);
+        cls.method(MethodModel::new(
+            "showPic",
+            "V",
+            vec!["Landroid/widget/ImageView;".into(), "Ljava/lang/String;".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(show_pic),
+            16,
+            2,
+            3,
+        ));
+        let mut thumb = Asm::new();
+        emit_thumb(&mut thumb, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "thumb",
+            "V",
+            vec!["Landroid/widget/TextView;".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(thumb),
+            16,
+            1,
+            5,
+        ));
+        let mut period_color = Asm::new();
+        emit_period_color(&mut period_color, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "periodColor",
+            "I",
+            vec!["Landroid/widget/TextView;".into(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(period_color),
+            12,
+            2,
+            3,
+        ));
+        let mut soften = Asm::new();
+        emit_soften(&mut soften);
+        cls.method(MethodModel::new(
+            "soften",
+            "Ljava/lang/String;",
+            vec!["Ljava/lang/String;".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(soften),
+            12,
+            1,
+            2,
+        ));
+        let mut card_foot = Asm::new();
+        emit_foot_gap(&mut card_foot, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "cardFoot",
+            "V",
+            vec!["Landroid/widget/TextView;".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(card_foot),
+            8,
+            1,
+            5,
+        ));
+        let mut lead = Asm::new();
+        emit_lead(&mut lead, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "lead",
+            "V",
+            vec!["Landroid/widget/TextView;".into(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(lead),
+            8,
+            2,
+            5,
+        ));
+        let mut lift_see = Asm::new();
+        emit_lift_see(&mut lift_see, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "liftSee",
+            "V",
+            vec!["Landroid/widget/TextView;".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(lift_see),
+            8,
+            1,
+            3,
+        ));
+        let mut join_site = Asm::new();
+        emit_join_site(&mut join_site);
+        cls.method(MethodModel::new(
+            "joinSite",
+            "Ljava/lang/String;",
+            vec![
+                "Landroid/view/View;".into(),
+                "Ljava/lang/String;".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(join_site),
+            8,
+            2,
+            2,
+        ));
+        let mut site_line = Asm::new();
+        let track = class_desc(&self.package, "DroideTrack");
+        emit_site_line(&mut site_line, &track);
+        cls.method(MethodModel::new(
+            "siteLine",
+            "V",
+            vec![
+                "Landroid/widget/TextView;".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(site_line),
+            8,
+            3,
+            5,
+        ));
+        let mut site_url = Asm::new();
+        let rows = self.rt_desc.replace("DroideRt", "DroideRows");
+        emit_site_url(&mut site_url, &self.rt_desc, &rows);
+        cls.method(MethodModel::new(
+            "siteUrl",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "Ljava/lang/Object;".into(),
+                rows.clone(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(site_url),
+            12,
+            4,
+            5,
+        ));
+        let mut lift_body = Asm::new();
+        emit_lift_body(&mut lift_body, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "liftBody",
+            "V",
+            vec!["Landroid/widget/TextView;".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(lift_body),
+            8,
+            1,
+            5,
+        ));
+        let mut quote_marks = Asm::new();
+        emit_quote_marks(&mut quote_marks);
+        cls.method(MethodModel::new(
+            "quoteMarks",
+            "V",
+            vec!["Landroid/widget/TextView;".into(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(quote_marks),
+            16,
+            2,
+            5,
         ));
         let mut desk = Asm::new();
         emit_desk(&mut desk, &self.rt_desc);
@@ -452,6 +1335,21 @@ impl Compiler {
             2,
             3,
         ));
+        let mut open_url = Asm::new();
+        emit_open_url(&mut open_url);
+        cls.method(MethodModel::new(
+            "openUrl",
+            "Z",
+            vec![
+                "Landroid/content/Context;".into(),
+                "Ljava/lang/String;".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(open_url),
+            8,
+            2,
+            3,
+        ));
         // After share, so the first SEND string in a listing is still the share method.
         let mut incoming = Asm::new();
         emit_incoming(&mut incoming);
@@ -502,6 +1400,18 @@ impl Compiler {
             Some(line_count),
             6,
             1,
+            2,
+        ));
+        let mut store_bytes = Asm::new();
+        emit_store_bytes(&mut store_bytes);
+        cls.method(MethodModel::new(
+            "storeBytes",
+            "I",
+            vec!["Landroid/content/Context;".into(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(store_bytes),
+            12,
+            2,
             2,
         ));
         let mut toggle_line = Asm::new();
@@ -724,6 +1634,22 @@ impl Compiler {
             2,
             3,
         ));
+        let mut place_of = Asm::new();
+        emit_place_of(&mut place_of);
+        cls.method(MethodModel::new(
+            "placeOf",
+            "Ljava/lang/String;",
+            vec![
+                "Ljava/lang/String;".into(),
+                "Ljava/lang/String;".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(place_of),
+            16,
+            3,
+            3,
+        ));
         let mut journal_details = Asm::new();
         emit_journal_details(&mut journal_details, &self.rt_desc);
         cls.method(MethodModel::new(
@@ -778,6 +1704,18 @@ impl Compiler {
             vec!["Ljava/lang/String;".into(), "Ljava/lang/String;".into()],
             ACC_PUBLIC | ACC_STATIC,
             Some(before),
+            8,
+            2,
+            3,
+        ));
+        let mut after = Asm::new();
+        emit_after(&mut after);
+        cls.method(MethodModel::new(
+            "after",
+            "Ljava/lang/String;",
+            vec!["Ljava/lang/String;".into(), "Ljava/lang/String;".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(after),
             8,
             2,
             3,
@@ -929,6 +1867,187 @@ impl Compiler {
             3,
             3,
         ));
+        let mut task_box = Asm::new();
+        emit_task_box(&mut task_box, &rows_desc, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "taskBox",
+            "V",
+            vec!["Landroid/view/View;".into(), rows_desc.clone(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(task_box),
+            12,
+            3,
+            5,
+        ));
+        let mut face_of = Asm::new();
+        emit_face_of(&mut face_of);
+        cls.method(MethodModel::new(
+            "faceOf",
+            "Landroid/graphics/Typeface;",
+            vec!["I".into(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(face_of),
+            8,
+            2,
+            2,
+        ));
+        let mut face_walk = Asm::new();
+        emit_face_walk(&mut face_walk, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "faceWalk",
+            "V",
+            vec!["Landroid/view/View;".into(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(face_walk),
+            12,
+            2,
+            2,
+        ));
+        let mut face_page = Asm::new();
+        emit_face_page(&mut face_page, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "facePage",
+            "V",
+            vec!["Landroid/app/Activity;".into(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(face_page),
+            8,
+            2,
+            2,
+        ));
+        let mut mark_face = Asm::new();
+        emit_mark_face(&mut mark_face, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "markFace",
+            "V",
+            vec!["Landroid/widget/TextView;".into(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(mark_face),
+            8,
+            2,
+            2,
+        ));
+        let mut strong = Asm::new();
+        emit_strong(&mut strong, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "strong",
+            "V",
+            vec!["Landroid/widget/TextView;".into(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(strong),
+            8,
+            2,
+            3,
+        ));
+        let mut inset = Asm::new();
+        emit_inset(&mut inset, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "inset",
+            "V",
+            vec!["Landroid/view/View;".into(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(inset),
+            8,
+            2,
+            5,
+        ));
+        let mut upper = Asm::new();
+        emit_upper(&mut upper);
+        cls.method(MethodModel::new(
+            "upper",
+            "Ljava/lang/String;",
+            vec!["Ljava/lang/String;".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(upper),
+            4,
+            1,
+            1,
+        ));
+        let mut mark_line = Asm::new();
+        emit_mark_line(&mut mark_line);
+        cls.method(MethodModel::new(
+            "markLine",
+            "Ljava/lang/String;",
+            vec!["Ljava/lang/String;".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(mark_line),
+            8,
+            1,
+            5,
+        ));
+        let mut strike = Asm::new();
+        emit_strike(&mut strike);
+        cls.method(MethodModel::new(
+            "strike",
+            "V",
+            vec!["Landroid/view/View;".into(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(strike),
+            8,
+            2,
+            5,
+        ));
+        let mut ready_row = Asm::new();
+        emit_ready_row(&mut ready_row, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "readyRow",
+            "V",
+            vec!["Landroid/view/View;".into(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(ready_row),
+            12,
+            2,
+            5,
+        ));
+        let mut now_line = Asm::new();
+        emit_now_line(&mut now_line, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "nowLine",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(now_line),
+            16,
+            4,
+            5,
+        ));
+        let mut now_coin = Asm::new();
+        emit_now_coin(&mut now_coin, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "nowCoin",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(now_coin),
+            16,
+            3,
+            5,
+        ));
+        let mut now_double = Asm::new();
+        emit_now_double(&mut now_double, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "nowDouble",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(now_double),
+            16,
+            3,
+            5,
+        ));
         let mut span = Asm::new();
         emit_paint_span(&mut span, &rows_desc, &class_desc(&self.package, "DroideRail"));
         cls.method(MethodModel::new(
@@ -1052,6 +2171,35 @@ impl Compiler {
             4,
             5,
         ));
+        let mut paint_tag = Asm::new();
+        emit_paint_tag(&mut paint_tag, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "paintTag",
+            "V",
+            vec![
+                "Landroid/view/View;".into(),
+                "Ljava/lang/String;".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(paint_tag),
+            16,
+            4,
+            5,
+        ));
+        let mut place_kind = Asm::new();
+        emit_place_kind(&mut place_kind, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "placeKind",
+            "V",
+            vec!["Landroid/view/View;".into(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(place_kind),
+            8,
+            2,
+            5,
+        ));
         let mut badge = Asm::new();
         emit_badge(&mut badge);
         cls.method(MethodModel::new(
@@ -1068,6 +2216,30 @@ impl Compiler {
             16,
             4,
             5,
+        ));
+        let mut catalog_face = Asm::new();
+        emit_catalog_face(&mut catalog_face);
+        cls.method(MethodModel::new(
+            "catalogFace",
+            "I",
+            vec!["Ljava/lang/String;".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(catalog_face),
+            8,
+            1,
+            2,
+        ));
+        let mut catalog_ink = Asm::new();
+        emit_catalog_ink(&mut catalog_ink);
+        cls.method(MethodModel::new(
+            "catalogInk",
+            "I",
+            vec!["Ljava/lang/String;".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(catalog_ink),
+            8,
+            1,
+            2,
         ));
         let mut sill = Asm::new();
         emit_sill(&mut sill);
@@ -1086,6 +2258,19 @@ impl Compiler {
             4,
             5,
         ));
+        // Bend 19 is the Mac window title. The sill draws the words; this paints the stripe and the box.
+        let mut mac_stripe = Asm::new();
+        emit_mac_stripe(&mut mac_stripe, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "macStripe",
+            "V",
+            vec!["Landroid/view/View;".into(), "I".into(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(mac_stripe),
+            16,
+            3,
+            5,
+        ));
         let mut page = Asm::new();
         emit_page(&mut page, &self.rt_desc);
         cls.method(MethodModel::new(
@@ -1094,6 +2279,30 @@ impl Compiler {
             vec!["Landroid/app/Activity;".into(), "I".into()],
             ACC_PUBLIC | ACC_STATIC,
             Some(page),
+            8,
+            2,
+            2,
+        ));
+        let mut gloom = Asm::new();
+        emit_gloom(&mut gloom, &self.rt_desc);
+        cls.method(MethodModel::new(
+            "gloom",
+            "V",
+            vec!["Landroid/app/Activity;".into(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(gloom),
+            8,
+            2,
+            2,
+        ));
+        let mut gloom_view = Asm::new();
+        emit_gloom_view(&mut gloom_view, &self.package);
+        cls.method(MethodModel::new(
+            "gloomView",
+            "V",
+            vec!["Landroid/view/View;".into(), "I".into()],
+            ACC_PUBLIC | ACC_STATIC,
+            Some(gloom_view),
             8,
             2,
             2,
@@ -1157,11 +2366,17 @@ impl Compiler {
         search::attach(&mut self.dex, &package, &mut cls);
         index::attach(&mut self.dex, &package, &mut cls);
         self.dex.add(cls);
+        emit_prose_class(&mut self.dex, &self.package);
+        emit_card_class(&mut self.dex, &self.package);
+        emit_weave_class(&mut self.dex, &self.package);
+        emit_gloom_class(&mut self.dex, &self.package);
+        emit_track_class(&mut self.dex, &self.package);
         emit_rows_class(&mut self.dex, &self.package);
         emit_list_scroll(&mut self.dex, &self.package);
         emit_scroll_thumb(&mut self.dex, &self.package);
         emit_inset_background(&mut self.dex, &self.package);
         emit_rail_mark(&mut self.dex, &self.package);
+        emit_rail_later(&mut self.dex, &self.package);
         emit_tick_class(&mut self.dex, &self.package);
     }
 
@@ -1269,6 +2484,9 @@ impl Compiler {
             }
             if let Some(handler) = event_of(&widget.comp, "OnItemSelected") {
                 self.dex.add(self.select_listener(form, &desc, widget, handler)?);
+            }
+            if let Some(handler) = event_of(&widget.comp, "OnScroll") {
+                self.dex.add(self.scroll_listener(form, &desc, widget, handler)?);
             }
             if let Some(handler) = event_of(&widget.comp, "OnChange") {
                 self.dex.add(self.change_listener(form, &desc, widget, handler)?);
@@ -1702,6 +2920,52 @@ impl Compiler {
         if kind == "Timer" {
             return self.place_timer(asm, form, desc, this, comp);
         }
+        if kind == "Date" {
+            // Holo still draws three spinners. The current theme draws a calendar that
+            // ignores setCalendarViewShown and spills out of the note.
+            asm.invoke(
+                "virtual",
+                method(
+                    "Landroid/content/Context;",
+                    "getResources",
+                    "Landroid/content/res/Resources;",
+                    &[],
+                ),
+                &[this],
+            );
+            asm.move_result(3, true);
+            asm.const_string(4, "Theme.Holo.Light");
+            asm.const_string(5, "style");
+            asm.const_string(2, "android");
+            asm.invoke(
+                "virtual",
+                method(
+                    "Landroid/content/res/Resources;",
+                    "getIdentifier",
+                    "I",
+                    &["Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"],
+                ),
+                &[3, 4, 5, 2],
+            );
+            asm.move_result(3, false);
+            asm.new_instance(4, "Landroid/view/ContextThemeWrapper;");
+            asm.invoke(
+                "direct",
+                method(
+                    "Landroid/view/ContextThemeWrapper;",
+                    "<init>",
+                    "V",
+                    &["Landroid/content/Context;", "I"],
+                ),
+                &[4, this, 3],
+            );
+            asm.new_instance(2, wdesc);
+            asm.invoke(
+                "direct",
+                method(wdesc, "<init>", "V", &["Landroid/content/Context;"]),
+                &[2, 4],
+            );
+        } else {
         asm.new_instance(2, wdesc);
         if kind == "Progress" {
             // Null AttributeSet plus android.R.attr.progressBarStyleHorizontal (0x01010078).
@@ -1756,6 +3020,7 @@ impl Compiler {
                 method(wdesc, "<init>", "V", &["Landroid/content/Context;"]),
                 &[2, this],
             );
+        }
         }
         if kind == "Button" {
             asm.const_(4, 0);
@@ -2106,6 +3371,9 @@ impl Compiler {
                 &[2, 4],
             );
         }
+        // setOnScrollListener calls onScroll before it returns. The field has to
+        // exist by then, or the handler reads a null view.
+        asm.iput_obj(2, this, field(desc, comp_name, wdesc));
         if event_of(comp, "OnClick").is_some() {
             let ldesc = class_desc(&self.package, &format!("{}$Click${}", form.name, comp_name));
             asm.new_instance(3, &ldesc);
@@ -2181,6 +3449,21 @@ impl Compiler {
                 &[2, 3],
             );
         }
+        if event_of(comp, "OnScroll").is_some() {
+            let ldesc = class_desc(&self.package, &format!("{}$Scroll${}", form.name, comp_name));
+            asm.new_instance(3, &ldesc);
+            asm.invoke("direct", method(&ldesc, "<init>", "V", &[desc]), &[3, this]);
+            asm.invoke(
+                "virtual",
+                method(
+                    "Landroid/widget/AbsListView;",
+                    "setOnScrollListener",
+                    "V",
+                    &["Landroid/widget/AbsListView$OnScrollListener;"],
+                ),
+                &[2, 3],
+            );
+        }
         if event_of(comp, "OnChange").is_some() {
             if kind == "Date" {
                 self.wire_date(asm, form, desc, this, comp_name, props)?;
@@ -2203,7 +3486,6 @@ impl Compiler {
                 &[1, 2],
             );
         }
-        asm.iput_obj(2, this, field(desc, comp_name, wdesc));
         Ok(())
     }
 
@@ -2795,6 +4077,98 @@ impl Compiler {
         Ok(cls)
     }
 
+    fn scroll_listener(
+        &self,
+        form: &FormChecked,
+        form_desc: &str,
+        widget: &WidgetRef,
+        handler: &str,
+    ) -> Result<ClassModel, CompileError> {
+        let lname = format!("{}$Scroll${}", form.name, widget.name);
+        let desc = class_desc(&self.package, &lname);
+        let source = format!("{}.droid", form.name);
+        let mut cls = ClassModel::new(&desc, "Ljava/lang/Object;", ACC_PUBLIC, &source);
+        cls.interfaces()
+            .push("Landroid/widget/AbsListView$OnScrollListener;".to_string());
+        cls.field("this$0", form_desc, ACC_PUBLIC);
+        let mut init = Asm::new();
+        init.invoke(
+            "direct",
+            method("Ljava/lang/Object;", "<init>", "V", &[]),
+            &[0],
+        );
+        init.iput_obj(1, 0, field(&desc, "this$0", form_desc));
+        init.ret(0, "void");
+        cls.method(MethodModel::new(
+            "<init>",
+            "V",
+            vec![form_desc.to_string()],
+            ACC_PUBLIC | ACC_CONSTRUCTOR,
+            Some(init),
+            2,
+            2,
+            1,
+        ));
+        let rec = form
+            .routines
+            .get(&handler.to_lowercase())
+            .ok_or_else(|| CompileError::bare(format!("{handler} is not declared")))?;
+        let key = handler_key(form_desc, rec)?;
+        let mut state = Asm::new();
+        state.ret(0, "void");
+        cls.method(MethodModel::new(
+            "onScrollStateChanged",
+            "V",
+            vec!["Landroid/widget/AbsListView;".into(), "I".into()],
+            ACC_PUBLIC,
+            Some(state),
+            3,
+            3,
+            0,
+        ));
+        let mut scroll = Asm::new();
+        // registers 8, ins 5. v3 is this, v4 the list, v5 the first visible row.
+        // The desk tile scrolls with the rows. A list with no tile ignores this.
+        scroll.invoke(
+            "static",
+            method(&self.rt_desc, "drift", "V", &["Landroid/view/View;"]),
+            &[4],
+        );
+        scroll.iget_obj(0, 3, field(&desc, "this$0", form_desc));
+        let outs = match rec.params.first().map(String::as_str) {
+            None => {
+                scroll.invoke("virtual", key, &[0]);
+                1
+            }
+            Some("Integer") => {
+                scroll.invoke("virtual", key, &[0, 5]);
+                2
+            }
+            Some(other) => {
+                return Err(CompileError::bare(format!(
+                    "OnScroll parameter {other} is not supported"
+                )));
+            }
+        };
+        scroll.ret(0, "void");
+        cls.method(MethodModel::new(
+            "onScroll",
+            "V",
+            vec![
+                "Landroid/widget/AbsListView;".into(),
+                "I".into(),
+                "I".into(),
+                "I".into(),
+            ],
+            ACC_PUBLIC,
+            Some(scroll),
+            8,
+            5,
+            outs,
+        ));
+        Ok(cls)
+    }
+
     fn select_listener(
         &self,
         form: &FormChecked,
@@ -3260,6 +4634,13 @@ impl<'a> Gen<'a> {
                 "muted" => 3,
                 "rule" => 6,
                 "shade" => 7,
+                "accent" => 8,
+                "weight" => 9,
+                "face" => 10,
+                "chrome" => 11,
+                "key" => 12,
+                "hand" => 13,
+                "plain" => 14,
                 _ => 4,
             };
             let slot = self.alloc()?;
@@ -3325,6 +4706,21 @@ impl<'a> Gen<'a> {
                     &[wreg, vreg],
                 );
             }
+            return Ok(());
+        }
+        if spec.mode == "scroll" {
+            let y = self.alloc()?;
+            self.asm.const_(y, 0);
+            self.invoke(
+                "virtual",
+                method(
+                    "Landroid/widget/AbsListView;",
+                    "setSelectionFromTop",
+                    "V",
+                    &["I", "I"],
+                ),
+                &[wreg, vreg, y],
+            );
             return Ok(());
         }
         if spec.mode == "lines" || spec.mode == "details" {
@@ -4194,6 +5590,20 @@ impl<'a> Gen<'a> {
                 self.release_to(start);
                 Ok(None)
             }
+            "Gloom" => {
+                let this = self
+                    .frame
+                    .this
+                    .ok_or_else(|| CompileError::bare("Gloom outside a form"))?;
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(&rt, "gloom", "V", &["Landroid/app/Activity;", "I"]),
+                    &[this, arg_regs[0]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
             "Grow" => {
                 let rt = class_desc(&self.package, "DroideRt");
                 self.invoke(
@@ -4254,11 +5664,41 @@ impl<'a> Gen<'a> {
                 self.release_to(start);
                 Ok(None)
             }
+            "WrapRows" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &rt,
+                        "wrapRows",
+                        "V",
+                        &[
+                            "Landroid/view/View;",
+                            "Landroid/view/View;",
+                            "Landroid/view/View;",
+                            "I",
+                        ],
+                    ),
+                    &[arg_regs[0], arg_regs[1], arg_regs[2], arg_regs[3]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
             "Lift" => {
                 let rt = class_desc(&self.package, "DroideRt");
                 self.invoke(
                     "static",
                     method(&rt, "lift", "V", &["Landroid/view/View;", "I"]),
+                    &[arg_regs[0], arg_regs[1]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Sides" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(&rt, "sides", "V", &["Landroid/view/View;", "I"]),
                     &[arg_regs[0], arg_regs[1]],
                 );
                 self.release_to(start);
@@ -4279,6 +5719,427 @@ impl<'a> Gen<'a> {
                 self.release_to(start);
                 Ok(None)
             }
+            "Sheet" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &rt,
+                        "sheet",
+                        "V",
+                        &["Landroid/view/View;", "I", "I"],
+                    ),
+                    &[arg_regs[0], arg_regs[1], arg_regs[2]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Mast" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &rt,
+                        "mast",
+                        "V",
+                        &["Landroid/view/View;", "I", "I"],
+                    ),
+                    &[arg_regs[0], arg_regs[1], arg_regs[2]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Bezel" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &rt,
+                        "bezel",
+                        "V",
+                        &["Landroid/view/View;", "I", "I", "I"],
+                    ),
+                    &[arg_regs[0], arg_regs[1], arg_regs[2], arg_regs[3]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Ledge" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &rt,
+                        "ledge",
+                        "V",
+                        &["Landroid/view/View;", "I", "I", "I"],
+                    ),
+                    &[arg_regs[0], arg_regs[1], arg_regs[2], arg_regs[3]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Slip" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &rt,
+                        "slip",
+                        "V",
+                        &["Landroid/view/View;", "I", "I", "I"],
+                    ),
+                    &[arg_regs[0], arg_regs[1], arg_regs[2], arg_regs[3]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Groove" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &rt,
+                        "groove",
+                        "V",
+                        &["Landroid/view/View;", "I", "I", "I"],
+                    ),
+                    &[arg_regs[0], arg_regs[1], arg_regs[2], arg_regs[3]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Stud" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &rt,
+                        "stud",
+                        "V",
+                        &["Landroid/view/View;", "I", "I", "I"],
+                    ),
+                    &[arg_regs[0], arg_regs[1], arg_regs[2], arg_regs[3]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "InkDigits" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(&rt, "inkDigits", "V", &["Landroid/view/View;", "I"]),
+                    &[arg_regs[0], arg_regs[1]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Well" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &rt,
+                        "well",
+                        "V",
+                        &["Landroid/view/View;", "I", "I", "I"],
+                    ),
+                    &[arg_regs[0], arg_regs[1], arg_regs[2], arg_regs[3]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Fill" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &rt,
+                        "fill",
+                        "V",
+                        &["Landroid/view/View;", "I", "I"],
+                    ),
+                    &[arg_regs[0], arg_regs[1], arg_regs[2]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Stroke" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &rt,
+                        "stroke",
+                        "V",
+                        &["Landroid/view/View;", "I", "I", "I"],
+                    ),
+                    &[arg_regs[0], arg_regs[1], arg_regs[2], arg_regs[3]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Soft" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &rt,
+                        "soft",
+                        "V",
+                        &["Landroid/view/View;", "I", "I"],
+                    ),
+                    &[arg_regs[0], arg_regs[1], arg_regs[2]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Veil" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &rt,
+                        "veil",
+                        "V",
+                        &["Landroid/view/View;", "I", "I"],
+                    ),
+                    &[arg_regs[0], arg_regs[1], arg_regs[2]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Pad" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &rt,
+                        "pad",
+                        "V",
+                        &["Landroid/view/View;", "I", "I", "I", "I"],
+                    ),
+                    &[arg_regs[0], arg_regs[1], arg_regs[2], arg_regs[3], arg_regs[4]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Bare" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(&rt, "bare", "V", &["Landroid/view/View;"]),
+                    &[arg_regs[0]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Brass" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &rt,
+                        "brass",
+                        "V",
+                        &["Landroid/view/View;", "I", "I", "I"],
+                    ),
+                    &[arg_regs[0], arg_regs[1], arg_regs[2], arg_regs[3]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Inlay" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &rt,
+                        "inlay",
+                        "V",
+                        &["Landroid/view/View;", "I", "I", "I"],
+                    ),
+                    &[arg_regs[0], arg_regs[1], arg_regs[2], arg_regs[3]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Vault" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(&rt, "vault", "V", &["Landroid/view/View;", "I"]),
+                    &[arg_regs[0], arg_regs[1]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Recess" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(&rt, "recess", "V", &["Landroid/view/View;"]),
+                    &[arg_regs[0]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Drop" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(&rt, "drop", "V", &["Landroid/view/View;", "I"]),
+                    &[arg_regs[0], arg_regs[1]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Shed" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(&rt, "shed", "V", &["Landroid/view/View;"]),
+                    &[arg_regs[0]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Crest" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &rt,
+                        "crest",
+                        "V",
+                        &["Landroid/view/View;", "I", "I", "I"],
+                    ),
+                    &[arg_regs[0], arg_regs[1], arg_regs[2], arg_regs[3]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Caps" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(&rt, "caps", "V", &["Landroid/view/View;", "I"]),
+                    &[arg_regs[0], arg_regs[1]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Lip" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &rt,
+                        "lip",
+                        "V",
+                        &["Landroid/view/View;", "I", "I", "I"],
+                    ),
+                    &[arg_regs[0], arg_regs[1], arg_regs[2], arg_regs[3]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Frame" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(&rt, "frame", "V", &["Landroid/view/View;", "I", "I"]),
+                    &[arg_regs[0], arg_regs[1], arg_regs[2]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Panel" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &rt,
+                        "panel",
+                        "V",
+                        &["Landroid/view/View;", "I", "I", "I"],
+                    ),
+                    &[arg_regs[0], arg_regs[1], arg_regs[2], arg_regs[3]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Caret" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(&rt, "caret", "V", &["Landroid/view/View;", "I"]),
+                    &[arg_regs[0], arg_regs[1]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Rim" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &rt,
+                        "rim",
+                        "V",
+                        &["Landroid/view/View;", "I", "I", "I"],
+                    ),
+                    &[arg_regs[0], arg_regs[1], arg_regs[2], arg_regs[3]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "RailMarks" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &rt,
+                        "railMarks",
+                        "V",
+                        &["Landroid/view/View;", "Landroid/view/View;"],
+                    ),
+                    &[arg_regs[0], arg_regs[1]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Track" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &rt,
+                        "track",
+                        "V",
+                        &["Landroid/widget/TextView;", "I", "I"],
+                    ),
+                    &[arg_regs[0], arg_regs[1], arg_regs[2]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Tune" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(&rt, "tune", "V", &["Landroid/view/View;", "I", "I", "I", "I"]),
+                    &[
+                        arg_regs[0],
+                        arg_regs[1],
+                        arg_regs[2],
+                        arg_regs[3],
+                        arg_regs[4],
+                    ],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
             "Wash" => {
                 let rt = class_desc(&self.package, "DroideRt");
                 self.invoke(
@@ -4289,11 +6150,133 @@ impl<'a> Gen<'a> {
                 self.release_to(start);
                 Ok(None)
             }
+            "Tint" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(&rt, "tint", "I", &["I", "I", "I", "I"]),
+                    &[arg_regs[0], arg_regs[1], arg_regs[2], arg_regs[3]],
+                );
+                self.asm.move_result(start, false);
+                self.release_to(start + 1);
+                self.sp = start + 1;
+                if as_stmt {
+                    Ok(None)
+                } else {
+                    Ok(Some((start, "Integer".into())))
+                }
+            }
             "Shade" => {
                 let rt = class_desc(&self.package, "DroideRt");
                 self.invoke(
                     "static",
                     method(&rt, "shade", "V", &["Landroid/view/View;", "I"]),
+                    &[arg_regs[0], arg_regs[1]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Pattern" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &rt,
+                        "pattern",
+                        "V",
+                        &["Landroid/view/View;", "I", "I", "I"],
+                    ),
+                    &[arg_regs[0], arg_regs[1], arg_regs[2], arg_regs[3]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Glass" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(&rt, "glass", "V", &["Landroid/view/View;", "I"]),
+                    &[arg_regs[0], arg_regs[1]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Inset" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(&rt, "inset", "V", &["Landroid/view/View;", "I"]),
+                    &[arg_regs[0], arg_regs[1]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Strike" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(&rt, "strike", "V", &["Landroid/view/View;", "I"]),
+                    &[arg_regs[0], arg_regs[1]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "MarkFace" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &rt,
+                        "markFace",
+                        "V",
+                        &["Landroid/widget/TextView;", "I"],
+                    ),
+                    &[arg_regs[0], arg_regs[1]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Strong" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &rt,
+                        "strong",
+                        "V",
+                        &["Landroid/widget/TextView;", "I"],
+                    ),
+                    &[arg_regs[0], arg_regs[1]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "Upper" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(&rt, "upper", "Ljava/lang/String;", &["Ljava/lang/String;"]),
+                    &[arg_regs[0]],
+                );
+                self.asm.move_result(start, true);
+                self.release_to(start + 1);
+                self.sp = start + 1;
+                if as_stmt {
+                    Ok(None)
+                } else {
+                    Ok(Some((start, "String".into())))
+                }
+            }
+            "ShowPic" => {
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &rt,
+                        "showPic",
+                        "V",
+                        &["Landroid/widget/ImageView;", "Ljava/lang/String;"],
+                    ),
                     &[arg_regs[0], arg_regs[1]],
                 );
                 self.release_to(start);
@@ -4308,6 +6291,20 @@ impl<'a> Gen<'a> {
                 self.invoke(
                     "static",
                     method(&rt, "desk", "V", &["Landroid/app/Activity;", "I"]),
+                    &[this, arg_regs[0]],
+                );
+                self.release_to(start);
+                Ok(None)
+            }
+            "FacePage" => {
+                let this = self
+                    .frame
+                    .this
+                    .ok_or_else(|| CompileError::bare("FacePage outside a form"))?;
+                let rt = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(&rt, "facePage", "V", &["Landroid/app/Activity;", "I"]),
                     &[this, arg_regs[0]],
                 );
                 self.release_to(start);
@@ -4498,6 +6495,43 @@ impl<'a> Gen<'a> {
                     Ok(Some((start, "String".into())))
                 }
             }
+            "Soften" => {
+                let owner = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(&owner, "soften", "Ljava/lang/String;", &["Ljava/lang/String;"]),
+                    &[arg_regs[0]],
+                );
+                self.asm.move_result(start, true);
+                self.release_to(start + 1);
+                self.sp = start + 1;
+                if as_stmt {
+                    Ok(None)
+                } else {
+                    Ok(Some((start, "String".into())))
+                }
+            }
+            "After" => {
+                let owner = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &owner,
+                        "after",
+                        "Ljava/lang/String;",
+                        &["Ljava/lang/String;", "Ljava/lang/String;"],
+                    ),
+                    &[arg_regs[0], arg_regs[1]],
+                );
+                self.asm.move_result(start, true);
+                self.release_to(start + 1);
+                self.sp = start + 1;
+                if as_stmt {
+                    Ok(None)
+                } else {
+                    Ok(Some((start, "String".into())))
+                }
+            }
             "WriteText" => {
                 let this = self.frame.this.ok_or_else(|| {
                     CompileError::bare("WriteText outside a form")
@@ -4600,6 +6634,31 @@ impl<'a> Gen<'a> {
                 self.release_to(start);
                 Ok(None)
             }
+            "OpenUrl" => {
+                let this = self
+                    .frame
+                    .this
+                    .ok_or_else(|| CompileError::bare("OpenUrl outside a form"))?;
+                let owner = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &owner,
+                        "openUrl",
+                        "Z",
+                        &["Landroid/content/Context;", "Ljava/lang/String;"],
+                    ),
+                    &[this, arg_regs[0]],
+                );
+                self.asm.move_result(start, false);
+                self.release_to(start + 1);
+                self.sp = start + 1;
+                if as_stmt {
+                    Ok(None)
+                } else {
+                    Ok(Some((start, "Boolean".into())))
+                }
+            }
             "CopyText" => {
                 let this = self
                     .frame
@@ -4625,6 +6684,31 @@ impl<'a> Gen<'a> {
                     "static",
                     method(&owner, "lineCount", "I", &["Ljava/lang/String;"]),
                     &[arg_regs[0]],
+                );
+                self.asm.move_result(start, false);
+                self.release_to(start + 1);
+                self.sp = start + 1;
+                if as_stmt {
+                    Ok(None)
+                } else {
+                    Ok(Some((start, "Integer".into())))
+                }
+            }
+            "StoreBytes" => {
+                let this = self
+                    .frame
+                    .this
+                    .ok_or_else(|| CompileError::bare("StoreBytes outside a form"))?;
+                let owner = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &owner,
+                        "storeBytes",
+                        "I",
+                        &["Landroid/content/Context;", "I"],
+                    ),
+                    &[this, arg_regs[0]],
                 );
                 self.asm.move_result(start, false);
                 self.release_to(start + 1);
@@ -4805,6 +6889,27 @@ impl<'a> Gen<'a> {
                         &["Ljava/lang/String;", "Ljava/lang/String;"],
                     ),
                     &[arg_regs[0], arg_regs[1]],
+                );
+                self.asm.move_result(start, true);
+                self.release_to(start + 1);
+                self.sp = start + 1;
+                if as_stmt {
+                    Ok(None)
+                } else {
+                    Ok(Some((start, "String".into())))
+                }
+            }
+            "PlaceOf" => {
+                let owner = class_desc(&self.package, "DroideRt");
+                self.invoke(
+                    "static",
+                    method(
+                        &owner,
+                        "placeOf",
+                        "Ljava/lang/String;",
+                        &["Ljava/lang/String;", "Ljava/lang/String;", "I"],
+                    ),
+                    &[arg_regs[0], arg_regs[1], arg_regs[2]],
                 );
                 self.asm.move_result(start, true);
                 self.release_to(start + 1);
@@ -6968,6 +9073,117 @@ fn emit_document_path(asm: &mut Asm) {
 
 /// `v6` is the context and `v7` is the text. An empty handler list skips the chooser,
 /// the same way the camera skips a capture intent nobody handles.
+/// `v6` is the context and `v7` is the address. Returns 1 when an app opens it.
+fn emit_open_url(asm: &mut Asm) {
+    asm.if_zero("eqz", 7, "url_no");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[7],
+    );
+    asm.move_result(0, false);
+    asm.if_zero("eqz", 0, "url_no");
+    asm.const_string(1, ":");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "indexOf", "I", &["Ljava/lang/String;"]),
+        &[7, 1],
+    );
+    asm.move_result(3, false);
+    asm.const_(0, 0);
+    asm.if_cmp("ge", 3, 0, "url_abs");
+    asm.const_string(1, "https://");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "concat", "Ljava/lang/String;", &["Ljava/lang/String;"]),
+        &[1, 7],
+    );
+    asm.move_result(7, true);
+    asm.label("url_abs");
+    asm.invoke(
+        "static",
+        method(
+            "Landroid/net/Uri;",
+            "parse",
+            "Landroid/net/Uri;",
+            &["Ljava/lang/String;"],
+        ),
+        &[7],
+    );
+    asm.move_result(2, true);
+    asm.new_instance(0, "Landroid/content/Intent;");
+    asm.const_string(1, "android.intent.action.VIEW");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/content/Intent;",
+            "<init>",
+            "V",
+            &["Ljava/lang/String;"],
+        ),
+        &[0, 1],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/content/Intent;",
+            "setData",
+            "Landroid/content/Intent;",
+            &["Landroid/net/Uri;"],
+        ),
+        &[0, 2],
+    );
+    asm.move_result(0, true);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/content/Context;",
+            "getPackageManager",
+            "Landroid/content/pm/PackageManager;",
+            &[],
+        ),
+        &[6],
+    );
+    asm.move_result(1, true);
+    asm.const_(3, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/content/pm/PackageManager;",
+            "queryIntentActivities",
+            "Ljava/util/List;",
+            &["Landroid/content/Intent;", "I"],
+        ),
+        &[1, 0, 3],
+    );
+    asm.move_result(1, true);
+    asm.invoke(
+        "interface",
+        method("Ljava/util/List;", "isEmpty", "Z", &[]),
+        &[1],
+    );
+    asm.move_result(3, false);
+    asm.if_zero("nez", 3, "url_miss");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/content/Context;",
+            "startActivity",
+            "V",
+            &["Landroid/content/Intent;"],
+        ),
+        &[6, 0],
+    );
+    asm.const_(0, 1);
+    asm.ret(0, "int");
+    asm.label("url_miss");
+    asm.const_(0, 0);
+    asm.ret(0, "int");
+    asm.label("url_no");
+    asm.const_(0, 0);
+    asm.ret(0, "int");
+}
+
 fn emit_share(asm: &mut Asm) {
     asm.new_instance(0, "Landroid/content/Intent;");
     asm.const_string(1, "android.intent.action.SEND");
@@ -7136,6 +9352,41 @@ fn emit_before(asm: &mut Asm) {
     asm.ret(6, "obj");
 }
 
+/// `v6` is the text and `v7` is the mark. The text after the first mark, or empty.
+fn emit_after(asm: &mut Asm) {
+    asm.const_string(0, "");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[7],
+    );
+    asm.move_result(1, false);
+    asm.if_zero("eqz", 1, "after_none");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "indexOf", "I", &["Ljava/lang/String;"]),
+        &[6, 7],
+    );
+    asm.move_result(2, false);
+    asm.const_(1, 0);
+    asm.if_cmp("lt", 2, 1, "after_none");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[7],
+    );
+    asm.move_result(1, false);
+    asm.binop(0x90, 2, 2, 1, "add-int");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "substring", "Ljava/lang/String;", &["I"]),
+        &[6, 2],
+    );
+    asm.move_result(0, true);
+    asm.label("after_none");
+    asm.ret(0, "obj");
+}
+
 fn emit_line_count(asm: &mut Asm) {
     // v5 is the text.
     asm.invoke(
@@ -7160,6 +9411,73 @@ fn emit_line_count(asm: &mut Asm) {
     asm.array_length(0, 1);
     asm.ret(0, "int");
     asm.label("empty");
+    asm.const_(0, 0);
+    asm.ret(0, "int");
+}
+
+/// `v10` is the context and `v11` is 0 for every file, or 1 for pictures and clips.
+/// The sum is the files kept with the journal. A file over 2 GB is left out.
+fn emit_store_bytes(asm: &mut Asm) {
+    asm.invoke(
+        "virtual",
+        method("Landroid/content/Context;", "getFilesDir", "Ljava/io/File;", &[]),
+        &[10],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("eqz", 0, "sb_none");
+    asm.invoke(
+        "virtual",
+        method("Ljava/io/File;", "listFiles", "[Ljava/io/File;", &[]),
+        &[0],
+    );
+    asm.move_result(1, true);
+    asm.if_zero("eqz", 1, "sb_none");
+    asm.array_length(2, 1);
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.label("sb_loop");
+    asm.if_cmp("ge", 3, 2, "sb_done");
+    asm.aget_object(5, 1, 3);
+    asm.if_zero("eqz", 5, "sb_clear");
+    asm.if_zero("eqz", 11, "sb_add");
+    asm.invoke(
+        "virtual",
+        method("Ljava/io/File;", "getName", "Ljava/lang/String;", &[]),
+        &[5],
+    );
+    asm.move_result(9, true);
+    asm.if_zero("eqz", 9, "sb_clear");
+    asm.const_string(8, "droide-");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "startsWith", "Z", &["Ljava/lang/String;"]),
+        &[9, 8],
+    );
+    asm.move_result(8, false);
+    asm.if_zero("eqz", 8, "sb_clear");
+    asm.label("sb_add");
+    asm.invoke(
+        "virtual",
+        method("Ljava/io/File;", "length", "J", &[]),
+        &[5],
+    );
+    asm.move_result_wide(6);
+    asm.unop(0x84, 8, 6, "long-to-int");
+    asm.binop(0x90, 4, 4, 8, "add-int");
+    asm.const_(6, 0);
+    asm.const_(7, 0);
+    asm.goto("sb_step");
+    asm.label("sb_clear");
+    asm.const_(6, 0);
+    asm.const_(7, 0);
+    asm.label("sb_step");
+    asm.const_(8, 1);
+    asm.binop(0x90, 3, 3, 8, "add-int");
+    asm.goto("sb_loop");
+    asm.label("sb_done");
+    asm.move_(0, 4, false);
+    asm.ret(0, "int");
+    asm.label("sb_none");
     asm.const_(0, 0);
     asm.ret(0, "int");
 }
@@ -9669,6 +11987,183 @@ fn emit_weave_append(asm: &mut Asm, text: u16, tag: &str) {
     asm.move_result(7, true);
 }
 
+/// The place at the first visible row: `2026 November 11`, `2026 November`, or `2026`.
+/// Heading rows are marked `Year`, `Month`, and `Day` in the details list.
+/// Registers 16, ins 3. `v13` is the items, `v14` the marks, and `v15` the row.
+fn emit_place_of(asm: &mut Asm) {
+    emit_split(asm, 13, 2, 7, 12, "pi");
+    emit_split(asm, 14, 3, 8, 12, "pm");
+    asm.const_string(9, "");
+    asm.const_string(10, "");
+    asm.const_string(11, "");
+    asm.const_(4, 0);
+    asm.label("place_loop");
+    asm.if_cmp("ge", 4, 7, "place_build");
+    asm.if_cmp("gt", 4, 15, "place_build");
+    asm.aget_object(5, 2, 4);
+    asm.const_string(6, "");
+    asm.if_cmp("ge", 4, 8, "place_mark");
+    asm.aget_object(6, 3, 4);
+    asm.label("place_mark");
+    asm.const_string(12, "Year");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "equals", "Z", &["Ljava/lang/Object;"]),
+        &[6, 12],
+    );
+    asm.move_result(0, false);
+    asm.if_zero("nez", 0, "place_year");
+    asm.const_string(12, "Month");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "equals", "Z", &["Ljava/lang/Object;"]),
+        &[6, 12],
+    );
+    asm.move_result(0, false);
+    asm.if_zero("nez", 0, "place_month");
+    asm.const_string(12, "Day");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "equals", "Z", &["Ljava/lang/Object;"]),
+        &[6, 12],
+    );
+    asm.move_result(0, false);
+    asm.if_zero("nez", 0, "place_day");
+    asm.goto("place_next");
+    asm.label("place_year");
+    asm.move_(9, 5, true);
+    asm.const_string(10, "");
+    asm.const_string(11, "");
+    asm.goto("place_next");
+    asm.label("place_month");
+    asm.move_(10, 5, true);
+    asm.const_string(11, "");
+    asm.goto("place_next");
+    asm.label("place_day");
+    asm.const_(0, 32);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "lastIndexOf", "I", &["I"]),
+        &[5, 0],
+    );
+    asm.move_result(0, false);
+    asm.const_(1, 0);
+    asm.if_cmp("lt", 0, 1, "place_day_whole");
+    asm.const_(1, 1);
+    asm.binop(0x90, 0, 0, 1, "add-int");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "substring", "Ljava/lang/String;", &["I"]),
+        &[5, 0],
+    );
+    asm.move_result(11, true);
+    asm.goto("place_next");
+    asm.label("place_day_whole");
+    asm.move_(11, 5, true);
+    asm.label("place_next");
+    asm.const_(0, 1);
+    asm.binop(0x90, 4, 4, 0, "add-int");
+    asm.goto("place_loop");
+    asm.label("place_build");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[9],
+    );
+    asm.move_result(0, false);
+    asm.if_zero("eqz", 0, "place_none");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[10],
+    );
+    asm.move_result(0, false);
+    asm.if_zero("eqz", 0, "place_year_only");
+    asm.new_instance(12, "Ljava/lang/StringBuilder;");
+    asm.invoke(
+        "direct",
+        method("Ljava/lang/StringBuilder;", "<init>", "V", &[]),
+        &[12],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Ljava/lang/StringBuilder;",
+            "append",
+            "Ljava/lang/StringBuilder;",
+            &["Ljava/lang/String;"],
+        ),
+        &[12, 9],
+    );
+    asm.move_result(12, true);
+    asm.const_string(5, " ");
+    asm.invoke(
+        "virtual",
+        method(
+            "Ljava/lang/StringBuilder;",
+            "append",
+            "Ljava/lang/StringBuilder;",
+            &["Ljava/lang/String;"],
+        ),
+        &[12, 5],
+    );
+    asm.move_result(12, true);
+    asm.invoke(
+        "virtual",
+        method(
+            "Ljava/lang/StringBuilder;",
+            "append",
+            "Ljava/lang/StringBuilder;",
+            &["Ljava/lang/String;"],
+        ),
+        &[12, 10],
+    );
+    asm.move_result(12, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[11],
+    );
+    asm.move_result(0, false);
+    asm.if_zero("eqz", 0, "place_text");
+    asm.const_string(5, " ");
+    asm.invoke(
+        "virtual",
+        method(
+            "Ljava/lang/StringBuilder;",
+            "append",
+            "Ljava/lang/StringBuilder;",
+            &["Ljava/lang/String;"],
+        ),
+        &[12, 5],
+    );
+    asm.move_result(12, true);
+    asm.invoke(
+        "virtual",
+        method(
+            "Ljava/lang/StringBuilder;",
+            "append",
+            "Ljava/lang/StringBuilder;",
+            &["Ljava/lang/String;"],
+        ),
+        &[12, 11],
+    );
+    asm.move_result(12, true);
+    asm.label("place_text");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "toString", "Ljava/lang/String;", &[]),
+        &[12],
+    );
+    asm.move_result(5, true);
+    asm.ret(5, "obj");
+    asm.label("place_year_only");
+    asm.ret(9, "obj");
+    asm.label("place_none");
+    asm.const_string(5, "");
+    asm.ret(5, "obj");
+}
+
 fn emit_journal_items(asm: &mut Asm, rt: &str) {
     emit_journal(asm, false, rt);
 }
@@ -10794,7 +13289,7 @@ fn emit_two_line(asm: &mut Asm, rows_desc: &str, items: u16, details: u16) {
         ),
         &[5, 0],
     );
-    asm.const_(1, 18);
+    asm.const_(1, 0);
     asm.invoke(
         "virtual",
         method("Landroid/widget/ListView;", "setDividerHeight", "V", &["I"]),
@@ -10861,6 +13356,10 @@ fn emit_set_details(asm: &mut Asm, rows_desc: &str) {
 
 /// `v3` is the view. `TAG_ITEMS` is the row text and `TAG_DETAILS` is the second line.
 fn emit_tagged_string(asm: &mut Asm, key: i64) {
+    asm.if_zero("nez", 3, "tag_view");
+    asm.const_string(0, "");
+    asm.ret(0, "obj");
+    asm.label("tag_view");
     asm.const_(0, key);
     asm.invoke(
         "virtual",
@@ -10911,6 +13410,16 @@ fn emit_rows_init(asm: &mut Asm, rows_desc: &str) {
     asm.const_(0, 0);
     asm.iput(0, 1, field(rows_desc, "rule", "I"));
     asm.iput(0, 1, field(rows_desc, "shade", "I"));
+    asm.const_(0, argb(0x001F_6B4A));
+    asm.iput(0, 1, field(rows_desc, "accent", "I"));
+    asm.const_(0, 2);
+    asm.iput(0, 1, field(rows_desc, "weight", "I"));
+    asm.const_(0, 0);
+    asm.iput(0, 1, field(rows_desc, "face", "I"));
+    asm.iput(0, 1, field(rows_desc, "chrome", "I"));
+    asm.iput(0, 1, field(rows_desc, "key", "I"));
+    asm.iput(0, 1, field(rows_desc, "hand", "I"));
+    asm.iput(0, 1, field(rows_desc, "plain", "I"));
     asm.const_string(0, "");
     asm.iput_obj(0, 1, field(rows_desc, "picked", "Ljava/lang/String;"));
     asm.ret(0, "void");
@@ -11012,6 +13521,1088 @@ fn emit_round_button(
     Ok(())
 }
 
+/// The list divider is off, so each row keeps its own gap.
+/// A collapsed row, a heading, a period, and a period end add nothing here.
+/// Headings already carry their margins, and a period already keeps h-6 plus mb-3.
+/// A note and Now keep mb-3, 12dp. The old gap was 18 raw pixels.
+/// A note also keeps mr-3 or ml-3, 12dp, on the scope-rail side. `hand` is
+/// 1 for the right and -1 for the left. Zero, which tasks and trash leave,
+/// adds no side. Now, a heading, and a period add no side. The card stores
+/// that inset in `rail`. A stepped row keeps the larger of the rail and the
+/// button depth, so the 12dp is not added twice.
+/// List children are AbsListView.LayoutParams, which are not margin params.
+/// The gap is extra bottom padding, and the background is inset by the same
+/// amount so that strip stays the page colour. `seat` stores it so the foot,
+/// the plate, and a stepped fill stop on the face.
+/// `v5` is the row, `v6` the adapter, `v7` the index.
+fn emit_row_gap(asm: &mut Asm, rows: &str) {
+    let card = rows.replace("DroideRows", "DroideCard");
+    let rt = rows.replace("DroideRows", "DroideRt");
+    // A rebound row's padding is the base again. Drop the old step so the next
+    // pass measures from that base instead of subtracting a depth the padding lost.
+    asm.const_(0, TAG_STEP);
+    asm.const_(1, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setTag",
+            "V",
+            &["I", "Ljava/lang/Object;"],
+        ),
+        &[5, 0, 1],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getLayoutParams",
+            "Landroid/view/ViewGroup$LayoutParams;",
+            &[],
+        ),
+        &[5],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("eqz", 0, "gap_clear");
+    asm.iget(1, 0, field("Landroid/view/ViewGroup$LayoutParams;", "height", "I"));
+    asm.const_(2, 0);
+    asm.if_cmp("ne", 1, 2, "gap_open");
+    asm.goto("gap_clear");
+    asm.label("gap_open");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[5],
+    );
+    asm.move_result(2, true);
+    asm.const_(3, 12);
+    asm.invoke(
+        "static",
+        method(
+            &rows.replace("DroideRows", "DroideRt"),
+            "dp",
+            "I",
+            &["Landroid/content/Context;", "I"],
+        ),
+        &[2, 3],
+    );
+    asm.move_result(1, false);
+    asm.iget_obj(2, 6, field(rows, "details", "[Ljava/lang/String;"));
+    asm.if_zero("nez", 2, "gap_len");
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.goto("gap_apply");
+    asm.label("gap_len");
+    asm.array_length(3, 2);
+    asm.if_cmp("lt", 7, 3, "gap_word");
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.goto("gap_apply");
+    asm.label("gap_word");
+    asm.aget_object(2, 2, 7);
+    asm.if_zero("nez", 2, "gap_mark");
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.goto("gap_apply");
+    asm.label("gap_mark");
+    emit_if_heading(asm, 2, "gap_head");
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.goto("gap_apply");
+    asm.label("gap_head");
+    asm.const_(1, 0);
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.label("gap_apply");
+    // A period and its end already keep mb-3 in their own padding. Tag "1" is that mark.
+    asm.const_(0, TAG_RULE);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getTag", "Ljava/lang/Object;", &["I"]),
+        &[5, 0],
+    );
+    asm.move_result(2, true);
+    asm.if_zero("eqz", 2, "gap_pad");
+    asm.check_cast(2, "Ljava/lang/String;");
+    asm.const_string(3, "1");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "equals", "Z", &["Ljava/lang/Object;"]),
+        &[2, 3],
+    );
+    asm.move_result(4, false);
+    asm.if_zero("eqz", 4, "gap_pad");
+    asm.const_(1, 0);
+    asm.label("gap_pad");
+    asm.check_cast(5, &card);
+    asm.iget(0, 6, field(rows, "hand", "I"));
+    asm.if_zero("eqz", 0, "rail_skip");
+    asm.if_zero("eqz", 1, "rail_skip");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/ArrayAdapter;",
+            "getItem",
+            "Ljava/lang/Object;",
+            &["I"],
+        ),
+        &[6, 7],
+    );
+    asm.move_result(2, true);
+    asm.if_zero("eqz", 2, "rail_measure");
+    asm.check_cast(2, "Ljava/lang/String;");
+    asm.const_string(3, "Now");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "equals", "Z", &["Ljava/lang/Object;"]),
+        &[2, 3],
+    );
+    asm.move_result(4, false);
+    asm.if_zero("nez", 4, "rail_now");
+    asm.label("rail_measure");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[5],
+    );
+    asm.move_result(2, true);
+    // mr-3 is 12dp from the border. Turbo's shadow already sticks out 20px,
+    // which is most of that margin, so the inset itself is only the remainder.
+    asm.iget(3, 6, field(rows, "bend", "I"));
+    asm.const_(4, 17);
+    asm.if_cmp("eq", 3, 4, "rail_turbo");
+    asm.const_(3, 12);
+    asm.goto("rail_dp");
+    asm.label("rail_turbo");
+    asm.const_(3, 4);
+    asm.label("rail_dp");
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[2, 3],
+    );
+    asm.move_result(4, false);
+    asm.const_(2, 0);
+    asm.if_cmp("gt", 0, 2, "rail_right");
+    asm.binop(0x91, 4, 2, 4, "sub-int");
+    asm.label("rail_right");
+    // v4 is the rail for this bind. v7 is the rail already baked into the padding.
+    asm.move_(6, 4, false);
+    asm.iget(7, 5, field(&card, "rail", "I"));
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.goto("rail_pad");
+    asm.label("rail_now");
+    asm.goto("rail_skip");
+    asm.label("rail_skip");
+    asm.const_(6, 0);
+    asm.iget(7, 5, field(&card, "rail", "I"));
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.label("rail_pad");
+    // Bottom becomes current - old seat + new seat. The same numbers on the
+    // next bind do not change the padding, so setPadding does not ask for layout.
+    asm.iget(0, 5, field(&card, "seat", "I"));
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingBottom", "I", &[]),
+        &[5],
+    );
+    asm.move_result(4, false);
+    asm.binop(0x91, 4, 4, 0, "sub-int");
+    asm.binop(0x90, 4, 4, 1, "add-int");
+    asm.const_(0, 0);
+    asm.if_cmp("ge", 4, 0, "gap_bottom");
+    asm.move_(4, 0, false);
+    asm.label("gap_bottom");
+    asm.iput(1, 5, field(&card, "seat", "I"));
+    asm.iput(6, 5, field(&card, "rail", "I"));
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingLeft", "I", &[]),
+        &[5],
+    );
+    asm.move_result(0, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingRight", "I", &[]),
+        &[5],
+    );
+    asm.move_result(3, false);
+    asm.const_(2, 0);
+    asm.if_zero("eqz", 7, "rail_old_done");
+    asm.if_cmp("gt", 7, 2, "rail_old_right");
+    asm.binop(0x91, 7, 2, 7, "sub-int");
+    asm.binop(0x91, 0, 0, 7, "sub-int");
+    asm.goto("rail_old_done");
+    asm.label("rail_old_right");
+    asm.binop(0x91, 3, 3, 7, "sub-int");
+    asm.label("rail_old_done");
+    asm.if_zero("eqz", 6, "rail_new_done");
+    asm.if_cmp("gt", 6, 2, "rail_new_right");
+    asm.binop(0x91, 6, 2, 6, "sub-int");
+    asm.binop(0x90, 0, 0, 6, "add-int");
+    asm.goto("rail_new_done");
+    asm.label("rail_new_right");
+    asm.binop(0x90, 3, 3, 6, "add-int");
+    asm.label("rail_new_done");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingTop", "I", &[]),
+        &[5],
+    );
+    asm.move_result(2, false);
+    asm.const_(6, 0);
+    asm.if_cmp("ge", 0, 6, "rail_left_ok");
+    asm.move_(0, 6, false);
+    asm.label("rail_left_ok");
+    asm.if_cmp("ge", 3, 6, "rail_side_ok");
+    asm.move_(3, 6, false);
+    asm.label("rail_side_ok");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[5, 0, 2, 3, 4],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getBackground",
+            "Landroid/graphics/drawable/Drawable;",
+            &[],
+        ),
+        &[5],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("eqz", 0, "gap_bare");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "getClass", "Ljava/lang/Class;", &[]),
+        &[0],
+    );
+    asm.move_result(2, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Class;", "getName", "Ljava/lang/String;", &[]),
+        &[2],
+    );
+    asm.move_result(2, true);
+    asm.const_string(3, "LayerDrawable");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[2, 3],
+    );
+    asm.move_result(4, false);
+    asm.if_zero("nez", 4, "gap_layers");
+    asm.const_(2, 1);
+    asm.new_array(3, 2, "[Landroid/graphics/drawable/Drawable;");
+    asm.const_(4, 0);
+    asm.aput_object(0, 3, 4);
+    asm.new_instance(2, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "<init>",
+            "V",
+            &["[Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[2, 3],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetBottom",
+            "V",
+            &["I", "I"],
+        ),
+        &[2, 4, 1],
+    );
+    asm.iget(0, 5, field(&card, "rail", "I"));
+    asm.const_(3, 0);
+    asm.if_cmp("eq", 0, 3, "rail_layer_set");
+    asm.if_cmp("gt", 0, 3, "rail_layer_right");
+    asm.const_(3, 0);
+    asm.binop(0x91, 0, 3, 0, "sub-int");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetLeft",
+            "V",
+            &["I", "I"],
+        ),
+        &[2, 4, 0],
+    );
+    asm.goto("rail_layer_set");
+    asm.label("rail_layer_right");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetRight",
+            "V",
+            &["I", "I"],
+        ),
+        &[2, 4, 0],
+    );
+    asm.label("rail_layer_set");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[5, 2],
+    );
+    asm.ret(0, "void");
+    asm.label("gap_layers");
+    asm.check_cast(0, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "getNumberOfLayers",
+            "I",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(2, false);
+    // The turbo plaque already leaves 30px under the border for its shadow.
+    // That is the mb-3, so only the remainder is added again.
+    asm.const_(3, 6);
+    asm.if_cmp("ne", 2, 3, "gap_ready");
+    asm.const_(3, 1);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "getLayerInsetBottom",
+            "I",
+            &["I"],
+        ),
+        &[0, 3],
+    );
+    asm.move_result(4, false);
+    asm.const_(3, 30);
+    asm.if_cmp("ne", 4, 3, "gap_ready");
+    asm.if_cmp("gt", 1, 3, "gap_overhang");
+    asm.const_(1, 0);
+    asm.goto("gap_ready");
+    asm.label("gap_overhang");
+    asm.binop(0x91, 1, 1, 3, "sub-int");
+    asm.label("gap_ready");
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.label("gap_loop");
+    asm.if_cmp("ge", 3, 2, "gap_painted");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "getLayerInsetBottom",
+            "I",
+            &["I"],
+        ),
+        &[0, 3],
+    );
+    asm.move_result(4, false);
+    asm.binop(0x90, 4, 4, 1, "add-int");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetBottom",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 3, 4],
+    );
+    asm.iget(6, 5, field(&card, "rail", "I"));
+    asm.const_(4, 0);
+    asm.if_cmp("eq", 6, 4, "rail_loop_next");
+    asm.if_cmp("gt", 6, 4, "rail_loop_right");
+    asm.const_(4, 0);
+    asm.binop(0x91, 6, 4, 6, "sub-int");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "getLayerInsetLeft",
+            "I",
+            &["I"],
+        ),
+        &[0, 3],
+    );
+    asm.move_result(4, false);
+    asm.binop(0x90, 4, 4, 6, "add-int");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetLeft",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 3, 4],
+    );
+    asm.goto("rail_loop_next");
+    asm.label("rail_loop_right");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "getLayerInsetRight",
+            "I",
+            &["I"],
+        ),
+        &[0, 3],
+    );
+    asm.move_result(4, false);
+    asm.binop(0x90, 4, 4, 6, "add-int");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetRight",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 3, 4],
+    );
+    asm.label("rail_loop_next");
+    asm.const_(4, 1);
+    asm.binop(0x90, 3, 3, 4, "add-int");
+    asm.goto("gap_loop");
+    asm.label("gap_painted");
+    asm.ret(0, "void");
+    asm.label("gap_bare");
+    asm.ret(0, "void");
+    asm.label("gap_clear");
+    asm.check_cast(5, &card);
+    asm.const_(1, 0);
+    asm.iput(1, 5, field(&card, "seat", "I"));
+    asm.iput(1, 5, field(&card, "rail", "I"));
+    asm.ret(0, "void");
+}
+
+/// A run of year, month, and day rows is one line, as on the website.
+/// A later row in that run is collapsed. A year with nothing after it stays large.
+/// `v11` is the row, `v12` the adapter, `v13` the index, `v14` the ink, `v15` the muted colour.
+/// Returns 1 when this row was a heading, 0 otherwise.
+fn emit_fold_head(asm: &mut Asm, rows: &str) {
+    let card = rows.replace("DroideRows", "DroideCard");
+    asm.iget_obj(0, 12, field(rows, "details", "[Ljava/lang/String;"));
+    asm.if_zero("eqz", 0, "fold_no");
+    asm.array_length(1, 0);
+    asm.if_cmp("ge", 13, 1, "fold_no");
+    asm.aget_object(2, 0, 13);
+    asm.if_zero("eqz", 2, "fold_no");
+    emit_if_heading(asm, 2, "fold_yes");
+    asm.goto("fold_no");
+    asm.label("fold_yes");
+    asm.const_(3, 0);
+    asm.if_cmp("gt", 13, 3, "fold_prev");
+    asm.const_(4, 0);
+    asm.const_(5, 0);
+    asm.goto("fold_start");
+    asm.label("fold_prev");
+    asm.const_(3, 1);
+    asm.binop(0x91, 3, 13, 3, "sub-int");
+    asm.aget_object(5, 0, 3);
+    asm.if_zero("nez", 5, "fold_prev_word");
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.const_(5, 0);
+    asm.goto("fold_start");
+    asm.label("fold_prev_word");
+    emit_if_heading(asm, 5, "fold_collapse");
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.const_(5, 0);
+    asm.label("fold_start");
+    asm.new_instance(6, "Ljava/lang/StringBuilder;");
+    asm.invoke(
+        "direct",
+        method("Ljava/lang/StringBuilder;", "<init>", "V", &[]),
+        &[6],
+    );
+    asm.move_(8, 13, false);
+    asm.const_(7, -1);
+    asm.label("fold_loop");
+    asm.if_cmp("lt", 8, 1, "fold_step");
+    asm.const_(3, 0);
+    asm.const_(5, 0);
+    asm.goto("fold_built");
+    asm.label("fold_step");
+    asm.aget_object(5, 0, 8);
+    asm.if_zero("nez", 5, "fold_mark");
+    asm.const_(3, 0);
+    asm.goto("fold_built");
+    asm.label("fold_mark");
+    emit_if_heading(asm, 5, "fold_is");
+    asm.const_(3, 0);
+    asm.const_(5, 0);
+    asm.goto("fold_built");
+    asm.label("fold_is");
+    asm.const_string(3, "Day");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "equals", "Z", &["Ljava/lang/Object;"]),
+        &[5, 3],
+    );
+    asm.move_result(4, false);
+    asm.if_zero("eqz", 4, "fold_append");
+    asm.const_(4, 0);
+    asm.if_cmp("ge", 7, 4, "fold_append");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/StringBuilder;", "length", "I", &[]),
+        &[6],
+    );
+    asm.move_result(7, false);
+    asm.label("fold_append");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/ArrayAdapter;",
+            "getItem",
+            "Ljava/lang/Object;",
+            &["I"],
+        ),
+        &[12, 8],
+    );
+    asm.move_result(9, true);
+    asm.if_zero("eqz", 9, "fold_next");
+    asm.check_cast(9, "Ljava/lang/String;");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/StringBuilder;", "length", "I", &[]),
+        &[6],
+    );
+    asm.move_result(4, false);
+    asm.if_zero("eqz", 4, "fold_word");
+    asm.const_string(3, " ");
+    asm.invoke(
+        "virtual",
+        method(
+            "Ljava/lang/StringBuilder;",
+            "append",
+            "Ljava/lang/StringBuilder;",
+            &["Ljava/lang/String;"],
+        ),
+        &[6, 3],
+    );
+    asm.move_result(6, true);
+    asm.label("fold_word");
+    asm.invoke(
+        "virtual",
+        method(
+            "Ljava/lang/StringBuilder;",
+            "append",
+            "Ljava/lang/StringBuilder;",
+            &["Ljava/lang/String;"],
+        ),
+        &[6, 9],
+    );
+    asm.move_result(6, true);
+    asm.const_(9, 0);
+    asm.label("fold_next");
+    asm.const_(4, 1);
+    asm.binop(0x90, 8, 8, 4, "add-int");
+    asm.goto("fold_loop");
+    asm.label("fold_built");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/StringBuilder;", "toString", "Ljava/lang/String;", &[]),
+        &[6],
+    );
+    asm.move_result(3, true);
+    emit_heading_face(asm, rows, &card);
+    asm.const_(6, 0x01020014);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[11, 6],
+    );
+    asm.move_result(9, true);
+    asm.if_zero("eqz", 9, "fold_notext");
+    asm.check_cast(9, "Landroid/widget/TextView;");
+    // Year and month stay at 0. A recycled card must not keep 0.02em.
+    asm.const_(4, 0);
+    asm.unop(0x82, 4, 4, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setLetterSpacing",
+            "V",
+            &["F"],
+        ),
+        &[9, 4],
+    );
+    asm.const_(4, 1);
+    asm.binop(0x90, 4, 13, 4, "add-int");
+    asm.if_cmp("ne", 8, 4, "fold_multi");
+    asm.const_string(5, "Year");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "equals", "Z", &["Ljava/lang/Object;"]),
+        &[2, 5],
+    );
+    asm.move_result(4, false);
+    asm.if_zero("nez", 4, "fold_big");
+    asm.const_string(5, "Month");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "equals", "Z", &["Ljava/lang/Object;"]),
+        &[2, 5],
+    );
+    asm.move_result(4, false);
+    asm.if_zero("nez", 4, "fold_month");
+    asm.move_(6, 15, false);
+    asm.const_(4, 14);
+    asm.goto("fold_plain");
+    asm.label("fold_big");
+    asm.move_(6, 14, false);
+    asm.const_(4, 36);
+    asm.goto("fold_plain");
+    asm.label("fold_month");
+    asm.move_(6, 14, false);
+    asm.const_(4, 20);
+    asm.label("fold_plain");
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setTextColor", "V", &["I"]),
+        &[9, 6],
+    );
+    asm.unop(0x82, 4, 4, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setTextSize", "V", &["F"]),
+        &[9, 4],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setText",
+            "V",
+            &["Ljava/lang/CharSequence;"],
+        ),
+        &[9, 3],
+    );
+    asm.const_(0, 1);
+    asm.ret(0, "int");
+    asm.label("fold_multi");
+    asm.const_(4, 0);
+    asm.if_cmp("lt", 7, 4, "fold_together");
+    asm.new_instance(6, "Landroid/text/SpannableString;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/text/SpannableString;",
+            "<init>",
+            "V",
+            &["Ljava/lang/CharSequence;"],
+        ),
+        &[6, 3],
+    );
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[3],
+    );
+    asm.move_result(8, false);
+    asm.const_(0, 0);
+    asm.if_cmp("le", 7, 0, "fold_day_only");
+    emit_size_span(asm, 6, 0, 7, 19, 14);
+    asm.label("fold_day_only");
+    emit_size_span(asm, 6, 7, 8, 14, 15);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setText",
+            "V",
+            &["Ljava/lang/CharSequence;"],
+        ),
+        &[9, 6],
+    );
+    asm.const_(4, 19);
+    asm.unop(0x82, 4, 4, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setTextSize", "V", &["F"]),
+        &[9, 4],
+    );
+    asm.const_(0, 1);
+    asm.ret(0, "int");
+    asm.label("fold_together");
+    asm.move_(6, 14, false);
+    asm.const_(4, 19);
+    asm.goto("fold_plain");
+    asm.label("fold_collapse");
+    asm.const_(3, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setMinimumHeight", "V", &["I"]),
+        &[11, 3],
+    );
+    asm.const_(6, 0x01020014);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[11, 6],
+    );
+    asm.move_result(9, true);
+    asm.if_zero("nez", 9, "fold_collapse_clear");
+    asm.const_(5, 0);
+    asm.goto("fold_collapse_time");
+    asm.label("fold_collapse_clear");
+    asm.check_cast(9, "Landroid/widget/TextView;");
+    asm.const_string(4, "");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setText",
+            "V",
+            &["Ljava/lang/CharSequence;"],
+        ),
+        &[9, 4],
+    );
+    asm.const_(4, 8);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[9, 4],
+    );
+    asm.const_(9, 0);
+    asm.const_(5, 0);
+    asm.label("fold_collapse_time");
+    asm.const_(6, 0x01020015);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[11, 6],
+    );
+    asm.move_result(9, true);
+    asm.if_zero("nez", 9, "fold_collapse_hide");
+    asm.const_(9, 0);
+    asm.goto("fold_collapse_box");
+    asm.label("fold_collapse_hide");
+    asm.const_(4, 8);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[9, 4],
+    );
+    asm.const_(9, 0);
+    asm.label("fold_collapse_box");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[11, 3, 3, 3, 3],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getLayoutParams",
+            "Landroid/view/ViewGroup$LayoutParams;",
+            &[],
+        ),
+        &[11],
+    );
+    asm.move_result(4, true);
+    asm.if_zero("eqz", 4, "fold_nobody");
+    asm.iput(
+        3,
+        4,
+        field("Landroid/view/ViewGroup$LayoutParams;", "height", "I"),
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setLayoutParams",
+            "V",
+            &["Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[11, 4],
+    );
+    asm.const_(0, 1);
+    asm.ret(0, "int");
+    asm.label("fold_nobody");
+    asm.const_(0, 1);
+    asm.ret(0, "int");
+    asm.label("fold_notext");
+    asm.const_(0, 1);
+    asm.ret(0, "int");
+    asm.label("fold_no");
+    asm.const_(0, 0);
+    asm.ret(0, "int");
+}
+
+fn emit_if_heading(asm: &mut Asm, text: u16, yes: &str) {
+    for word in ["Year", "Month", "Day"] {
+        asm.const_string(3, word);
+        asm.invoke(
+            "virtual",
+            method("Ljava/lang/String;", "equals", "Z", &["Ljava/lang/Object;"]),
+            &[text, 3],
+        );
+        asm.move_result(4, false);
+        asm.if_zero("nez", 4, yes);
+    }
+}
+
+fn emit_heading_face(asm: &mut Asm, rows: &str, card: &str) {
+    let rt = rows.replace("DroideRows", "DroideRt");
+    asm.const_(4, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[11, 4],
+    );
+    asm.iget(5, 12, field(rows, "paper", "I"));
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setBackgroundColor", "V", &["I"]),
+        &[11, 5],
+    );
+    // A folded heading skips the row that already applies these margins.
+    // The note above keeps mb-3, and that collapses with mt-2 and mt-3, so a
+    // later day or month adds nothing on top. A later year still needs the
+    // rest of mt-8, which is 20dp. The first row has no card above it.
+    // Bottom is mb-1. The word lines up with the card edge. Turbo keeps the
+    // 4px top, the 8px sides, and 0.9rem under the line. v2, v3, v7, v8, and
+    // v13 stay.
+    asm.const_(4, 8);
+    asm.const_(5, 4);
+    asm.const_(6, 4);
+    asm.iget(1, 12, field(rows, "bend", "I"));
+    asm.const_(0, 17);
+    asm.if_cmp("eq", 1, 0, "fold_turbo");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[11],
+    );
+    asm.move_result(9, true);
+    asm.const_(1, 4);
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[9, 1],
+    );
+    asm.move_result(6, false);
+    asm.const_(1, 0);
+    asm.const_string(0, "Year");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "equals", "Z", &["Ljava/lang/Object;"]),
+        &[2, 0],
+    );
+    asm.move_result(0, false);
+    asm.if_zero("eqz", 0, "fold_not_year");
+    asm.const_(0, 0);
+    asm.if_cmp("le", 13, 0, "fold_top_dp");
+    asm.const_(1, 20);
+    asm.goto("fold_top_dp");
+    asm.label("fold_not_year");
+    asm.const_(0, 0);
+    asm.if_cmp("gt", 13, 0, "fold_top_dp");
+    asm.const_string(0, "Month");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "equals", "Z", &["Ljava/lang/Object;"]),
+        &[2, 0],
+    );
+    asm.move_result(0, false);
+    asm.if_zero("eqz", 0, "fold_first_day");
+    asm.const_(1, 12);
+    asm.goto("fold_top_dp");
+    asm.label("fold_first_day");
+    asm.const_(1, 8);
+    asm.label("fold_top_dp");
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[9, 1],
+    );
+    asm.move_result(5, false);
+    // The heading is a sibling of the card, so its word starts on the card's
+    // left edge. The 8px inset above is only the Turbo measurement.
+    asm.const_(4, 0);
+    asm.const_(0, 0);
+    asm.const_(1, 0);
+    asm.const_(9, 0);
+    asm.goto("fold_pad");
+    asm.label("fold_turbo");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[11],
+    );
+    asm.move_result(9, true);
+    asm.const_(1, 14);
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[9, 1],
+    );
+    asm.move_result(6, false);
+    asm.const_(1, 0);
+    asm.const_(9, 0);
+    asm.label("fold_pad");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[11, 4, 5, 4, 6],
+    );
+    asm.const_(4, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setMinimumHeight", "V", &["I"]),
+        &[11, 4],
+    );
+    asm.check_cast(11, card);
+    asm.iget(5, 12, field(rows, "bend", "I"));
+    asm.const_(4, 21);
+    asm.if_cmp("ne", 5, 4, "fold_face");
+    asm.const_(5, 0xFF1A_1A1A);
+    asm.const_string(4, "Year");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "equals", "Z", &["Ljava/lang/Object;"]),
+        &[2, 4],
+    );
+    asm.move_result(4, false);
+    asm.if_zero("eqz", 4, "fold_lip");
+    asm.invoke(
+        "virtual",
+        method(card, "setFoot", "V", &["I"]),
+        &[11, 5],
+    );
+    asm.goto("fold_face");
+    asm.label("fold_lip");
+    asm.const_string(4, "Month");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "equals", "Z", &["Ljava/lang/Object;"]),
+        &[2, 4],
+    );
+    asm.move_result(4, false);
+    asm.if_zero("eqz", 4, "fold_face");
+    asm.invoke(
+        "virtual",
+        method(card, "setLip", "V", &["I"]),
+        &[11, 5],
+    );
+    asm.label("fold_face");
+    asm.const_(6, 0x01020015);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[11, 6],
+    );
+    asm.move_result(5, true);
+    asm.if_zero("eqz", 5, "fold_face_text");
+    asm.const_(4, 8);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[5, 4],
+    );
+    asm.const_(5, 0);
+    asm.label("fold_face_text");
+}
+
+/// Colour `ink` and `size` sp on `[start, end)`.
+fn emit_size_span(asm: &mut Asm, text: u16, start: u16, end: u16, size: i64, ink: u16) {
+    asm.new_instance(5, "Landroid/text/style/AbsoluteSizeSpan;");
+    asm.const_(4, size);
+    asm.const_(1, 1);
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/text/style/AbsoluteSizeSpan;",
+            "<init>",
+            "V",
+            &["I", "Z"],
+        ),
+        &[5, 4, 1],
+    );
+    asm.const_(1, 34);
+    asm.invoke(
+        "interface",
+        method(
+            "Landroid/text/Spannable;",
+            "setSpan",
+            "V",
+            &["Ljava/lang/Object;", "I", "I", "I"],
+        ),
+        &[text, 5, start, end, 1],
+    );
+    asm.new_instance(5, "Landroid/text/style/ForegroundColorSpan;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/text/style/ForegroundColorSpan;",
+            "<init>",
+            "V",
+            &["I"],
+        ),
+        &[5, ink],
+    );
+    asm.const_(1, 34);
+    asm.invoke(
+        "interface",
+        method(
+            "Landroid/text/Spannable;",
+            "setSpan",
+            "V",
+            &["Ljava/lang/Object;", "I", "I", "I"],
+        ),
+        &[text, 5, start, end, 1],
+    );
+}
+
 /// `v1` is the detail. A matching word draws a plain heading and jumps to `done`.
 fn emit_heading_gate(
     asm: &mut Asm,
@@ -11036,14 +14627,282 @@ fn emit_heading_gate(
     asm.label(next);
 }
 
+/// Broadsheet headings sit on the rules. Year keeps a line under the word, month a line above it.
+fn emit_heading_press(asm: &mut Asm, rows: &str, tag: &str) {
+    let skip = format!("hpg{tag}");
+    let card = rows.replace("DroideRows", "DroideCard");
+    asm.iget(6, 4, field(rows, "bend", "I"));
+    asm.const_(1, 21);
+    asm.if_cmp("ne", 6, 1, &skip);
+    asm.const_(3, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setBackgroundColor", "V", &["I"]),
+        &[0, 3],
+    );
+    if tag == "Year" || tag == "Month" {
+        asm.check_cast(0, &card);
+        asm.const_(3, 0xFF1A_1A1A);
+        let name = if tag == "Year" { "setFoot" } else { "setLip" };
+        asm.invoke(
+            "virtual",
+            method(&card, name, "V", &["I"]),
+            &[0, 3],
+        );
+    }
+    if tag == "Month" {
+        // 0.8rem above the rule, then the 2px rule, then 0.35rem under it.
+        let rt = rows.replace("DroideRows", "DroideRt");
+        asm.invoke(
+            "virtual",
+            method(
+                "Landroid/view/View;",
+                "getContext",
+                "Landroid/content/Context;",
+                &[],
+            ),
+            &[0],
+        );
+        asm.move_result(2, true);
+        asm.const_(1, 13);
+        asm.invoke(
+            "static",
+            method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+            &[2, 1],
+        );
+        asm.move_result(1, false);
+        asm.invoke(
+            "virtual",
+            method(&card, "setRise", "V", &["I"]),
+            &[0, 1],
+        );
+        asm.const_(6, 6);
+        asm.invoke(
+            "static",
+            method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+            &[2, 6],
+        );
+        asm.move_result(6, false);
+        asm.const_(3, 2);
+        asm.binop(0x90, 6, 6, 3, "add-int");
+        asm.binop(0x90, 3, 1, 6, "add-int");
+        asm.const_(1, 4);
+        asm.invoke(
+            "static",
+            method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+            &[2, 1],
+        );
+        asm.move_result(6, false);
+        asm.const_(1, 8);
+        asm.const_(2, 8);
+        asm.invoke(
+            "virtual",
+            method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+            &[0, 1, 3, 2, 6],
+        );
+    }
+    if tag == "Year" {
+        let rt = rows.replace("DroideRows", "DroideRt");
+        asm.invoke(
+            "virtual",
+            method(
+                "Landroid/view/View;",
+                "getContext",
+                "Landroid/content/Context;",
+                &[],
+            ),
+            &[0],
+        );
+        asm.move_result(2, true);
+        asm.const_(1, 3);
+        asm.invoke(
+            "static",
+            method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+            &[2, 1],
+        );
+        asm.move_result(1, false);
+        asm.invoke(
+            "virtual",
+            method(&card, "setBar", "V", &["I"]),
+            &[0, 1],
+        );
+        // 0.15rem between the word and the 3dp rule. The top gap is the year margin.
+        asm.const_(6, 2);
+        asm.invoke(
+            "static",
+            method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+            &[2, 6],
+        );
+        asm.move_result(6, false);
+        asm.invoke(
+            "virtual",
+            method("Landroid/view/View;", "getPaddingTop", "I", &[]),
+            &[0],
+        );
+        asm.move_result(3, false);
+        asm.const_(1, 8);
+        asm.const_(2, 8);
+        asm.invoke(
+            "virtual",
+            method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+            &[0, 1, 3, 2, 6],
+        );
+    }
+    asm.const_(1, 0);
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.const_(6, 0);
+    asm.label(&skip);
+}
+
+/// `v2` is the text. Spacing is `num/den` em.
+fn emit_em(asm: &mut Asm, num: i64, den: i64) {
+    asm.const_(1, num);
+    asm.const_(3, den);
+    asm.unop(0x82, 1, 1, "int-to-float");
+    asm.unop(0x82, 3, 3, "int-to-float");
+    asm.binop(0xA9, 1, 1, 3, "div-float");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setLetterSpacing",
+            "V",
+            &["F"],
+        ),
+        &[2, 1],
+    );
+}
+
 /// A year, month, or day line. Not a card. `v5` is the row index and is restored.
 fn emit_heading_row(asm: &mut Asm, rows: &str, tag: &str, size: i64, tone: &str, min_h: i64) {
     let typed = format!("hty{tag}");
     let done = format!("hdn{tag}");
+    emit_clear_foot(asm, tag);
+    emit_clear_step(asm, rows);
+    emit_rule_mark(asm, false);
+    // mb-1 under the word. Year adds mt-8 after the first row. Month is mt-3. Day is mt-2.
+    let rt = rows.replace("DroideRows", "DroideRt");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(2, true);
+    asm.const_(1, 4);
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[2, 1],
+    );
+    asm.move_result(6, false);
+    if tag == "Year" {
+        let opened = format!("hmo{tag}");
+        let gapped = format!("hmg{tag}");
+        asm.const_(1, 0);
+        asm.if_cmp("gt", 5, 1, &opened);
+        asm.const_(3, 0);
+        asm.goto(&gapped);
+        asm.label(&opened);
+        asm.const_(1, 32);
+        asm.invoke(
+            "static",
+            method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+            &[2, 1],
+        );
+        asm.move_result(3, false);
+        asm.label(&gapped);
+    } else {
+        let top = if tag == "Month" { 12 } else { 8 };
+        asm.const_(1, top);
+        asm.invoke(
+            "static",
+            method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+            &[2, 1],
+        );
+        asm.move_result(3, false);
+    }
+    // A Turbo card's top margin is 0.9rem. It replaces mb-1 when a note follows.
+    // The heading is painted with the page, so the extra padding is that gap.
+    // A following year, month, day, Now, or period keeps the 4dp.
+    {
+        let keep = format!("hbt{tag}");
+        let hop = |asm: &mut Asm, from: &str| {
+            asm.label(from);
+            asm.const_(1, 0);
+            asm.const_(2, 0);
+            asm.const_(7, 0);
+            asm.goto(&keep);
+        };
+        asm.iget(1, 4, field(rows, "bend", "I"));
+        asm.const_(7, 17);
+        asm.if_cmp("ne", 1, 7, &format!("hb0{tag}"));
+        asm.iget_obj(1, 4, field(rows, "details", "[Ljava/lang/String;"));
+        asm.if_zero("eqz", 1, &format!("hb1{tag}"));
+        asm.array_length(7, 1);
+        asm.const_(2, 1);
+        asm.binop(0x90, 2, 5, 2, "add-int");
+        asm.if_cmp("ge", 2, 7, &format!("hb2{tag}"));
+        asm.aget_object(1, 1, 2);
+        asm.if_zero("eqz", 1, &format!("hb3{tag}"));
+        for (n, word) in ["Year", "Month", "Day", "Now"].iter().enumerate() {
+            asm.const_string(2, word);
+            asm.invoke(
+                "virtual",
+                method("Ljava/lang/String;", "equals", "Z", &["Ljava/lang/Object;"]),
+                &[1, 2],
+            );
+            asm.move_result(7, false);
+            asm.if_zero("nez", 7, &format!("hw{n}{tag}"));
+        }
+        asm.const_string(2, "Period");
+        asm.invoke(
+            "virtual",
+            method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+            &[1, 2],
+        );
+        asm.move_result(7, false);
+        asm.if_zero("nez", 7, &format!("hb4{tag}"));
+        asm.invoke(
+            "virtual",
+            method(
+                "Landroid/view/View;",
+                "getContext",
+                "Landroid/content/Context;",
+                &[],
+            ),
+            &[0],
+        );
+        asm.move_result(2, true);
+        asm.const_(1, 14);
+        asm.invoke(
+            "static",
+            method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+            &[2, 1],
+        );
+        asm.move_result(6, false);
+        asm.const_(1, 0);
+        asm.const_(2, 0);
+        asm.const_(7, 0);
+        asm.goto(&keep);
+        hop(asm, &format!("hb0{tag}"));
+        hop(asm, &format!("hb1{tag}"));
+        hop(asm, &format!("hb2{tag}"));
+        hop(asm, &format!("hb3{tag}"));
+        hop(asm, &format!("hw0{tag}"));
+        hop(asm, &format!("hw1{tag}"));
+        hop(asm, &format!("hw2{tag}"));
+        hop(asm, &format!("hw3{tag}"));
+        hop(asm, &format!("hb4{tag}"));
+        asm.label(&keep);
+    }
     asm.const_(1, 8);
     asm.const_(2, 8);
-    asm.const_(3, 4);
-    asm.const_(6, 2);
     asm.invoke(
         "virtual",
         method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
@@ -11055,6 +14914,7 @@ fn emit_heading_row(asm: &mut Asm, rows: &str, tag: &str, size: i64, tone: &str,
         method("Landroid/view/View;", "setBackgroundColor", "V", &["I"]),
         &[0, 3],
     );
+    emit_heading_press(asm, rows, tag);
     asm.const_(3, min_h);
     asm.invoke(
         "virtual",
@@ -11083,12 +14943,147 @@ fn emit_heading_row(asm: &mut Asm, rows: &str, tag: &str, size: i64, tone: &str,
         method("Landroid/widget/TextView;", "setTextSize", "V", &["F"]),
         &[2, 3],
     );
+    if tag == "Year" {
+        // 3.4rem on a 16px root. Other themes keep the 36sp heading.
+        // Line-height 0.9 cannot use setLineSpacing: a single line is a
+        // BoringLayout. Dropping the font padding is the tightening that does apply.
+        let kept = format!("hys{tag}");
+        let tight = format!("hyp{tag}");
+        asm.iget(6, 4, field(rows, "bend", "I"));
+        asm.const_(1, 21);
+        asm.if_cmp("ne", 6, 1, &kept);
+        asm.const_(3, 54);
+        asm.unop(0x82, 3, 3, "int-to-float");
+        asm.invoke(
+            "virtual",
+            method("Landroid/widget/TextView;", "setTextSize", "V", &["F"]),
+            &[2, 3],
+        );
+        asm.const_(3, 0);
+        asm.goto(&tight);
+        asm.label(&kept);
+        asm.const_(3, 1);
+        asm.label(&tight);
+        asm.invoke(
+            "virtual",
+            method("Landroid/widget/TextView;", "setIncludeFontPadding", "V", &["Z"]),
+            &[2, 3],
+        );
+    } else {
+        asm.const_(3, 1);
+        asm.invoke(
+            "virtual",
+            method("Landroid/widget/TextView;", "setIncludeFontPadding", "V", &["Z"]),
+            &[2, 3],
+        );
+        if tag == "Day" {
+            // font-medium is 500 on the face readyRow already set. Below Android 9, stay regular.
+            let medium = format!("hdm{tag}");
+            asm.invoke(
+                "virtual",
+                method(
+                    "Landroid/widget/TextView;",
+                    "getTypeface",
+                    "Landroid/graphics/Typeface;",
+                    &[],
+                ),
+                &[2],
+            );
+            asm.move_result(1, true);
+            asm.sget(6, field("Landroid/os/Build$VERSION;", "SDK_INT", "I"));
+            asm.const_(3, 28);
+            asm.if_cmp("lt", 6, 3, &medium);
+            asm.const_(3, 500);
+            asm.const_(6, 0);
+            asm.invoke(
+                "static",
+                method(
+                    "Landroid/graphics/Typeface;",
+                    "create",
+                    "Landroid/graphics/Typeface;",
+                    &["Landroid/graphics/Typeface;", "I", "Z"],
+                ),
+                &[1, 3, 6],
+            );
+            asm.move_result(1, true);
+            asm.invoke(
+                "virtual",
+                method(
+                    "Landroid/widget/TextView;",
+                    "setTypeface",
+                    "V",
+                    &["Landroid/graphics/Typeface;"],
+                ),
+                &[2, 1],
+            );
+            asm.label(&medium);
+            asm.const_(1, 0);
+            asm.const_(6, 0);
+            asm.const_(3, 0);
+        }
+    }
     asm.const_(3, 3);
     asm.invoke(
         "virtual",
         method("Landroid/widget/TextView;", "setGravity", "V", &["I"]),
         &[2, 3],
     );
+    // Broadsheet month is capitals. Every other heading clears that, so a
+    // recycled month does not stay in capitals.
+    asm.iget(6, 4, field(rows, "bend", "I"));
+    asm.const_(3, 0);
+    if tag == "Month" {
+        let plain = format!("hcf{tag}");
+        asm.const_(1, 21);
+        asm.if_cmp("ne", 6, 1, &plain);
+        asm.const_(3, 1);
+        asm.label(&plain);
+    }
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setAllCaps", "V", &["Z"]),
+        &[2, 3],
+    );
+    // Year is -0.04em. Month is 0.16em. Anything else, including another theme, is 0.
+    let tracked = format!("hsp{tag}");
+    let tracked_done = format!("hsd{tag}");
+    asm.const_(1, 21);
+    asm.if_cmp("ne", 6, 1, &tracked);
+    let (num, den) = match tag {
+        "Year" => (-4, 100),
+        "Month" => (16, 100),
+        _ => (0, 1),
+    };
+    emit_em(asm, num, den);
+    asm.goto(&tracked_done);
+    asm.label(&tracked);
+    emit_em(asm, 0, 1);
+    asm.label(&tracked_done);
+    // Bend 16 wraps the year in the catalog chip. Every other heading clears it.
+    let rt = rows.replace("DroideRows", "DroideRt");
+    let marked = format!("hmk{tag}");
+    if tag == "Year" {
+        let bare = format!("hmb{tag}");
+        asm.const_(1, 16);
+        asm.if_cmp("ne", 6, 1, &bare);
+        asm.const_(3, 1);
+        asm.goto(&marked);
+        asm.label(&bare);
+    }
+    asm.const_(3, 0);
+    asm.label(&marked);
+    asm.invoke(
+        "static",
+        method(
+            &rt,
+            "markYear",
+            "V",
+            &["Landroid/widget/TextView;", "I"],
+        ),
+        &[2, 3],
+    );
+    asm.const_(1, 0);
+    asm.const_(3, 0);
     asm.label(&typed);
     asm.const_(3, 0x01020015);
     asm.invoke(
@@ -11107,51 +15102,1773 @@ fn emit_heading_row(asm: &mut Asm, rows: &str, tag: &str, size: i64, tone: &str,
     asm.label(&done);
 }
 
-/// The day a period stops. A thin rule, with no words.
-fn emit_end_row(asm: &mut Asm, rows: &str) {
+/// `%20` and other plain percent-codes are decoded, then `_` and `+` become spaces.
+/// Runs collapse, and the ends are bare. A code above ASCII is left as written.
+/// `v11` is the text.
+fn emit_soften(asm: &mut Asm) {
+    asm.if_zero("eqz", 11, "soft_none");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[11],
+    );
+    asm.move_result(0, false);
+    asm.const_(1, 0);
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.new_instance(6, "Ljava/lang/StringBuilder;");
+    asm.invoke(
+        "direct",
+        method("Ljava/lang/StringBuilder;", "<init>", "V", &[]),
+        &[6],
+    );
+    asm.label("soft_loop");
+    asm.if_cmp("ge", 1, 0, "soft_done");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "charAt", "C", &["I"]),
+        &[11, 1],
+    );
+    asm.move_result(4, false);
+    asm.const_(5, 1);
+    asm.binop(0x90, 1, 1, 5, "add-int");
+    asm.const_(5, 37);
+    asm.if_cmp("ne", 4, 5, "soft_class");
+    asm.const_(5, 1);
+    asm.binop(0x90, 7, 1, 5, "add-int");
+    asm.if_cmp("ge", 7, 0, "soft_class");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "charAt", "C", &["I"]),
+        &[11, 1],
+    );
+    asm.move_result(5, false);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "charAt", "C", &["I"]),
+        &[11, 7],
+    );
+    asm.move_result(8, false);
+    asm.const_(9, 48);
+    asm.if_cmp("lt", 5, 9, "soft_class");
+    asm.const_(9, 57);
+    asm.if_cmp("le", 5, 9, "soft_hi_dec");
+    asm.const_(9, 65);
+    asm.if_cmp("lt", 5, 9, "soft_class");
+    asm.const_(9, 70);
+    asm.if_cmp("le", 5, 9, "soft_hi_up");
+    asm.const_(9, 97);
+    asm.if_cmp("lt", 5, 9, "soft_class");
+    asm.const_(9, 102);
+    asm.if_cmp("gt", 5, 9, "soft_class");
+    asm.const_(9, 87);
+    asm.binop(0x91, 5, 5, 9, "sub-int");
+    asm.goto("soft_lo");
+    asm.label("soft_hi_dec");
+    asm.const_(9, 48);
+    asm.binop(0x91, 5, 5, 9, "sub-int");
+    asm.goto("soft_lo");
+    asm.label("soft_hi_up");
+    asm.const_(9, 55);
+    asm.binop(0x91, 5, 5, 9, "sub-int");
+    asm.label("soft_lo");
+    asm.const_(9, 48);
+    asm.if_cmp("lt", 8, 9, "soft_class");
+    asm.const_(9, 57);
+    asm.if_cmp("le", 8, 9, "soft_lo_dec");
+    asm.const_(9, 65);
+    asm.if_cmp("lt", 8, 9, "soft_class");
+    asm.const_(9, 70);
+    asm.if_cmp("le", 8, 9, "soft_lo_up");
+    asm.const_(9, 97);
+    asm.if_cmp("lt", 8, 9, "soft_class");
+    asm.const_(9, 102);
+    asm.if_cmp("gt", 8, 9, "soft_class");
+    asm.const_(9, 87);
+    asm.binop(0x91, 8, 8, 9, "sub-int");
+    asm.goto("soft_pct");
+    asm.label("soft_lo_dec");
+    asm.const_(9, 48);
+    asm.binop(0x91, 8, 8, 9, "sub-int");
+    asm.goto("soft_pct");
+    asm.label("soft_lo_up");
+    asm.const_(9, 55);
+    asm.binop(0x91, 8, 8, 9, "sub-int");
+    asm.label("soft_pct");
+    asm.const_(9, 16);
+    asm.binop(0x92, 5, 5, 9, "mul-int");
+    asm.binop(0x90, 4, 5, 8, "add-int");
+    asm.const_(9, 128);
+    asm.if_cmp("ge", 4, 9, "soft_keep");
+    asm.const_(5, 2);
+    asm.binop(0x90, 1, 1, 5, "add-int");
+    asm.goto("soft_class");
+    asm.label("soft_keep");
+    asm.const_(4, 37);
+    asm.label("soft_class");
+    asm.const_(5, 95);
+    asm.if_cmp("eq", 4, 5, "soft_gap");
+    asm.const_(5, 43);
+    asm.if_cmp("eq", 4, 5, "soft_gap");
+    asm.const_(5, 32);
+    asm.if_cmp("eq", 4, 5, "soft_gap");
+    asm.if_zero("eqz", 3, "soft_put");
+    asm.const_(5, 32);
+    asm.invoke(
+        "virtual",
+        method(
+            "Ljava/lang/StringBuilder;",
+            "append",
+            "Ljava/lang/StringBuilder;",
+            &["C"],
+        ),
+        &[6, 5],
+    );
+    asm.move_result(6, true);
+    asm.const_(3, 0);
+    asm.label("soft_put");
+    asm.invoke(
+        "virtual",
+        method(
+            "Ljava/lang/StringBuilder;",
+            "append",
+            "Ljava/lang/StringBuilder;",
+            &["C"],
+        ),
+        &[6, 4],
+    );
+    asm.move_result(6, true);
+    asm.const_(2, 1);
+    asm.goto("soft_loop");
+    asm.label("soft_gap");
+    asm.if_zero("eqz", 2, "soft_loop");
+    asm.const_(3, 1);
+    asm.goto("soft_loop");
+    asm.label("soft_done");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/StringBuilder;", "toString", "Ljava/lang/String;", &[]),
+        &[6],
+    );
+    asm.move_result(0, true);
+    asm.ret(0, "obj");
+    asm.label("soft_none");
+    asm.const_string(0, "");
+    asm.ret(0, "obj");
+}
+
+/// The saved name stays what was tapped. A link shows its preview in that place.
+/// `v7` is the title view.
+/// `v7` is the title. The row shows the saved note, clipped at 480 characters
+/// the way the website clips a card. A file path stays the short name.
+fn emit_lift_body(asm: &mut Asm, rt: &str) {
+    asm.if_zero("eqz", 7, "body_noview");
+    // A link preview already replaced the title. The address must not cover it.
+    asm.const_(0, TAG_SITE);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getTag", "Ljava/lang/Object;", &["I"]),
+        &[7, 0],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("nez", 0, "body_noview");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "getText",
+            "Ljava/lang/CharSequence;",
+            &[],
+        ),
+        &[7],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("eqz", 0, "body_notext");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "toString", "Ljava/lang/String;", &[]),
+        &[0],
+    );
+    asm.move_result(1, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[1],
+    );
+    asm.move_result(2, false);
+    asm.if_zero("eqz", 2, "body_empty");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[7],
+    );
+    asm.move_result(2, true);
+    asm.const_string(0, "note-");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "concat", "Ljava/lang/String;", &["Ljava/lang/String;"]),
+        &[0, 1],
+    );
+    asm.move_result(0, true);
+    asm.invoke(
+        "static",
+        method(
+            rt,
+            "readText",
+            "Ljava/lang/String;",
+            &["Landroid/content/Context;", "Ljava/lang/String;"],
+        ),
+        &[2, 0],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("eqz", 0, "body_none");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[0],
+    );
+    asm.move_result(3, false);
+    asm.if_zero("eqz", 3, "body_blank");
+    asm.const_(4, 0);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "charAt", "C", &["I"]),
+        &[0, 4],
+    );
+    asm.move_result(4, false);
+    asm.const_(5, 47);
+    asm.if_cmp("eq", 4, 5, "body_path");
+    asm.const_string(6, "content:");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "startsWith", "Z", &["Ljava/lang/String;"]),
+        &[0, 6],
+    );
+    asm.move_result(5, false);
+    asm.if_zero("nez", 5, "body_path");
+    asm.const_(4, 480);
+    asm.if_cmp("le", 3, 4, "body_use");
+    asm.const_(5, 0);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "substring", "Ljava/lang/String;", &["I", "I"]),
+        &[0, 5, 4],
+    );
+    asm.move_result(6, true);
+    asm.const_string(4, " ");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "lastIndexOf", "I", &["Ljava/lang/String;"]),
+        &[6, 4],
+    );
+    asm.move_result(4, false);
+    asm.const_string(5, "\n");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "lastIndexOf", "I", &["Ljava/lang/String;"]),
+        &[6, 5],
+    );
+    asm.move_result(5, false);
+    asm.if_cmp("ge", 5, 4, "body_nl");
+    asm.goto("body_break");
+    asm.label("body_nl");
+    asm.move_(4, 5, false);
+    asm.label("body_break");
+    asm.const_(5, 360);
+    asm.if_cmp("le", 4, 5, "body_hard");
+    asm.const_(5, 0);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "substring", "Ljava/lang/String;", &["I", "I"]),
+        &[6, 5, 4],
+    );
+    asm.move_result(0, true);
+    asm.goto("body_ellip");
+    asm.label("body_hard");
+    asm.move_(0, 6, true);
+    asm.label("body_ellip");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "trim", "Ljava/lang/String;", &[]),
+        &[0],
+    );
+    asm.move_result(0, true);
+    asm.const_string(4, "…");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "concat", "Ljava/lang/String;", &["Ljava/lang/String;"]),
+        &[0, 4],
+    );
+    asm.move_result(0, true);
+    asm.const_(4, 0);
+    asm.label("body_use");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setText",
+            "V",
+            &["Ljava/lang/CharSequence;"],
+        ),
+        &[7, 0],
+    );
+    asm.label("body_cap");
+    asm.const_(0, 12);
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setMaxLines", "V", &["I"]),
+        &[7, 0],
+    );
+    asm.ret(0, "void");
+    asm.label("body_path");
+    asm.goto("body_cap");
+    asm.label("body_blank");
+    asm.goto("body_cap");
+    asm.label("body_none");
+    asm.goto("body_cap");
+    asm.label("body_noview");
+    asm.ret(0, "void");
+    asm.label("body_notext");
+    asm.ret(0, "void");
+    asm.label("body_empty");
+    asm.ret(0, "void");
+}
+
+/// `v7` is the time line. Left inset matches the title. Top margin is the
+/// website's gap under the body. Both are set, not added.
+fn emit_foot_gap(asm: &mut Asm, rt: &str) {
+    asm.if_zero("eqz", 7, "gap_noview");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[7],
+    );
+    asm.move_result(0, true);
+    asm.const_(1, 6);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[0, 1],
+    );
+    asm.move_result(2, false);
+    asm.const_(1, 8);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[0, 1],
+    );
+    asm.move_result(3, false);
+    // Room under the foot rule so the clock does not sit on the line.
+    // The note binder writes the real 0.5rem after this, when the card is not plain.
+    asm.const_(1, 3);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[0, 1],
+    );
+    asm.move_result(4, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingRight", "I", &[]),
+        &[7],
+    );
+    asm.move_result(5, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingBottom", "I", &[]),
+        &[7],
+    );
+    asm.move_result(6, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[7, 2, 4, 5, 6],
+    );
+    // The card seam is the one 50% border. Clear a recycled strip on the time line.
     asm.const_(6, 0);
-    asm.iget(3, 4, field(rows, "ink", "I"));
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[7, 6],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getLayoutParams",
+            "Landroid/view/ViewGroup$LayoutParams;",
+            &[],
+        ),
+        &[7],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("eqz", 0, "gap_noparams");
+    asm.check_cast(0, "Landroid/view/ViewGroup$MarginLayoutParams;");
+    asm.iget(
+        1,
+        0,
+        field("Landroid/view/ViewGroup$MarginLayoutParams;", "leftMargin", "I"),
+    );
+    asm.iget(
+        2,
+        0,
+        field("Landroid/view/ViewGroup$MarginLayoutParams;", "rightMargin", "I"),
+    );
+    asm.iget(
+        4,
+        0,
+        field(
+            "Landroid/view/ViewGroup$MarginLayoutParams;",
+            "bottomMargin",
+            "I",
+        ),
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/ViewGroup$MarginLayoutParams;",
+            "setMargins",
+            "V",
+            &["I", "I", "I", "I"],
+        ),
+        &[0, 1, 3, 2, 4],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setLayoutParams",
+            "V",
+            &["Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[7, 0],
+    );
+    asm.ret(0, "void");
+    asm.label("gap_noparams");
+    asm.ret(0, "void");
+    asm.label("gap_noview");
+    asm.ret(0, "void");
+}
+
+/// `v6` is the title and `v7` is its size in sp.
+/// A single line uses BoringLayout, which ignores setLineSpacing, so the
+/// extra leading is padding. Wrapped lines also get a 5/4 line box.
+fn emit_lead(asm: &mut Asm, rt: &str) {
+    asm.if_zero("eqz", 6, "lead_noview");
+    asm.if_zero("eqz", 7, "lead_nosp");
+    asm.const_(0, 5);
+    asm.unop(0x82, 0, 0, "int-to-float");
+    asm.const_(1, 4);
+    asm.unop(0x82, 1, 1, "int-to-float");
+    asm.binop(0xA9, 0, 0, 1, "div-float");
+    asm.const_(1, 0);
+    asm.unop(0x82, 1, 1, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setLineSpacing",
+            "V",
+            &["F", "F"],
+        ),
+        &[6, 1, 0],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[6],
+    );
+    asm.move_result(2, true);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[2, 7],
+    );
+    asm.move_result(3, false);
+    asm.const_(4, 15);
+    asm.binop(0x92, 3, 3, 4, "mul-int");
+    asm.const_(4, 100);
+    asm.binop(0x93, 3, 3, 4, "div-int");
+    // pl-3 past the frame's own inset. Set, not added, so a recycled row stays put.
+    asm.const_(4, 6);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[2, 4],
+    );
+    asm.move_result(0, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingRight", "I", &[]),
+        &[6],
+    );
+    asm.move_result(1, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[6, 0, 3, 1, 3],
+    );
+    asm.ret(0, "void");
+    asm.label("lead_noview");
+    asm.ret(0, "void");
+    asm.label("lead_nosp");
+    asm.ret(0, "void");
+}
+
+fn emit_lift_see(asm: &mut Asm, rt: &str) {
+    asm.if_zero("eqz", 7, "see_noview");
+    asm.const_(3, TAG_SITE);
+    asm.const_(4, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setTag",
+            "V",
+            &["I", "Ljava/lang/Object;"],
+        ),
+        &[7, 3, 4],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "getText",
+            "Ljava/lang/CharSequence;",
+            &[],
+        ),
+        &[7],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("eqz", 0, "see_notext");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "toString", "Ljava/lang/String;", &[]),
+        &[0],
+    );
+    asm.move_result(1, true);
+    // A recycled link must not keep its site on the next note.
+    asm.const_(3, TAG_SITE);
+    asm.const_(4, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setTag",
+            "V",
+            &["I", "Ljava/lang/Object;"],
+        ),
+        &[7, 3, 4],
+    );
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[1],
+    );
+    asm.move_result(2, false);
+    asm.if_zero("eqz", 2, "see_empty");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[7],
+    );
+    asm.move_result(2, true);
+    asm.const_string(0, "see-");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "concat", "Ljava/lang/String;", &["Ljava/lang/String;"]),
+        &[0, 1],
+    );
+    asm.move_result(0, true);
+    asm.invoke(
+        "static",
+        method(
+            rt,
+            "readText",
+            "Ljava/lang/String;",
+            &["Landroid/content/Context;", "Ljava/lang/String;"],
+        ),
+        &[2, 0],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("eqz", 0, "see_none");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[0],
+    );
+    asm.move_result(3, false);
+    asm.if_zero("eqz", 3, "see_blank");
+    // "Wikipedia — Ada Lovelace" becomes the title Ada Lovelace, and the site
+    // is tagged for the time line. A preview with no separator stays whole.
+    asm.const_string(1, " — ");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "indexOf", "I", &["Ljava/lang/String;"]),
+        &[0, 1],
+    );
+    asm.move_result(4, false);
+    asm.const_(5, 0);
+    asm.if_cmp("lt", 4, 5, "see_whole");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "substring", "Ljava/lang/String;", &["I", "I"]),
+        &[0, 5, 4],
+    );
+    asm.move_result(6, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "toUpperCase", "Ljava/lang/String;", &[]),
+        &[6],
+    );
+    asm.move_result(6, true);
+    asm.const_(3, TAG_SITE);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setTag",
+            "V",
+            &["I", "Ljava/lang/Object;"],
+        ),
+        &[7, 3, 6],
+    );
+    asm.const_(5, 3);
+    asm.binop(0x90, 4, 4, 5, "add-int");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[0],
+    );
+    asm.move_result(5, false);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "substring", "Ljava/lang/String;", &["I", "I"]),
+        &[0, 4, 5],
+    );
+    asm.move_result(0, true);
+    asm.label("see_whole");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setText",
+            "V",
+            &["Ljava/lang/CharSequence;"],
+        ),
+        &[7, 0],
+    );
+    asm.ret(0, "void");
+    asm.label("see_noview");
+    asm.ret(0, "void");
+    asm.label("see_notext");
+    asm.ret(0, "void");
+    asm.label("see_empty");
+    asm.ret(0, "void");
+    asm.label("see_none");
+    asm.ret(0, "void");
+    asm.label("see_blank");
+    asm.ret(0, "void");
+}
+
+/// `v6` is the row and `v7` the time line. A link's site, tagged on the title, is
+/// prefixed so the foot reads WIKIPEDIA and the time. siteLine clears that tag
+/// after it has drawn the site above the page line, so the foot stays the clock.
+fn emit_join_site(asm: &mut Asm) {
+    asm.if_zero("eqz", 6, "site_keep");
+    asm.const_(0, 0x01020014);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[6, 0],
+    );
+    asm.move_result(1, true);
+    asm.if_zero("eqz", 1, "site_keep");
+    asm.const_(0, TAG_SITE);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getTag", "Ljava/lang/Object;", &["I"]),
+        &[1, 0],
+    );
+    asm.move_result(1, true);
+    asm.if_zero("eqz", 1, "site_keep");
+    asm.check_cast(1, "Ljava/lang/String;");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[1],
+    );
+    asm.move_result(0, false);
+    asm.if_zero("eqz", 0, "site_keep");
+    asm.const_string(0, "  ");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "concat", "Ljava/lang/String;", &["Ljava/lang/String;"]),
+        &[1, 0],
+    );
+    asm.move_result(1, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "concat", "Ljava/lang/String;", &["Ljava/lang/String;"]),
+        &[1, 7],
+    );
+    asm.move_result(0, true);
+    asm.ret(0, "obj");
+    asm.label("site_keep");
+    asm.ret(7, "obj");
+}
+
+/// `v5` is the title, `v6` the muted colour, `v7` the primary colour.
+/// A tagged site is drawn above the page line: 12sp, the title's face at
+/// weight 600, tracking 0.025em, muted. Below Android 9 the face stays bold.
+/// The tracking span covers the site run only, so the preview on this view
+/// stays at the view's own spacing. The line itself is 14sp in the primary
+/// colour. The tag is cleared so the foot does not repeat the site. No tag
+/// leaves the title alone.
+fn emit_site_line(asm: &mut Asm, track: &str) {
+    asm.if_zero("eqz", 5, "site_noview");
+    asm.const_(0, TAG_SITE);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getTag", "Ljava/lang/Object;", &["I"]),
+        &[5, 0],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("eqz", 0, "site_none");
+    asm.check_cast(0, "Ljava/lang/String;");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[0],
+    );
+    asm.move_result(1, false);
+    asm.if_zero("eqz", 1, "site_empty");
+    // The string is already in v0. Drop the tag before the foot is painted.
+    asm.const_(2, TAG_SITE);
+    asm.const_(3, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setTag",
+            "V",
+            &["I", "Ljava/lang/Object;"],
+        ),
+        &[5, 2, 3],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "getText",
+            "Ljava/lang/CharSequence;",
+            &[],
+        ),
+        &[5],
+    );
+    asm.move_result(2, true);
+    asm.if_zero("eqz", 2, "site_notext");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "toString", "Ljava/lang/String;", &[]),
+        &[2],
+    );
+    asm.move_result(2, true);
+    asm.const_string(3, "\n");
+    asm.invoke(
+        "virtual",
+        method(
+            "Ljava/lang/String;",
+            "concat",
+            "Ljava/lang/String;",
+            &["Ljava/lang/String;"],
+        ),
+        &[0, 3],
+    );
+    asm.move_result(3, true);
+    asm.invoke(
+        "virtual",
+        method(
+            "Ljava/lang/String;",
+            "concat",
+            "Ljava/lang/String;",
+            &["Ljava/lang/String;"],
+        ),
+        &[3, 2],
+    );
+    asm.move_result(3, true);
+    asm.new_instance(2, "Landroid/text/SpannableString;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/text/SpannableString;",
+            "<init>",
+            "V",
+            &["Ljava/lang/CharSequence;"],
+        ),
+        &[2, 3],
+    );
+    asm.new_instance(3, "Landroid/text/style/AbsoluteSizeSpan;");
+    asm.const_(4, 12);
+    asm.const_(0, 1);
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/text/style/AbsoluteSizeSpan;",
+            "<init>",
+            "V",
+            &["I", "Z"],
+        ),
+        &[3, 4, 0],
+    );
+    asm.const_(0, 0);
+    asm.const_(4, 34);
+    asm.invoke(
+        "interface",
+        method(
+            "Landroid/text/Spannable;",
+            "setSpan",
+            "V",
+            &["Ljava/lang/Object;", "I", "I", "I"],
+        ),
+        &[2, 3, 0, 1, 4],
+    );
+    asm.new_instance(3, "Landroid/text/style/ForegroundColorSpan;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/text/style/ForegroundColorSpan;",
+            "<init>",
+            "V",
+            &["I"],
+        ),
+        &[3, 6],
+    );
+    asm.const_(0, 0);
+    asm.const_(4, 34);
+    asm.invoke(
+        "interface",
+        method(
+            "Landroid/text/Spannable;",
+            "setSpan",
+            "V",
+            &["Ljava/lang/Object;", "I", "I", "I"],
+        ),
+        &[2, 3, 0, 1, 4],
+    );
+    // The title face is already the journal face. Weight 600 is the site
+    // word only. The preview line keeps the view face.
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "getTypeface",
+            "Landroid/graphics/Typeface;",
+            &[],
+        ),
+        &[5],
+    );
+    asm.move_result(6, true);
+    asm.sget(0, field("Landroid/os/Build$VERSION;", "SDK_INT", "I"));
+    asm.const_(4, 28);
+    asm.if_cmp("lt", 0, 4, "site_bold");
+    asm.const_(4, 600);
+    asm.const_(0, 0);
+    asm.invoke(
+        "static",
+        method(
+            "Landroid/graphics/Typeface;",
+            "create",
+            "Landroid/graphics/Typeface;",
+            &["Landroid/graphics/Typeface;", "I", "Z"],
+        ),
+        &[6, 4, 0],
+    );
+    asm.move_result(6, true);
+    asm.new_instance(3, "Landroid/text/style/TypefaceSpan;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/text/style/TypefaceSpan;",
+            "<init>",
+            "V",
+            &["Landroid/graphics/Typeface;"],
+        ),
+        &[3, 6],
+    );
+    asm.goto("site_face");
+    asm.label("site_bold");
+    asm.new_instance(3, "Landroid/text/style/StyleSpan;");
+    asm.const_(0, 1);
+    asm.invoke(
+        "direct",
+        method("Landroid/text/style/StyleSpan;", "<init>", "V", &["I"]),
+        &[3, 0],
+    );
+    asm.label("site_face");
+    asm.const_(0, 0);
+    asm.const_(4, 34);
+    asm.invoke(
+        "interface",
+        method(
+            "Landroid/text/Spannable;",
+            "setSpan",
+            "V",
+            &["Ljava/lang/Object;", "I", "I", "I"],
+        ),
+        &[2, 3, 0, 1, 4],
+    );
+    // tracking-wide is 0.025em, on the site run only.
+    asm.new_instance(3, track);
+    asm.const_(0, 25);
+    asm.unop(0x82, 0, 0, "int-to-float");
+    asm.const_(4, 1000);
+    asm.unop(0x82, 4, 4, "int-to-float");
+    asm.binop(0xA9, 0, 0, 4, "div-float");
+    asm.invoke(
+        "direct",
+        method(track, "<init>", "V", &["F"]),
+        &[3, 0],
+    );
+    asm.const_(0, 0);
+    asm.const_(4, 34);
+    asm.invoke(
+        "interface",
+        method(
+            "Landroid/text/Spannable;",
+            "setSpan",
+            "V",
+            &["Ljava/lang/Object;", "I", "I", "I"],
+        ),
+        &[2, 3, 0, 1, 4],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setText",
+            "V",
+            &["Ljava/lang/CharSequence;"],
+        ),
+        &[5, 2],
+    );
+    asm.const_(0, 14);
+    asm.unop(0x82, 0, 0, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setTextSize", "V", &["F"]),
+        &[5, 0],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setTextColor", "V", &["I"]),
+        &[5, 7],
+    );
+    asm.const_(0, 2);
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setMaxLines", "V", &["I"]),
+        &[5, 0],
+    );
+    asm.sget_object(
+        0,
+        field(
+            "Landroid/text/TextUtils$TruncateAt;",
+            "END",
+            "Landroid/text/TextUtils$TruncateAt;",
+        ),
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setEllipsize",
+            "V",
+            &["Landroid/text/TextUtils$TruncateAt;"],
+        ),
+        &[5, 0],
+    );
+    // The site and the page line are two blocks, text-xs then text-sm.
+    // lead() put the body's 5/4 box on this shared view. A reused note
+    // calls lead() again and gets that box back.
+    asm.const_(3, 0);
+    asm.unop(0x82, 3, 3, "int-to-float");
+    asm.const_(4, 1);
+    asm.unop(0x82, 4, 4, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setLineSpacing",
+            "V",
+            &["F", "F"],
+        ),
+        &[5, 3, 4],
+    );
+    asm.ret(0, "void");
+    asm.label("site_noview");
+    asm.ret(0, "void");
+    asm.label("site_none");
+    asm.ret(0, "void");
+    asm.label("site_empty");
+    asm.ret(0, "void");
+    asm.label("site_notext");
+    asm.ret(0, "void");
+}
+
+/// `v8` is the row, `v9` the note name, `v10` the rows, `v11` the position.
+/// A link's address is the boxed line under the preview. Anything else hides it.
+/// Each miss returns on its own, so the register types do not have to meet.
+fn emit_site_url(asm: &mut Asm, rt: &str, rows: &str) {
+    asm.if_zero("nez", 8, "url_row");
+    asm.ret(0, "void");
+    asm.label("url_row");
+    asm.if_zero("nez", 9, "url_named");
+    emit_url_gone(asm, "noname");
+    asm.label("url_named");
+    asm.check_cast(9, "Ljava/lang/String;");
+    asm.iget_obj(0, 10, field(rows, "details", "[Ljava/lang/String;"));
+    asm.if_zero("nez", 0, "url_have");
+    emit_url_gone(asm, "nodet");
+    asm.label("url_have");
+    asm.array_length(1, 0);
+    asm.if_cmp("lt", 11, 1, "url_idx");
+    emit_url_gone(asm, "oob");
+    asm.label("url_idx");
+    asm.aget_object(0, 0, 11);
+    asm.if_zero("nez", 0, "url_det");
+    emit_url_gone(asm, "nulldet");
+    asm.label("url_det");
+    asm.check_cast(0, "Ljava/lang/String;");
+    asm.const_string(1, "Link");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[0, 1],
+    );
+    asm.move_result(2, false);
+    asm.if_zero("nez", 2, "url_link");
+    asm.const_string(1, "Link done");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[0, 1],
+    );
+    asm.move_result(2, false);
+    asm.if_zero("nez", 2, "url_link");
+    emit_url_gone(asm, "notlink");
+    asm.label("url_link");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[8],
+    );
+    asm.move_result(1, true);
+    asm.const_string(0, "url-");
+    asm.invoke(
+        "virtual",
+        method(
+            "Ljava/lang/String;",
+            "concat",
+            "Ljava/lang/String;",
+            &["Ljava/lang/String;"],
+        ),
+        &[0, 9],
+    );
+    asm.move_result(0, true);
+    asm.invoke(
+        "static",
+        method(
+            rt,
+            "readText",
+            "Ljava/lang/String;",
+            &["Landroid/content/Context;", "Ljava/lang/String;"],
+        ),
+        &[1, 0],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("nez", 0, "url_got");
+    emit_url_gone(asm, "nullurl");
+    asm.label("url_got");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[0],
+    );
+    asm.move_result(2, false);
+    asm.if_zero("nez", 2, "url_text");
+    emit_url_gone(asm, "empty");
+    asm.label("url_text");
+    asm.const_(3, ID_ADDRESS);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[8, 3],
+    );
+    asm.move_result(4, true);
+    asm.if_zero("nez", 4, "url_view");
+    asm.ret(0, "void");
+    asm.label("url_view");
+    asm.check_cast(4, "Landroid/widget/TextView;");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setText",
+            "V",
+            &["Ljava/lang/CharSequence;"],
+        ),
+        &[4, 0],
+    );
+    asm.iget(5, 10, field(rows, "ink", "I"));
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setTextColor", "V", &["I"]),
+        &[4, 5],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getBackground",
+            "Landroid/graphics/drawable/Drawable;",
+            &[],
+        ),
+        &[4],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("nez", 0, "url_bg");
+    asm.const_(5, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[4, 5],
+    );
+    asm.ret(0, "void");
+    asm.label("url_bg");
+    asm.check_cast(0, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.iget(5, 10, field(rows, "paper", "I"));
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[0, 5],
+    );
+    asm.iget(5, 10, field(rows, "rule", "I"));
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[8],
+    );
+    asm.move_result(1, true);
+    asm.const_(2, 1);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[1, 2],
+    );
+    asm.move_result(2, false);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setStroke",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 2, 5],
+    );
+    asm.const_(5, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[4, 5],
+    );
+    asm.ret(0, "void");
+}
+
+fn emit_url_gone(asm: &mut Asm, tag: &str) {
+    let skip = format!("url_miss_{tag}");
+    asm.const_(0, ID_ADDRESS);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[8, 0],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("eqz", 0, &skip);
+    asm.const_(1, 8);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[0, 1],
+    );
+    asm.label(&skip);
+    asm.ret(0, "void");
+}
+
+/// Curly quotes around a quotation, matching the website. Marks already on the text stay.
+/// `v14` is the title view and `v15` is the mark colour. Zero leaves the marks in the
+/// title colour. The stored note is not changed; the row is painted again from it.
+fn emit_quote_marks(asm: &mut Asm) {
+    asm.if_zero("eqz", 14, "qm_noview");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "getText",
+            "Ljava/lang/CharSequence;",
+            &[],
+        ),
+        &[14],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("eqz", 0, "qm_notext");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "toString", "Ljava/lang/String;", &[]),
+        &[0],
+    );
+    asm.move_result(1, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[1],
+    );
+    asm.move_result(2, false);
+    asm.if_zero("eqz", 2, "qm_empty");
+    asm.const_(0, 0);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "charAt", "C", &["I"]),
+        &[1, 0],
+    );
+    asm.move_result(3, false);
+    for code in [8220i64, 34, 171, 8222] {
+        asm.const_(4, code);
+        asm.if_cmp("eq", 3, 4, "qm_open");
+    }
+    asm.goto("qm_wrap");
+    asm.label("qm_open");
+    asm.const_(4, 1);
+    asm.binop(0x91, 2, 2, 4, "sub-int");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "charAt", "C", &["I"]),
+        &[1, 2],
+    );
+    asm.move_result(3, false);
+    for code in [8221i64, 34, 187] {
+        asm.const_(4, code);
+        asm.if_cmp("eq", 3, 4, "qm_keep");
+    }
+    asm.label("qm_wrap");
+    asm.const_string(0, "“");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "concat", "Ljava/lang/String;", &["Ljava/lang/String;"]),
+        &[0, 1],
+    );
+    asm.move_result(0, true);
+    asm.const_string(1, "”");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "concat", "Ljava/lang/String;", &["Ljava/lang/String;"]),
+        &[0, 1],
+    );
+    asm.move_result(0, true);
+    // A zero colour keeps the marks in the title ink. Each path returns on its own.
+    asm.if_zero("eqz", 15, "qm_plain");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[0],
+    );
+    asm.move_result(2, false);
+    asm.new_instance(1, "Landroid/text/SpannableString;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/text/SpannableString;",
+            "<init>",
+            "V",
+            &["Ljava/lang/CharSequence;"],
+        ),
+        &[1, 0],
+    );
+    asm.new_instance(4, "Landroid/text/style/ForegroundColorSpan;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/text/style/ForegroundColorSpan;",
+            "<init>",
+            "V",
+            &["I"],
+        ),
+        &[4, 15],
+    );
+    asm.const_(5, 0);
+    asm.const_(6, 1);
+    // SPAN_EXCLUSIVE_EXCLUSIVE. The colour stays on the opening mark.
+    asm.const_(8, 34);
+    asm.invoke(
+        "interface",
+        method(
+            "Landroid/text/Spannable;",
+            "setSpan",
+            "V",
+            &["Ljava/lang/Object;", "I", "I", "I"],
+        ),
+        &[1, 4, 5, 6, 8],
+    );
+    asm.new_instance(4, "Landroid/text/style/ForegroundColorSpan;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/text/style/ForegroundColorSpan;",
+            "<init>",
+            "V",
+            &["I"],
+        ),
+        &[4, 15],
+    );
+    asm.const_(5, 1);
+    asm.binop(0x91, 6, 2, 5, "sub-int");
+    asm.invoke(
+        "interface",
+        method(
+            "Landroid/text/Spannable;",
+            "setSpan",
+            "V",
+            &["Ljava/lang/Object;", "I", "I", "I"],
+        ),
+        &[1, 4, 6, 2, 8],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setText",
+            "V",
+            &["Ljava/lang/CharSequence;"],
+        ),
+        &[14, 1],
+    );
+    asm.ret(0, "void");
+    asm.label("qm_plain");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setText",
+            "V",
+            &["Ljava/lang/CharSequence;"],
+        ),
+        &[14, 0],
+    );
+    asm.ret(0, "void");
+    asm.label("qm_keep");
+    asm.ret(0, "void");
+    asm.label("qm_noview");
+    asm.ret(0, "void");
+    asm.label("qm_notext");
+    asm.ret(0, "void");
+    asm.label("qm_empty");
+    asm.ret(0, "void");
+}
+
+/// A period's stored `color-` line, or the ink when that line is missing or not a `#` color.
+/// `v10` is the title view and `v11` is the fallback ink.
+fn emit_period_color(asm: &mut Asm, rt: &str) {
+    asm.if_zero("eqz", 10, "hue_noview");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "getText",
+            "Ljava/lang/CharSequence;",
+            &[],
+        ),
+        &[10],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("eqz", 0, "hue_notext");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "toString", "Ljava/lang/String;", &[]),
+        &[0],
+    );
+    asm.move_result(7, true);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[10],
+    );
+    asm.move_result(8, true);
+    asm.const_string(1, "color-");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "concat", "Ljava/lang/String;", &["Ljava/lang/String;"]),
+        &[1, 7],
+    );
+    asm.move_result(1, true);
+    asm.invoke(
+        "static",
+        method(
+            rt,
+            "readText",
+            "Ljava/lang/String;",
+            &["Landroid/content/Context;", "Ljava/lang/String;"],
+        ),
+        &[8, 1],
+    );
+    asm.move_result(7, true);
+    asm.if_zero("eqz", 7, "hue_nocolor");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[7],
+    );
+    asm.move_result(0, false);
+    asm.const_(1, 7);
+    asm.if_cmp("eq", 0, 1, "hue_mark");
+    asm.const_(1, 9);
+    asm.if_cmp("ne", 0, 1, "hue_nolen");
+    asm.label("hue_mark");
+    asm.const_(1, 0);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "charAt", "C", &["I"]),
+        &[7, 1],
+    );
+    asm.move_result(0, false);
+    asm.const_(1, 35);
+    asm.if_cmp("ne", 0, 1, "hue_nohash");
+    asm.invoke(
+        "static",
+        method(
+            "Landroid/graphics/Color;",
+            "parseColor",
+            "I",
+            &["Ljava/lang/String;"],
+        ),
+        &[7],
+    );
+    asm.move_result(0, false);
+    asm.ret(0, "int");
+    for tag in ["noview", "notext", "nocolor", "nolen", "nohash"] {
+        asm.label(&format!("hue_{tag}"));
+        asm.move_(0, 11, false);
+        asm.ret(0, "int");
+    }
+}
+
+/// The day a period stops. A thin rule in the period's hue, with no words.
+fn emit_end_row(asm: &mut Asm, rows: &str) {
+    let rt = rows.replace("DroideRows", "DroideRt");
+    emit_clear_foot(asm, "End");
+    emit_clear_step(asm, rows);
+    asm.iget(6, 4, field(rows, "ink", "I"));
+    asm.const_(3, 0x01020014);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[0, 3],
+    );
+    asm.move_result(2, true);
+    asm.if_zero("eqz", 2, "end_ink");
+    asm.check_cast(2, "Landroid/widget/TextView;");
+    asm.invoke(
+        "static",
+        method(
+            &rt,
+            "periodColor",
+            "I",
+            &["Landroid/widget/TextView;", "I"],
+        ),
+        &[2, 6],
+    );
+    asm.move_result(3, false);
+    asm.goto("end_paint");
+    asm.label("end_ink");
+    asm.move_(3, 6, false);
+    asm.label("end_paint");
+    // Theme 17 uses the card face, chrome-rule on TVision. v6 keeps the height
+    // through the hides. v1 is only the double flag until the layout params replace it.
+    asm.iget(1, 4, field(rows, "bend", "I"));
+    asm.const_(6, 17);
+    asm.if_cmp("ne", 1, 6, "end_solid");
+    asm.iget(1, 4, field(rows, "card", "I"));
+    asm.if_zero("eqz", 1, "end_solid");
+    asm.move_(3, 1, false);
+    asm.const_(1, 1);
+    asm.goto("end_band");
+    asm.label("end_solid");
+    asm.const_(6, 20);
+    asm.if_cmp("ne", 1, 6, "end_plain");
+    asm.const_(1, 2);
+    asm.goto("end_band");
+    asm.label("end_plain");
+    asm.const_(6, 19);
+    asm.if_cmp("ne", 1, 6, "end_flat");
+    asm.iget(3, 4, field(rows, "rule", "I"));
+    asm.if_zero("nez", 3, "end_ruled");
+    asm.iget(3, 4, field(rows, "accent", "I"));
+    asm.label("end_ruled");
+    asm.const_(1, 3);
+    asm.goto("end_band");
+    asm.label("end_flat");
+    asm.const_(1, 0);
+    asm.label("end_band");
+    // The card stays a flat colour. hideCast treats a card LayerDrawable as the
+    // shadow plaque, so the double rule is the second line, not the card fill.
+    asm.iget(6, 4, field(rows, "paper", "I"));
     asm.invoke(
         "virtual",
         method("Landroid/view/View;", "setBackgroundColor", "V", &["I"]),
+        &[0, 6],
+    );
+    // The row is h-6, with mb-3 under the line. The padding is set once the
+    // stroke height is known.
+    asm.const_(6, 0x01020015);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[0, 6],
+    );
+    asm.move_result(2, true);
+    asm.if_zero("eqz", 2, "end_height");
+    asm.check_cast(2, "Landroid/widget/TextView;");
+    asm.const_(6, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[2, 6, 6, 6, 6],
+    );
+    asm.iget(6, 4, field(rows, "paper", "I"));
+    asm.invoke(
+        "static",
+        method(
+            &rt,
+            "ruleBand",
+            "V",
+            &["Landroid/view/View;", "I", "I", "I"],
+        ),
+        &[2, 3, 6, 1],
+    );
+    asm.const_string(6, "");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setText",
+            "V",
+            &["Ljava/lang/CharSequence;"],
+        ),
+        &[2, 6],
+    );
+    asm.const_(6, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[2, 6],
+    );
+    asm.label("end_height");
+    asm.const_(6, 5);
+    asm.if_zero("eqz", 1, "end_thin");
+    asm.const_(6, 9);
+    asm.label("end_thin");
+    // v6 is the stroke. The band is 24dp, and 12dp of the page sits under it.
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(2, true);
+    asm.const_(1, 24);
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[2, 1],
+    );
+    asm.move_result(3, false);
+    asm.binop(0x91, 3, 3, 6, "sub-int");
+    asm.const_(1, 0);
+    asm.if_cmp("gt", 3, 1, "end_half");
+    asm.const_(3, 0);
+    asm.label("end_half");
+    asm.const_(1, 2);
+    asm.binop(0x93, 3, 3, 1, "div-int");
+    asm.const_(1, 12);
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[2, 1],
+    );
+    asm.move_result(1, false);
+    asm.binop(0x90, 6, 3, 1, "add-int");
+    asm.const_(1, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[0, 1, 3, 1, 6],
+    );
+    asm.const_(1, 24);
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[2, 1],
+    );
+    asm.move_result(6, false);
+    asm.const_(1, 12);
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[2, 1],
+    );
+    asm.move_result(1, false);
+    asm.binop(0x90, 6, 6, 1, "add-int");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setMinimumHeight", "V", &["I"]),
+        &[0, 6],
+    );
+    asm.const_(3, 0x01020014);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
         &[0, 3],
     );
+    asm.move_result(2, true);
+    asm.if_zero("eqz", 2, "end_title");
     asm.const_(3, 8);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[2, 3],
+    );
+    asm.label("end_title");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getLayoutParams",
+            "Landroid/view/ViewGroup$LayoutParams;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(1, true);
+    asm.if_zero("eqz", 1, "end_box");
+    // Wrap, so the padding above keeps the row at h-6 after the list measures it.
+    asm.const_(6, -2);
+    asm.iput(6, 1, field("Landroid/view/ViewGroup$LayoutParams;", "height", "I"));
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setLayoutParams",
+            "V",
+            &["Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[0, 1],
+    );
+    asm.label("end_box");
+    emit_rule_mark(asm, true);
+}
+
+/// A Period is a full-width rule with its words centered, not a card.
+fn emit_period_row(asm: &mut Asm, rows: &str) {
+    let rt = rows.replace("DroideRows", "DroideRt");
+    emit_clear_foot(asm, "Period");
+    emit_clear_step(asm, rows);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(2, true);
+    asm.const_(1, 12);
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[2, 1],
+    );
+    asm.move_result(6, false);
+    asm.const_(1, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[0, 1, 1, 1, 6],
+    );
+    asm.const_(1, 24);
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[2, 1],
+    );
+    asm.move_result(3, false);
+    asm.binop(0x90, 3, 3, 6, "add-int");
     asm.invoke(
         "virtual",
         method("Landroid/view/View;", "setMinimumHeight", "V", &["I"]),
         &[0, 3],
     );
-    for (id, tag) in [(0x01020014i64, "a"), (0x01020015, "b")] {
-        asm.const_(3, id);
-        asm.invoke(
-            "virtual",
-            method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
-            &[0, 3],
-        );
-        asm.move_result(2, true);
-        asm.if_zero("eqz", 2, &format!("end_hide_{tag}"));
-        asm.const_(3, 8);
-        asm.invoke(
-            "virtual",
-            method("Landroid/view/View;", "setVisibility", "V", &["I"]),
-            &[2, 3],
-        );
-        asm.label(&format!("end_hide_{tag}"));
-    }
-}
-
-/// A Period is a full-width rule with its words centered, not a card.
-fn emit_period_row(asm: &mut Asm, rows: &str) {
-    asm.const_(1, 12);
-    asm.const_(2, 8);
-    asm.const_(3, 12);
-    asm.const_(6, 8);
-    asm.invoke(
-        "virtual",
-        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
-        &[0, 1, 2, 3, 6],
-    );
+    asm.const_string(1, "");
     asm.iget(3, 4, field(rows, "paper", "I"));
     asm.invoke(
         "virtual",
@@ -11169,9 +16886,67 @@ fn emit_period_row(asm: &mut Asm, rows: &str) {
     asm.check_cast(2, "Landroid/widget/TextView;");
     asm.iget(3, 4, field(rows, "ink", "I"));
     asm.invoke(
+        "static",
+        method(
+            &rows.replace("DroideRows", "DroideRt"),
+            "periodColor",
+            "I",
+            &["Landroid/widget/TextView;", "I"],
+        ),
+        &[2, 3],
+    );
+    asm.move_result(3, false);
+    asm.invoke(
         "virtual",
         method("Landroid/widget/TextView;", "setTextColor", "V", &["I"]),
         &[2, 3],
+    );
+    asm.move_(6, 3, false);
+    asm.const_(3, 12);
+    asm.unop(0x82, 3, 3, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setTextSize", "V", &["F"]),
+        &[2, 3],
+    );
+    // The website period name is semibold and tracking-wide, in the journal face.
+    asm.iget(1, 4, field(rows, "face", "I"));
+    asm.const_(6, 1);
+    asm.invoke(
+        "static",
+        method(
+            &rt,
+            "faceOf",
+            "Landroid/graphics/Typeface;",
+            &["I", "I"],
+        ),
+        &[1, 6],
+    );
+    asm.move_result(1, true);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setTypeface",
+            "V",
+            &["Landroid/graphics/Typeface;"],
+        ),
+        &[2, 1],
+    );
+    asm.const_(6, 1);
+    asm.unop(0x82, 6, 6, "int-to-float");
+    asm.const_(3, 40);
+    asm.unop(0x82, 3, 3, "int-to-float");
+    asm.binop(0xA9, 6, 6, 3, "div-float");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setLetterSpacing",
+            "V",
+            &["F"],
+        ),
+        &[2, 6],
     );
     asm.const_(3, 17);
     asm.invoke(
@@ -11179,7 +16954,204 @@ fn emit_period_row(asm: &mut Asm, rows: &str) {
         method("Landroid/widget/TextView;", "setGravity", "V", &["I"]),
         &[2, 3],
     );
+    asm.iget(3, 4, field(rows, "paper", "I"));
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setBackgroundColor", "V", &["I"]),
+        &[2, 3],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(6, true);
+    asm.const_(1, 12);
+    asm.invoke(
+        "static",
+        method(
+            &rows.replace("DroideRows", "DroideRt"),
+            "dp",
+            "I",
+            &["Landroid/content/Context;", "I"],
+        ),
+        &[6, 1],
+    );
+    asm.move_result(3, false);
+    asm.const_(1, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[2, 3, 1, 3, 1],
+    );
+    asm.const_(6, 0);
+    asm.new_instance(1, "Landroid/widget/RelativeLayout$LayoutParams;");
+    asm.const_(3, -2);
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "<init>",
+            "V",
+            &["I", "I"],
+        ),
+        &[1, 3, 3],
+    );
+    asm.const_(3, 13);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "addRule",
+            "V",
+            &["I"],
+        ),
+        &[1, 3],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setLayoutParams",
+            "V",
+            &["Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[2, 1],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "bringToFront", "V", &[]),
+        &[2],
+    );
+    asm.const_(3, 0x01020015);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[0, 3],
+    );
+    asm.move_result(2, true);
+    asm.if_zero("eqz", 2, "period_done");
+    asm.check_cast(2, "Landroid/widget/TextView;");
+    asm.const_string(1, "");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setText",
+            "V",
+            &["Ljava/lang/CharSequence;"],
+        ),
+        &[2, 1],
+    );
+    asm.const_(3, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[2, 3],
+    );
+    // Theme 17 uses the card face, chrome-rule on TVision. v1 is only the
+    // double flag, and the layout params replace it before period_mark.
+    asm.iget(1, 4, field(rows, "bend", "I"));
+    asm.const_(3, 17);
+    asm.if_cmp("ne", 1, 3, "period_solid");
+    asm.iget(1, 4, field(rows, "card", "I"));
+    asm.if_zero("eqz", 1, "period_solid");
+    asm.move_(6, 1, false);
+    asm.const_(1, 1);
+    asm.goto("period_band");
+    asm.label("period_solid");
+    asm.const_(3, 20);
+    asm.if_cmp("ne", 1, 3, "period_plain");
+    asm.const_(1, 2);
+    asm.goto("period_band");
+    asm.label("period_plain");
+    asm.const_(3, 19);
+    asm.if_cmp("ne", 1, 3, "period_flat");
+    asm.iget(6, 4, field(rows, "rule", "I"));
+    asm.if_zero("nez", 6, "period_ruled");
+    asm.iget(6, 4, field(rows, "accent", "I"));
+    asm.label("period_ruled");
+    asm.const_(1, 3);
+    asm.goto("period_band");
+    asm.label("period_flat");
+    asm.const_(1, 0);
+    asm.label("period_band");
+    asm.iget(3, 4, field(rows, "paper", "I"));
+    asm.invoke(
+        "static",
+        method(
+            &rows.replace("DroideRows", "DroideRt"),
+            "ruleBand",
+            "V",
+            &["Landroid/view/View;", "I", "I", "I"],
+        ),
+        &[2, 6, 3, 1],
+    );
+    asm.const_(3, 5);
+    asm.if_zero("eqz", 1, "period_thin");
+    asm.const_(6, 2);
+    asm.if_cmp("eq", 1, 6, "period_thin");
+    asm.const_(6, 3);
+    asm.if_cmp("ne", 1, 6, "period_thick");
+    asm.const_(3, 3);
+    asm.goto("period_thin");
+    asm.label("period_thick");
+    asm.const_(3, 9);
+    asm.label("period_thin");
+    asm.new_instance(1, "Landroid/widget/RelativeLayout$LayoutParams;");
+    asm.const_(6, -1);
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "<init>",
+            "V",
+            &["I", "I"],
+        ),
+        &[1, 6, 3],
+    );
+    asm.const_(3, 15);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "addRule",
+            "V",
+            &["I"],
+        ),
+        &[1, 3],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setLayoutParams",
+            "V",
+            &["Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[2, 1],
+    );
+    asm.const_(3, 0x01020014);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[0, 3],
+    );
+    asm.move_result(1, true);
+    asm.if_zero("eqz", 1, "period_mark");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "bringToFront", "V", &[]),
+        &[1],
+    );
+    asm.goto("period_mark");
     asm.label("period_type");
+    asm.const_(1, 0);
     asm.const_(3, 0x01020015);
     asm.invoke(
         "virtual",
@@ -11195,24 +17167,200 @@ fn emit_period_row(asm: &mut Asm, rows: &str) {
         &[2, 3],
     );
     asm.label("period_done");
+    asm.label("period_mark");
+    emit_rule_mark(asm, true);
+}
+
+fn emit_card_rule(asm: &mut Asm, rows: &str, view: u16, color: u16, px: u16) {
+    let card = rows.replace("DroideRows", "DroideCard");
+    asm.invoke(
+        "virtual",
+        method(&card, "setRule", "V", &["I", "I"]),
+        &[view, color, px],
+    );
+}
+
+/// `radii` is top-left, top-right, bottom-right, bottom-left, in CSS pixels.
+/// Each value is scaled by density and stored as the x and y radius.
+/// `array` and `idx` are 4-bit registers. `view` supplies the density.
+fn emit_corner_radii(
+    asm: &mut Asm,
+    drawable: u16,
+    array: u16,
+    idx: u16,
+    float_reg: u16,
+    view: u16,
+    rt: &str,
+    radii: [i64; 4],
+) {
+    asm.const_(idx, 8);
+    asm.new_array(array, idx, "[F");
+    let mut slot = 0i64;
+    let mut ready = -1i64;
+    for radius in radii {
+        if radius != ready {
+            asm.invoke(
+                "virtual",
+                method(
+                    "Landroid/view/View;",
+                    "getContext",
+                    "Landroid/content/Context;",
+                    &[],
+                ),
+                &[view],
+            );
+            asm.move_result(idx, true);
+            asm.const_(float_reg, radius);
+            asm.invoke(
+                "static",
+                method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+                &[idx, float_reg],
+            );
+            asm.move_result(float_reg, false);
+            asm.unop(0x82, float_reg, float_reg, "int-to-float");
+            ready = radius;
+        }
+        asm.const_(idx, slot);
+        asm.aput(float_reg, array, idx);
+        slot += 1;
+        asm.const_(idx, slot);
+        asm.aput(float_reg, array, idx);
+        slot += 1;
+    }
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setCornerRadii",
+            "V",
+            &["[F"],
+        ),
+        &[drawable, array],
+    );
+}
+
+fn emit_card_lip(asm: &mut Asm, rows: &str, view: u16, color: u16) {
+    let card = rows.replace("DroideRows", "DroideCard");
+    asm.invoke(
+        "virtual",
+        method(&card, "setLip", "V", &["I"]),
+        &[view, color],
+    );
+}
+
+fn emit_card_foot(asm: &mut Asm, rows: &str, view: u16, color: u16) {
+    let card = rows.replace("DroideRows", "DroideCard");
+    asm.invoke(
+        "virtual",
+        method(&card, "setFoot", "V", &["I"]),
+        &[view, color],
+    );
+}
+
+fn emit_card_plate(asm: &mut Asm, rows: &str, view: u16, color: u16) {
+    let card = rows.replace("DroideRows", "DroideCard");
+    asm.invoke(
+        "virtual",
+        method(&card, "setPlate", "V", &["I"]),
+        &[view, color],
+    );
+}
+
+fn emit_card_cast(asm: &mut Asm, rows: &str, view: u16, color: u16, x: u16, y: u16) {
+    let card = rows.replace("DroideRows", "DroideCard");
+    asm.invoke(
+        "virtual",
+        method(&card, "setCast", "V", &["I", "I", "I"]),
+        &[view, color, x, y],
+    );
+}
+
+/// py-3 pl-3 pr-1. `v0` is the card. Uses `v1`, `v2`, `v3`, and `v6`.
+fn emit_face_pad(asm: &mut Asm, rt: &str, tag: &str) {
+    let card = rt.replace("DroideRt", "DroideCard");
+    let held = format!("face_held_{tag}");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(1, true);
+    asm.const_(2, 12);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[1, 2],
+    );
+    asm.move_result(2, false);
+    // The seat is added under this base. The top stays 12dp, so a row that
+    // already has that top is already padded and must not be reset.
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingTop", "I", &[]),
+        &[0],
+    );
+    asm.move_result(3, false);
+    asm.if_cmp("eq", 3, 2, &held);
+    asm.const_(6, 4);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[1, 6],
+    );
+    asm.move_result(3, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[0, 2, 2, 3, 2],
+    );
+    asm.const_(6, 0);
+    asm.iput(6, 0, field(&card, "seat", "I"));
+    asm.iput(6, 0, field(&card, "rail", "I"));
+    asm.label(&held);
+    asm.const_(6, 4);
+}
+
+/// A heading, a period, and a period end set their own final padding.
+/// The stored seat has to be gone before that, or the gap subtracts a note's seat.
+fn emit_clear_step(asm: &mut Asm, rows: &str) {
+    let card = rows.replace("DroideRows", "DroideCard");
+    asm.const_(6, 0);
+    asm.iput(6, 0, field(&card, "seat", "I"));
+    asm.iput(6, 0, field(&card, "rail", "I"));
 }
 
 fn emit_row_card(asm: &mut Asm, rows: &str) {
-    // 17 is the Turbo frame. 18 is the Motif, CDE, and IRIX title bar. Neither is a corner.
+    emit_rule_mark(asm, false);
+    // 16 is the catalog folder. 17 is the Turbo frame. 18 is the Motif, CDE, and IRIX title bar.
+    // 19 is the Mac window. 20 is the blueprint sheet. 21 is the broadsheet column.
+    // 22 is the terminal bezel. 23 is the offside inlay. 25 is the dungeon frame.
+    // None of these is a corner.
     asm.iget(6, 4, field(rows, "bend", "I"));
+    asm.const_(2, 19);
+    asm.if_cmp("eq", 6, 2, "card_motif");
     asm.const_(2, 18);
     asm.if_cmp("eq", 6, 2, "card_motif");
     asm.const_(2, 17);
     asm.if_cmp("eq", 6, 2, "card_turbo");
-    asm.const_(1, 28);
+    asm.const_(2, 16);
+    asm.if_cmp("eq", 6, 2, "card_file");
     asm.const_(2, 20);
-    asm.const_(3, 28);
-    asm.const_(6, 16);
-    asm.invoke(
-        "virtual",
-        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
-        &[0, 1, 2, 3, 6],
-    );
+    asm.if_cmp("eq", 6, 2, "card_sheet");
+    asm.const_(2, 21);
+    asm.if_cmp("eq", 6, 2, "card_press");
+    asm.const_(2, 22);
+    asm.if_cmp("eq", 6, 2, "card_term");
+    asm.const_(2, 23);
+    asm.if_cmp("eq", 6, 2, "card_inlay");
+    asm.const_(2, 25);
+    asm.if_cmp("eq", 6, 2, "card_vault");
+    // py-3 pl-3 pr-1. The same 12dp on the top and the bottom, 4dp on the right.
+    emit_face_pad(asm, &rows.replace("DroideRows", "DroideRt"), "note");
     asm.new_instance(1, "Landroid/graphics/drawable/GradientDrawable;");
     asm.invoke(
         "direct",
@@ -11236,6 +17384,34 @@ fn emit_row_card(asm: &mut Asm, rows: &str) {
         &[1, 3],
     );
     asm.iget(3, 4, field(rows, "bend", "I"));
+    // 24 is the plaque card. Its corner is 2px. The count itself is not a radius.
+    asm.const_(6, 24);
+    asm.if_cmp("ne", 3, 6, "card_radius");
+    asm.const_(3, 2);
+    asm.label("card_radius");
+    // The bend count is CSS pixels. dp(0) stays square.
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(2, true);
+    asm.invoke(
+        "static",
+        method(
+            &rows.replace("DroideRows", "DroideRt"),
+            "dp",
+            "I",
+            &["Landroid/content/Context;", "I"],
+        ),
+        &[2, 3],
+    );
+    asm.move_result(3, false);
     asm.unop(0x82, 3, 3, "int-to-float");
     asm.invoke(
         "virtual",
@@ -11247,9 +17423,12 @@ fn emit_row_card(asm: &mut Asm, rows: &str) {
         ),
         &[1, 3],
     );
-    // A square frame wears the ink as its rule. Soft frames stay a plain card.
+    // A square frame wears the ink as its rule. A soft frame wears the lift's 1px ring.
+    // Both keep the short shade under the face. v3 stays the float radius until card_open.
+    let card = rows.replace("DroideRows", "DroideCard");
+    let rt = rows.replace("DroideRows", "DroideRt");
     asm.iget(6, 4, field(rows, "bend", "I"));
-    asm.if_zero("nez", 6, "card_open");
+    asm.if_zero("nez", 6, "card_soft");
     asm.iget(6, 4, field(rows, "ink", "I"));
     asm.const_(2, 4);
     asm.invoke(
@@ -11262,7 +17441,181 @@ fn emit_row_card(asm: &mut Asm, rows: &str) {
         ),
         &[1, 2, 6],
     );
+    emit_card_rule(asm, rows, 0, 6, 2);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(2, true);
+    asm.const_(6, 4);
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[2, 6],
+    );
+    asm.move_result(6, false);
+    asm.iput(6, 0, field(&card, "shade", "I"));
+    asm.const_(6, 0);
+    asm.iput(6, 0, field(&card, "curve", "I"));
+    asm.const_(2, 0);
+    asm.goto("card_open");
+    asm.label("card_soft");
+    // v2 is still the context. v6 is the bend, in CSS pixels, which is the corner.
+    // v3 is borrowed as an int here and put back to a float before card_open.
+    asm.const_(3, 24);
+    asm.if_cmp("eq", 6, 3, "card_brass");
+    asm.const_(3, 8);
+    asm.if_cmp("ne", 6, 3, "card_lift");
+    // Original's own border is the ink at 8%. The lift shade still sits under it.
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[2, 6],
+    );
+    asm.move_result(6, false);
+    asm.iput(6, 0, field(&card, "curve", "I"));
+    asm.const_(6, 4);
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[2, 6],
+    );
+    asm.move_result(6, false);
+    asm.iput(6, 0, field(&card, "shade", "I"));
+    asm.const_(6, 1);
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[2, 6],
+    );
+    asm.move_result(6, false);
+    asm.iget(2, 4, field(rows, "ink", "I"));
+    asm.const_(3, 0x00FF_FFFF);
+    asm.binop(0x95, 2, 2, 3, "and-int");
+    asm.const_(3, 0x1400_0000);
+    asm.binop(0x96, 2, 2, 3, "or-int");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setStroke",
+            "V",
+            &["I", "I"],
+        ),
+        &[1, 6, 2],
+    );
+    asm.goto("card_edge");
+    asm.label("card_brass");
+    // Plaque: 2px corner, the theme border, and a 2px brass inset along the bottom.
+    asm.const_(6, 2);
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[2, 6],
+    );
+    asm.move_result(6, false);
+    asm.iput(6, 0, field(&card, "curve", "I"));
+    asm.const_(6, 4);
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[2, 6],
+    );
+    asm.move_result(6, false);
+    asm.iput(6, 0, field(&card, "shade", "I"));
+    asm.const_(6, 1);
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[2, 6],
+    );
+    asm.move_result(6, false);
+    asm.iget(2, 4, field(rows, "rule", "I"));
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setStroke",
+            "V",
+            &["I", "I"],
+        ),
+        &[1, 6, 2],
+    );
+    asm.const_(2, 0xFFC6_A15Bu32 as i32 as i64);
+    emit_card_foot(asm, rows, 0, 2);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(2, true);
+    asm.const_(6, 2);
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[2, 6],
+    );
+    asm.move_result(6, false);
+    asm.invoke(
+        "virtual",
+        method(&card, "setBar", "V", &["I"]),
+        &[0, 6],
+    );
+    asm.const_(2, 0);
+    asm.goto("card_edge");
+    asm.label("card_lift");
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[2, 6],
+    );
+    asm.move_result(6, false);
+    asm.iput(6, 0, field(&card, "curve", "I"));
+    asm.const_(6, 4);
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[2, 6],
+    );
+    asm.move_result(6, false);
+    asm.iput(6, 0, field(&card, "shade", "I"));
+    asm.const_(6, 1);
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[2, 6],
+    );
+    asm.move_result(6, false);
+    asm.const_(2, 0x0F1C_1915);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setStroke",
+            "V",
+            &["I", "I"],
+        ),
+        &[1, 6, 2],
+    );
+    asm.label("card_edge");
+    asm.unop(0x82, 3, 3, "int-to-float");
+    asm.const_(2, 0);
+    asm.const_(6, 0);
+    emit_card_rule(asm, rows, 0, 6, 2);
     asm.label("card_open");
+    asm.const_(3, 0);
+    emit_card_cast(asm, rows, 0, 3, 3, 3);
     asm.invoke(
         "virtual",
         method(
@@ -11273,6 +17626,52 @@ fn emit_row_card(asm: &mut Asm, rows: &str) {
         ),
         &[0, 1],
     );
+    asm.goto("card_ready");
+    asm.label("card_vault");
+    // Gold, dark, gold, then the card face. The black drop sits outside that gold.
+    emit_face_pad(asm, &rows.replace("DroideRows", "DroideRt"), "vault");
+    asm.iget(6, 4, field(rows, "card", "I"));
+    asm.invoke(
+        "static",
+        method(
+            &rows.replace("DroideRows", "DroideRt"),
+            "vault",
+            "V",
+            &["Landroid/view/View;", "I"],
+        ),
+        &[0, 6],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(1, true);
+    asm.const_(6, 4);
+    asm.invoke(
+        "static",
+        method(
+            &rows.replace("DroideRows", "DroideRt"),
+            "dp",
+            "I",
+            &["Landroid/content/Context;", "I"],
+        ),
+        &[1, 6],
+    );
+    asm.move_result(6, false);
+    asm.iput(6, 0, field(&rows.replace("DroideRows", "DroideCard"), "drop", "I"));
+    asm.const_(6, 0);
+    asm.iput(6, 0, field(&rows.replace("DroideRows", "DroideCard"), "shade", "I"));
+    asm.iput(6, 0, field(&rows.replace("DroideRows", "DroideCard"), "curve", "I"));
+    emit_card_rule(asm, rows, 0, 6, 6);
+    emit_card_cast(asm, rows, 0, 6, 6, 6);
+    asm.const_(2, 0);
+    asm.const_(3, 0);
     asm.goto("card_ready");
     asm.label("card_motif");
     // Room above the words for the kind bar. The bar itself is drawn later.
@@ -11325,9 +17724,21 @@ fn emit_row_card(asm: &mut Asm, rows: &str) {
     asm.move_result(6, false);
     asm.invoke(
         "virtual",
+        method("Landroid/view/View;", "getPaddingTop", "I", &[]),
+        &[0],
+    );
+    asm.move_result(7, false);
+    asm.if_cmp("eq", 7, 3, "motif_held");
+    asm.invoke(
+        "virtual",
         method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
         &[0, 2, 3, 2, 6],
     );
+    asm.const_(7, 0);
+    asm.iput(7, 0, field(&rows.replace("DroideRows", "DroideCard"), "seat", "I"));
+    asm.iput(7, 0, field(&rows.replace("DroideRows", "DroideCard"), "rail", "I"));
+    asm.label("motif_held");
+    asm.const_(7, 0);
     asm.move_(1, 0, true);
     asm.check_cast(1, "Landroid/view/ViewGroup;");
     asm.const_(2, 0);
@@ -11370,6 +17781,98 @@ fn emit_row_card(asm: &mut Asm, rows: &str) {
         ),
         &[1, 3],
     );
+    asm.iget(6, 4, field(rows, "bend", "I"));
+    asm.const_(2, 19);
+    asm.if_cmp("ne", 6, 2, "card_mac_plain");
+    asm.iget(6, 4, field(rows, "ink", "I"));
+    asm.const_(2, 3);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setStroke",
+            "V",
+            &["I", "I"],
+        ),
+        &[1, 2, 6],
+    );
+    emit_card_rule(asm, rows, 0, 6, 2);
+    asm.goto("card_mac_open");
+    asm.label("card_mac_plain");
+    // Motif keeps the lift. Mac keeps its own shadow, so this branch is motif only.
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(2, true);
+    asm.const_(6, 1);
+    asm.invoke(
+        "static",
+        method(
+            &rows.replace("DroideRows", "DroideRt"),
+            "dp",
+            "I",
+            &["Landroid/content/Context;", "I"],
+        ),
+        &[2, 6],
+    );
+    asm.move_result(6, false);
+    asm.const_(2, 0x0F1C_1915);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setStroke",
+            "V",
+            &["I", "I"],
+        ),
+        &[1, 6, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(2, true);
+    asm.const_(6, 4);
+    asm.invoke(
+        "static",
+        method(
+            &rows.replace("DroideRows", "DroideRt"),
+            "dp",
+            "I",
+            &["Landroid/content/Context;", "I"],
+        ),
+        &[2, 6],
+    );
+    asm.move_result(6, false);
+    asm.iput(
+        6,
+        0,
+        field(&rows.replace("DroideRows", "DroideCard"), "shade", "I"),
+    );
+    asm.const_(6, 0);
+    asm.iput(
+        6,
+        0,
+        field(&rows.replace("DroideRows", "DroideCard"), "curve", "I"),
+    );
+    asm.const_(2, 0);
+    emit_card_rule(asm, rows, 0, 6, 2);
+    asm.label("card_mac_open");
+    asm.const_(3, 0);
+    emit_card_cast(asm, rows, 0, 3, 3, 3);
     asm.invoke(
         "virtual",
         method(
@@ -11381,7 +17884,383 @@ fn emit_row_card(asm: &mut Asm, rows: &str) {
         &[0, 1],
     );
     asm.goto("card_ready");
+    asm.label("card_file");
+    // The folder tab hangs in a 0.95rem strip above the face. The card must not clip it.
+    asm.move_(1, 0, true);
+    asm.check_cast(1, "Landroid/view/ViewGroup;");
+    asm.const_(2, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/ViewGroup;", "setClipToPadding", "V", &["Z"]),
+        &[1, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/ViewGroup;", "setClipChildren", "V", &["Z"]),
+        &[1, 2],
+    );
+    // py-3 pl-3 pr-1, plus the strip. The face background starts under the strip.
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(2, true);
+    asm.const_(3, 12);
+    asm.invoke(
+        "static",
+        method(
+            &rows.replace("DroideRows", "DroideRt"),
+            "dp",
+            "I",
+            &["Landroid/content/Context;", "I"],
+        ),
+        &[2, 3],
+    );
+    asm.move_result(3, false);
+    asm.const_(6, 4);
+    asm.invoke(
+        "static",
+        method(
+            &rows.replace("DroideRows", "DroideRt"),
+            "dp",
+            "I",
+            &["Landroid/content/Context;", "I"],
+        ),
+        &[2, 6],
+    );
+    asm.move_result(6, false);
+    asm.const_(1, 15);
+    asm.invoke(
+        "static",
+        method(
+            &rows.replace("DroideRows", "DroideRt"),
+            "dp",
+            "I",
+            &["Landroid/content/Context;", "I"],
+        ),
+        &[2, 1],
+    );
+    asm.move_result(1, false);
+    asm.binop(0x90, 2, 3, 1, "add-int");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingTop", "I", &[]),
+        &[0],
+    );
+    asm.move_result(7, false);
+    asm.if_cmp("eq", 7, 2, "file_held");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[0, 3, 2, 6, 3],
+    );
+    asm.const_(7, 0);
+    asm.iput(7, 0, field(&rows.replace("DroideRows", "DroideCard"), "seat", "I"));
+    asm.iput(7, 0, field(&rows.replace("DroideRows", "DroideCard"), "rail", "I"));
+    asm.label("file_held");
+    asm.const_(7, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            &rows.replace("DroideRows", "DroideCard"),
+            "setRise",
+            "V",
+            &["I"],
+        ),
+        &[0, 1],
+    );
+    asm.new_instance(1, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "<init>",
+            "V",
+            &[],
+        ),
+        &[1],
+    );
+    asm.iget(3, 4, field(rows, "card", "I"));
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[1, 3],
+    );
+    // Square top-left, 8px on the other three corners.
+    emit_corner_radii(
+        asm,
+        1,
+        2,
+        6,
+        3,
+        0,
+        &rows.replace("DroideRows", "DroideRt"),
+        [0, 8, 8, 8],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(6, true);
+    asm.const_(2, 1);
+    asm.invoke(
+        "static",
+        method(
+            &rows.replace("DroideRows", "DroideRt"),
+            "dp",
+            "I",
+            &["Landroid/content/Context;", "I"],
+        ),
+        &[6, 2],
+    );
+    asm.move_result(2, false);
+    asm.const_(6, 0xFFB7_A78C);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setStroke",
+            "V",
+            &["I", "I"],
+        ),
+        &[1, 2, 6],
+    );
+    emit_card_rule(asm, rows, 0, 6, 2);
+    asm.const_(3, 0xFFB4_2318);
+    emit_card_lip(asm, rows, 0, 3);
+    asm.const_(3, 0);
+    emit_card_cast(asm, rows, 0, 3, 3, 3);
+    // The strip above the face stays the page. Later gaps add to these insets.
+    asm.const_(2, 1);
+    asm.new_array(6, 2, "[Landroid/graphics/drawable/Drawable;");
+    asm.const_(2, 0);
+    asm.aput_object(1, 6, 2);
+    asm.new_instance(1, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "<init>",
+            "V",
+            &["[Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[1, 6],
+    );
+    asm.iget(
+        2,
+        0,
+        field(&rows.replace("DroideRows", "DroideCard"), "rise", "I"),
+    );
+    asm.const_(3, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetTop",
+            "V",
+            &["I", "I"],
+        ),
+        &[1, 3, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[0, 1],
+    );
+    // The tan border stays. The lift is the shade, and the bottom corners are 8px.
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(6, true);
+    asm.const_(2, 4);
+    asm.invoke(
+        "static",
+        method(
+            &rows.replace("DroideRows", "DroideRt"),
+            "dp",
+            "I",
+            &["Landroid/content/Context;", "I"],
+        ),
+        &[6, 2],
+    );
+    asm.move_result(2, false);
+    asm.iput(
+        2,
+        0,
+        field(&rows.replace("DroideRows", "DroideCard"), "shade", "I"),
+    );
+    asm.const_(2, 8);
+    asm.invoke(
+        "static",
+        method(
+            &rows.replace("DroideRows", "DroideRt"),
+            "dp",
+            "I",
+            &["Landroid/content/Context;", "I"],
+        ),
+        &[6, 2],
+    );
+    asm.move_result(2, false);
+    asm.iput(
+        2,
+        0,
+        field(&rows.replace("DroideRows", "DroideCard"), "curve", "I"),
+    );
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.const_(6, 0);
+    asm.goto("card_ready");
+    asm.label("card_sheet");
+    // Blueprint sheet. The face is the website's 72% navy, with a 1px pale border.
+    emit_face_pad(asm, &rows.replace("DroideRows", "DroideRt"), "sheet");
+    asm.new_instance(1, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "<init>",
+            "V",
+            &[],
+        ),
+        &[1],
+    );
+    asm.const_(3, 0xB808_2C4E);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[1, 3],
+    );
+    asm.const_(2, 1);
+    asm.const_(6, 0xFFD6_ECFF);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setStroke",
+            "V",
+            &["I", "I"],
+        ),
+        &[1, 2, 6],
+    );
+    emit_card_rule(asm, rows, 0, 6, 2);
+    emit_card_plate(asm, rows, 0, 6);
+    asm.const_(3, 0);
+    emit_card_cast(asm, rows, 0, 3, 3, 3);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[0, 1],
+    );
+    asm.goto("card_ready");
+    asm.label("card_inlay");
+    emit_face_pad(asm, &rows.replace("DroideRows", "DroideRt"), "inlay");
+    asm.iget(3, 4, field(rows, "card", "I"));
+    asm.const_(2, 0xFF8D_7040u32 as i32 as i64);
+    asm.const_(6, 0x8C8D_7040u32 as i32 as i64);
+    asm.invoke(
+        "static",
+        method(
+            &rows.replace("DroideRows", "DroideRt"),
+            "inlay",
+            "V",
+            &["Landroid/view/View;", "I", "I", "I"],
+        ),
+        &[0, 3, 2, 6],
+    );
+    asm.move_(1, 0, true);
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.const_(6, 0);
+    emit_card_rule(asm, rows, 0, 6, 2);
+    emit_card_cast(asm, rows, 0, 3, 3, 3);
+    asm.goto("card_ready");
+    asm.label("card_term");
+    // Terminal bezel. Bright outer line, dark inner line, green face.
+    emit_face_pad(asm, &rows.replace("DroideRows", "DroideRt"), "term");
+    asm.const_(3, 0xFF03_1406);
+    asm.const_(2, 0xFF1F_6B32);
+    asm.const_(6, 0xFF7C_FF6B);
+    asm.invoke(
+        "static",
+        method(
+            &rows.replace("DroideRows", "DroideRt"),
+            "bezel",
+            "V",
+            &["Landroid/view/View;", "I", "I", "I"],
+        ),
+        &[0, 3, 2, 6],
+    );
+    asm.move_(1, 0, true);
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.const_(6, 0);
+    emit_card_rule(asm, rows, 0, 6, 2);
+    emit_card_cast(asm, rows, 0, 3, 3, 3);
+    asm.goto("card_ready");
+    asm.label("card_press");
+    // Broadsheet column. No fill, so the scrolling rules show through the note.
+    emit_face_pad(asm, &rows.replace("DroideRows", "DroideRt"), "press");
+    asm.const_(1, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[0, 1],
+    );
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.const_(6, 0);
+    emit_card_rule(asm, rows, 0, 6, 2);
+    asm.const_(6, 0xFF1A_1A1A);
+    emit_card_foot(asm, rows, 0, 6);
+    asm.const_(6, 0);
+    emit_card_cast(asm, rows, 0, 3, 3, 3);
+    asm.goto("card_ready");
     asm.label("card_turbo");
+    emit_face_pad(asm, &rows.replace("DroideRows", "DroideRt"), "turbo");
     // v1 stays a reference so it can join the plain card's drawable.
     asm.move_(1, 0, true);
     asm.iget(6, 4, field(rows, "card", "I"));
@@ -11403,28 +18282,2257 @@ fn emit_row_card(asm: &mut Asm, rows: &str) {
         ),
         &[0, 6, 2, 3],
     );
+    asm.const_(6, 4);
+    emit_card_rule(asm, rows, 0, 2, 6);
+    asm.const_(2, 20);
+    asm.const_(6, 30);
+    emit_card_cast(asm, rows, 0, 3, 2, 6);
     asm.label("card_ready");
+}
+
+/// shortcut: Android system families, not the website's font files.
+/// `v6` is the face index and `v7` is the style (0 plain, 2 italic).
+/// `v6` is the view and `v7` is the top inset in dp. The other edges stay flush.
+fn emit_inset(asm: &mut Asm, rt: &str) {
+    asm.if_zero("eqz", 6, "inset_skip");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[6],
+    );
+    asm.move_result(0, true);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[0, 7],
+    );
+    asm.move_result(1, false);
+    asm.const_(2, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[6, 2, 1, 2, 2],
+    );
+    asm.label("inset_skip");
+    asm.ret(0, "void");
+}
+
+/// `v6` is the text view and `v7` is the face index. Style stays plain.
+fn emit_mark_face(asm: &mut Asm, rt: &str) {
+    asm.if_zero("eqz", 6, "mark_face_skip");
+    asm.check_cast(6, "Landroid/widget/TextView;");
+    asm.const_(0, 0);
+    asm.invoke(
+        "static",
+        method(rt, "faceOf", "Landroid/graphics/Typeface;", &["I", "I"]),
+        &[7, 0],
+    );
+    asm.move_result(1, true);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setTypeface",
+            "V",
+            &["Landroid/graphics/Typeface;"],
+        ),
+        &[6, 1],
+    );
+    asm.label("mark_face_skip");
+    asm.ret(0, "void");
+}
+
+/// `v6` is the wordmark and `v7` the face index. Weight 600 matches font-semibold.
+/// Android 8 and earlier get the family's bold, which is the nearest face.
+fn emit_strong(asm: &mut Asm, rt: &str) {
+    asm.if_zero("eqz", 6, "strong_skip");
+    asm.check_cast(6, "Landroid/widget/TextView;");
+    asm.const_(0, 0);
+    asm.invoke(
+        "static",
+        method(rt, "faceOf", "Landroid/graphics/Typeface;", &["I", "I"]),
+        &[7, 0],
+    );
+    asm.move_result(1, true);
+    asm.sget(0, field("Landroid/os/Build$VERSION;", "SDK_INT", "I"));
+    asm.const_(2, 28);
+    asm.if_cmp("lt", 0, 2, "strong_bold");
+    asm.const_(2, 600);
+    asm.const_(3, 0);
+    asm.invoke(
+        "static",
+        method(
+            "Landroid/graphics/Typeface;",
+            "create",
+            "Landroid/graphics/Typeface;",
+            &["Landroid/graphics/Typeface;", "I", "Z"],
+        ),
+        &[1, 2, 3],
+    );
+    asm.move_result(1, true);
+    asm.goto("strong_set");
+    asm.label("strong_bold");
+    asm.const_(2, 1);
+    asm.invoke(
+        "static",
+        method(
+            "Landroid/graphics/Typeface;",
+            "create",
+            "Landroid/graphics/Typeface;",
+            &["Landroid/graphics/Typeface;", "I"],
+        ),
+        &[1, 2],
+    );
+    asm.move_result(1, true);
+    asm.label("strong_set");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setTypeface",
+            "V",
+            &["Landroid/graphics/Typeface;"],
+        ),
+        &[6, 1],
+    );
+    asm.label("strong_skip");
+    asm.ret(0, "void");
+}
+
+/// `v3` is the text. Empty stays empty.
+fn emit_upper(asm: &mut Asm) {
+    asm.if_zero("eqz", 3, "upper_none");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "toUpperCase", "Ljava/lang/String;", &[]),
+        &[3],
+    );
+    asm.move_result(0, true);
+    asm.ret(0, "obj");
+    asm.label("upper_none");
+    asm.const_string(0, "");
+    asm.ret(0, "obj");
+}
+
+/// `v7` is the detail line. A trailing type word, and a trailing " done", come off
+/// so the row can show the time and tags under the title. The kind badge reads
+/// the original line.
+fn emit_mark_line(asm: &mut Asm) {
+    asm.if_zero("eqz", 7, "ml_none");
+    asm.const_string(0, " done");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[7, 0],
+    );
+    asm.move_result(1, false);
+    asm.if_zero("eqz", 1, "ml_word");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[7],
+    );
+    asm.move_result(1, false);
+    asm.const_(2, 5);
+    asm.binop(0x91, 1, 1, 2, "sub-int");
+    asm.const_(2, 0);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "substring", "Ljava/lang/String;", &["I", "I"]),
+        &[7, 2, 1],
+    );
+    asm.move_result(7, true);
+    asm.label("ml_word");
+    asm.const_(1, 32);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "lastIndexOf", "I", &["I"]),
+        &[7, 1],
+    );
+    asm.move_result(1, false);
+    asm.const_(2, 0);
+    asm.if_cmp("lt", 1, 2, "ml_only");
+    asm.const_(2, 1);
+    asm.binop(0x90, 3, 1, 2, "add-int");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "substring", "Ljava/lang/String;", &["I"]),
+        &[7, 3],
+    );
+    asm.move_result(0, true);
+    asm.const_(2, 0);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "substring", "Ljava/lang/String;", &["I", "I"]),
+        &[7, 2, 1],
+    );
+    asm.move_result(6, true);
+    asm.goto("ml_check");
+    asm.label("ml_only");
+    asm.move_(0, 7, true);
+    asm.const_string(6, "");
+    asm.label("ml_check");
+    for kind in [
+        "Note", "Draft", "Dream", "Event", "Period", "Task", "Link", "Quote", "Image", "Video",
+    ] {
+        asm.const_string(2, kind);
+        asm.invoke(
+            "virtual",
+            method("Ljava/lang/String;", "equals", "Z", &["Ljava/lang/Object;"]),
+            &[0, 2],
+        );
+        asm.move_result(1, false);
+        asm.if_zero("nez", 1, "ml_drop");
+    }
+    asm.ret(7, "obj");
+    asm.label("ml_drop");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "trim", "Ljava/lang/String;", &[]),
+        &[6],
+    );
+    asm.move_result(0, true);
+    asm.ret(0, "obj");
+    asm.label("ml_none");
+    asm.const_string(0, "");
+    asm.ret(0, "obj");
+}
+
+/// `v6` is the view and `v7` is 1 to strike the text. 0 leaves it plain.
+fn emit_strike(asm: &mut Asm) {
+    asm.if_zero("eqz", 6, "strike_skip");
+    asm.check_cast(6, "Landroid/widget/TextView;");
+    asm.const_(0, 1);
+    asm.if_cmp("eq", 7, 0, "strike_on");
+    asm.const_(0, 1);
+    asm.goto("strike_set");
+    asm.label("strike_on");
+    asm.const_(0, 17);
+    asm.label("strike_set");
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setPaintFlags", "V", &["I"]),
+        &[6, 0],
+    );
+    asm.label("strike_skip");
+    asm.ret(0, "void");
+}
+
+fn emit_face_of(asm: &mut Asm) {
+    asm.const_string(0, "sans-serif");
+    asm.const_(1, 2);
+    asm.if_cmp("eq", 6, 1, "face_serif");
+    asm.const_(1, 5);
+    asm.if_cmp("eq", 6, 1, "face_serif");
+    asm.const_(1, 3);
+    asm.if_cmp("eq", 6, 1, "face_casual");
+    asm.const_(1, 4);
+    asm.if_cmp("eq", 6, 1, "face_mono");
+    asm.const_(1, 7);
+    asm.if_cmp("eq", 6, 1, "face_mono");
+    asm.const_(1, 8);
+    asm.if_cmp("eq", 6, 1, "face_mono");
+    asm.const_(1, 9);
+    asm.if_cmp("eq", 6, 1, "face_cond");
+    asm.goto("face_make");
+    asm.label("face_serif");
+    asm.const_string(0, "serif");
+    asm.goto("face_make");
+    asm.label("face_casual");
+    asm.const_string(0, "casual");
+    asm.goto("face_make");
+    asm.label("face_mono");
+    asm.const_string(0, "monospace");
+    asm.goto("face_make");
+    asm.label("face_cond");
+    asm.const_string(0, "sans-serif-condensed");
+    asm.label("face_make");
+    asm.invoke(
+        "static",
+        method(
+            "Landroid/graphics/Typeface;",
+            "create",
+            "Landroid/graphics/Typeface;",
+            &["Ljava/lang/String;", "I"],
+        ),
+        &[0, 7],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("nez", 0, "face_ok");
+    asm.sget_object(
+        0,
+        field(
+            "Landroid/graphics/Typeface;",
+            "SANS_SERIF",
+            "Landroid/graphics/Typeface;",
+        ),
+    );
+    asm.label("face_ok");
+    asm.ret(0, "obj");
+}
+
+/// `v10` is the view and `v11` is the face index. Text views take the family.
+/// Buttons and fields are text views, so the walk covers them.
+fn emit_face_walk(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 10, "walk_view");
+    asm.ret(0, "void");
+    asm.label("walk_view");
+    asm.const_(0, 0);
+    asm.invoke(
+        "static",
+        method(rt, "faceOf", "Landroid/graphics/Typeface;", &["I", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(1, true);
+    asm.const_class(2, "Landroid/widget/TextView;");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "getClass", "Ljava/lang/Class;", &[]),
+        &[10],
+    );
+    asm.move_result(3, true);
+    asm.invoke(
+        "virtual",
+        method(
+            "Ljava/lang/Class;",
+            "isAssignableFrom",
+            "Z",
+            &["Ljava/lang/Class;"],
+        ),
+        &[2, 3],
+    );
+    asm.move_result(0, false);
+    asm.if_zero("eqz", 0, "walk_group");
+    asm.move_(4, 10, true);
+    asm.check_cast(4, "Landroid/widget/TextView;");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setTypeface",
+            "V",
+            &["Landroid/graphics/Typeface;"],
+        ),
+        &[4, 1],
+    );
+    asm.label("walk_group");
+    asm.const_class(2, "Landroid/view/ViewGroup;");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "getClass", "Ljava/lang/Class;", &[]),
+        &[10],
+    );
+    asm.move_result(3, true);
+    asm.invoke(
+        "virtual",
+        method(
+            "Ljava/lang/Class;",
+            "isAssignableFrom",
+            "Z",
+            &["Ljava/lang/Class;"],
+        ),
+        &[2, 3],
+    );
+    asm.move_result(0, false);
+    asm.if_zero("eqz", 0, "walk_ret");
+    asm.move_(4, 10, true);
+    asm.check_cast(4, "Landroid/view/ViewGroup;");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/ViewGroup;", "getChildCount", "I", &[]),
+        &[4],
+    );
+    asm.move_result(5, false);
+    asm.const_(6, 0);
+    asm.label("walk_loop");
+    asm.if_cmp("ge", 6, 5, "walk_ret");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/ViewGroup;",
+            "getChildAt",
+            "Landroid/view/View;",
+            &["I"],
+        ),
+        &[4, 6],
+    );
+    asm.move_result(7, true);
+    asm.invoke(
+        "static",
+        method(rt, "faceWalk", "V", &["Landroid/view/View;", "I"]),
+        &[7, 11],
+    );
+    asm.const_(0, 1);
+    asm.binop(0x90, 6, 6, 0, "add-int");
+    asm.goto("walk_loop");
+    asm.label("walk_ret");
+    asm.ret(0, "void");
+}
+
+/// `v6` is the activity and `v7` is the face index.
+fn emit_face_page(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 6, "page_act");
+    asm.ret(0, "void");
+    asm.label("page_act");
+    asm.const_(0, 0x0102_0002);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/app/Activity;",
+            "findViewById",
+            "Landroid/view/View;",
+            &["I"],
+        ),
+        &[6, 0],
+    );
+    asm.move_result(1, true);
+    asm.if_zero("eqz", 1, "page_ret");
+    asm.invoke(
+        "static",
+        method(rt, "faceWalk", "V", &["Landroid/view/View;", "I"]),
+        &[1, 7],
+    );
+    asm.label("page_ret");
+    asm.ret(0, "void");
+}
+
+/// `v10` is the row and `v11` is the face index. A recycled Now row must not
+/// keep its centered word or its side rules.
+fn emit_ready_row(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 10, "ready_view");
+    asm.ret(0, "void");
+    asm.label("ready_view");
+    asm.const_(0, 0);
+    asm.invoke(
+        "static",
+        method(rt, "faceOf", "Landroid/graphics/Typeface;", &["I", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(1, true);
+    asm.const_(2, 0x0102_0014);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[10, 2],
+    );
+    asm.move_result(3, true);
+    asm.if_zero("eqz", 3, "ready_second");
+    asm.check_cast(3, "Landroid/widget/TextView;");
+    asm.const_(0, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[3, 0],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setTypeface",
+            "V",
+            &["Landroid/graphics/Typeface;"],
+        ),
+        &[3, 1],
+    );
+    asm.const_(0, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[3, 0],
+    );
+    asm.const_(0, 19);
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setGravity", "V", &["I"]),
+        &[3, 0],
+    );
+    asm.const_(0, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[3, 0, 0, 0, 0],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setCompoundDrawables",
+            "V",
+            &[
+                "Landroid/graphics/drawable/Drawable;",
+                "Landroid/graphics/drawable/Drawable;",
+                "Landroid/graphics/drawable/Drawable;",
+                "Landroid/graphics/drawable/Drawable;",
+            ],
+        ),
+        &[3, 0, 0, 0, 0],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getLayoutParams",
+            "Landroid/view/ViewGroup$LayoutParams;",
+            &[],
+        ),
+        &[3],
+    );
+    asm.move_result(4, true);
+    asm.if_zero("eqz", 4, "ready_second");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "getClass", "Ljava/lang/Class;", &[]),
+        &[4],
+    );
+    asm.move_result(5, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Class;", "getName", "Ljava/lang/String;", &[]),
+        &[5],
+    );
+    asm.move_result(5, true);
+    asm.const_string(6, "RelativeLayout$LayoutParams");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[5, 6],
+    );
+    asm.move_result(0, false);
+    asm.if_zero("eqz", 0, "ready_second");
+    asm.check_cast(4, "Landroid/widget/RelativeLayout$LayoutParams;");
+    asm.const_(0, -1);
+    asm.iput(
+        0,
+        4,
+        field("Landroid/view/ViewGroup$LayoutParams;", "width", "I"),
+    );
+    asm.const_(0, -2);
+    asm.iput(
+        0,
+        4,
+        field("Landroid/view/ViewGroup$LayoutParams;", "height", "I"),
+    );
+    asm.const_(0, 0);
+    asm.iput(
+        0,
+        4,
+        field("Landroid/view/ViewGroup$MarginLayoutParams;", "topMargin", "I"),
+    );
+    for verb in [13i64, 14, 15] {
+        asm.const_(0, verb);
+        asm.invoke(
+            "virtual",
+            method(
+                "Landroid/widget/RelativeLayout$LayoutParams;",
+                "removeRule",
+                "V",
+                &["I"],
+            ),
+            &[4, 0],
+        );
+    }
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setLayoutParams",
+            "V",
+            &["Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[3, 4],
+    );
+    asm.label("ready_second");
+    asm.const_(2, 0x0102_0015);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[10, 2],
+    );
+    asm.move_result(3, true);
+    asm.if_zero("eqz", 3, "ready_ret");
+    asm.check_cast(3, "Landroid/widget/TextView;");
+    asm.const_(0, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[3, 0],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setTypeface",
+            "V",
+            &["Landroid/graphics/Typeface;"],
+        ),
+        &[3, 1],
+    );
+    // A period pins this line to a few pixels and centers it. The next note
+    // needs the clock under the body, at the height of its own text. The
+    // address is the view under the title. It is gone unless the row is a link,
+    // and a gone anchor hands the clock back to the title.
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getLayoutParams",
+            "Landroid/view/ViewGroup$LayoutParams;",
+            &[],
+        ),
+        &[3],
+    );
+    asm.move_result(4, true);
+    asm.if_zero("eqz", 4, "ready_noparams");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "getClass", "Ljava/lang/Class;", &[]),
+        &[4],
+    );
+    asm.move_result(5, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Class;", "getName", "Ljava/lang/String;", &[]),
+        &[5],
+    );
+    asm.move_result(5, true);
+    asm.const_string(6, "RelativeLayout$LayoutParams");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[5, 6],
+    );
+    asm.move_result(0, false);
+    asm.if_zero("eqz", 0, "ready_notrel");
+    asm.check_cast(4, "Landroid/widget/RelativeLayout$LayoutParams;");
+    asm.const_(0, -1);
+    asm.iput(
+        0,
+        4,
+        field("Landroid/view/ViewGroup$LayoutParams;", "width", "I"),
+    );
+    asm.const_(0, -2);
+    asm.iput(
+        0,
+        4,
+        field("Landroid/view/ViewGroup$LayoutParams;", "height", "I"),
+    );
+    asm.const_(0, 0);
+    asm.iput(
+        0,
+        4,
+        field("Landroid/view/ViewGroup$MarginLayoutParams;", "topMargin", "I"),
+    );
+    for verb in [13i64, 14, 15] {
+        asm.const_(0, verb);
+        asm.invoke(
+            "virtual",
+            method(
+                "Landroid/widget/RelativeLayout$LayoutParams;",
+                "removeRule",
+                "V",
+                &["I"],
+            ),
+            &[4, 0],
+        );
+    }
+    asm.const_(0, 3);
+    asm.const_(2, ID_ADDRESS);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "addRule",
+            "V",
+            &["I", "I"],
+        ),
+        &[4, 0, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setLayoutParams",
+            "V",
+            &["Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[3, 4],
+    );
+    asm.ret(0, "void");
+    asm.label("ready_notrel");
+    asm.ret(0, "void");
+    asm.label("ready_noparams");
+    asm.ret(0, "void");
+    asm.label("ready_ret");
+    asm.ret(0, "void");
+}
+
+/// `v12` view, `v13` accent, `v14` paper, `v15` thickness in dp.
+/// A paper chip behind NOW covers the middle of the accent line.
+fn emit_now_line(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 12, "line_view");
+    asm.ret(0, "void");
+    asm.label("line_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[12],
+    );
+    asm.move_result(11, true);
+    // A weight of -1 is the blueprint dash. Any other negative weight is a
+    // solid 3px rule. v6 holds the dash flag. v8 stays unused until the
+    // layout-class name, so the paths can meet at line_hide.
+    asm.const_(6, 0);
+    asm.const_(0, 0);
+    asm.if_cmp("ge", 15, 0, "line_sign");
+    asm.const_(0, -1);
+    asm.if_cmp("ne", 15, 0, "line_px");
+    asm.const_(6, 1);
+    asm.const_(15, 2);
+    asm.goto("line_thick");
+    asm.label("line_px");
+    asm.const_(9, 3);
+    asm.goto("line_min");
+    asm.label("line_sign");
+    asm.const_(0, 1);
+    asm.if_cmp("ge", 15, 0, "line_thick");
+    asm.const_(15, 2);
+    asm.label("line_thick");
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 15],
+    );
+    asm.move_result(9, false);
+    asm.label("line_min");
+    // text-xs is a 16px line. The 12dp seat is added later, under this face.
+    asm.const_(0, 16);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(10, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setMinimumHeight", "V", &["I"]),
+        &[12, 10],
+    );
+    emit_keep_seat(asm, rt, 12, "line");
+    asm.const_(0, 2);
+    asm.new_array(1, 0, "[Landroid/graphics/drawable/Drawable;");
+    asm.new_instance(2, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "<init>",
+            "V",
+            &[],
+        ),
+        &[2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[2, 14],
+    );
+    asm.const_(0, 0);
+    asm.aput_object(2, 1, 0);
+    asm.if_zero("nez", 6, "line_dash_px");
+    asm.new_instance(2, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "<init>",
+            "V",
+            &[],
+        ),
+        &[2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[2, 13],
+    );
+    asm.goto("line_layer");
+    asm.label("line_dash_px");
+    // v15 was the weight. It stays an int so it can meet the solid path.
+    asm.const_(15, 0xFFE7_F2FF);
+    emit_dash_drawable(asm, 12, 2, 15, 5, 0, 4, 3, 7);
+    // v7 held the bitmap resources. The solid path leaves it unset, and the
+    // word's right padding reuses it, so the join has to see an int.
+    asm.const_(5, 0);
+    asm.const_(4, 0);
+    asm.const_(7, 0);
+    asm.label("line_layer");
+    asm.const_(0, 1);
+    asm.aput_object(2, 1, 0);
+    asm.new_instance(2, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "<init>",
+            "V",
+            &["[Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[2, 1],
+    );
+    asm.binop(0x91, 0, 10, 9, "sub-int");
+    asm.const_(3, 2);
+    asm.binop(0x93, 0, 0, 3, "div-int");
+    asm.const_(3, 0);
+    asm.if_cmp("ge", 0, 3, "line_inset");
+    asm.const_(0, 0);
+    asm.label("line_inset");
+    asm.const_(3, 1);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetTop",
+            "V",
+            &["I", "I"],
+        ),
+        &[2, 3, 0],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetBottom",
+            "V",
+            &["I", "I"],
+        ),
+        &[2, 3, 0],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[12, 2],
+    );
+    asm.const_(3, 0x0102_0014);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[12, 3],
+    );
+    asm.move_result(2, true);
+    asm.if_zero("eqz", 2, "line_hide");
+    asm.check_cast(2, "Landroid/widget/TextView;");
+    asm.const_(0, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[2, 0],
+    );
+    asm.const_string(1, "NOW");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setText",
+            "V",
+            &["Ljava/lang/CharSequence;"],
+        ),
+        &[2, 1],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setTextColor", "V", &["I"]),
+        &[2, 13],
+    );
+    // font-semibold is 600 on the face readyRow already set. Below Android 9, bold.
+    // v1 stays the typeface until the following const puts an int back.
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "getTypeface",
+            "Landroid/graphics/Typeface;",
+            &[],
+        ),
+        &[2],
+    );
+    asm.move_result(1, true);
+    asm.sget(0, field("Landroid/os/Build$VERSION;", "SDK_INT", "I"));
+    asm.const_(3, 28);
+    asm.if_cmp("lt", 0, 3, "line_bold");
+    asm.const_(3, 600);
+    asm.const_(0, 0);
+    asm.invoke(
+        "static",
+        method(
+            "Landroid/graphics/Typeface;",
+            "create",
+            "Landroid/graphics/Typeface;",
+            &["Landroid/graphics/Typeface;", "I", "Z"],
+        ),
+        &[1, 3, 0],
+    );
+    asm.move_result(1, true);
+    asm.goto("line_face");
+    asm.label("line_bold");
+    asm.const_(3, 1);
+    asm.invoke(
+        "static",
+        method(
+            "Landroid/graphics/Typeface;",
+            "create",
+            "Landroid/graphics/Typeface;",
+            &["Landroid/graphics/Typeface;", "I"],
+        ),
+        &[1, 3],
+    );
+    asm.move_result(1, true);
+    asm.label("line_face");
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setTypeface", "V", &["Landroid/graphics/Typeface;"]),
+        &[2, 1],
+    );
+    asm.const_(1, 0);
+    // text-xs is 12px.
+    asm.const_(0, 12);
+    asm.unop(0x82, 0, 0, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setTextSize", "V", &["F"]),
+        &[2, 0],
+    );
+    // tracking-widest is 0.1em. The blueprint word is 0.18em.
+    asm.const_(0, 1);
+    asm.const_(3, 10);
+    asm.if_zero("eqz", 6, "line_track");
+    asm.const_(0, 18);
+    asm.const_(3, 100);
+    asm.label("line_track");
+    asm.invoke(
+        "static",
+        method(rt, "track", "V", &["Landroid/widget/TextView;", "I", "I"]),
+        &[2, 0, 3],
+    );
+    // Right, and centered on the line. The extra width is the gap, so it
+    // has to sit to the left of the glyphs.
+    asm.const_(0, 21);
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setGravity", "V", &["I"]),
+        &[2, 0],
+    );
+    asm.if_zero("nez", 6, "line_box");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setBackgroundColor", "V", &["I"]),
+        &[2, 14],
+    );
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.const_(5, 0);
+    asm.goto("line_pad");
+    asm.label("line_box");
+    // Paper covers the gap. The border starts after that gap, around the word.
+    asm.new_instance(4, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "<init>",
+            "V",
+            &[],
+        ),
+        &[4],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[4, 14],
+    );
+    asm.new_instance(3, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "<init>",
+            "V",
+            &[],
+        ),
+        &[3],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[3, 14],
+    );
+    asm.const_(0, 1);
+    asm.const_(9, 0xFFE7_F2FF);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setStroke",
+            "V",
+            &["I", "I"],
+        ),
+        &[3, 0, 9],
+    );
+    asm.const_(0, 2);
+    asm.new_array(5, 0, "[Landroid/graphics/drawable/Drawable;");
+    asm.const_(0, 0);
+    asm.aput_object(4, 5, 0);
+    asm.const_(0, 1);
+    asm.aput_object(3, 5, 0);
+    asm.new_instance(3, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "<init>",
+            "V",
+            &["[Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[3, 5],
+    );
+    asm.const_(0, 12);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(0, false);
+    asm.const_(5, 1);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetLeft",
+            "V",
+            &["I", "I"],
+        ),
+        &[3, 5, 0],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[2, 3],
+    );
+    asm.const_(0, 0);
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.const_(5, 0);
+    asm.const_(9, 0);
+    asm.label("line_pad");
+    // gap-3 is left padding, so the paper hides the rule beside the word.
+    // The blueprint word keeps 0.4rem inside the border, past that gap.
+    asm.const_(0, 12);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(5, false);
+    asm.const_(7, 0);
+    asm.if_zero("eqz", 6, "line_pad_set");
+    asm.const_(0, 6);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(7, false);
+    asm.binop(0x90, 5, 5, 7, "add-int");
+    asm.const_(0, 0);
+    asm.label("line_pad_set");
+    asm.const_(6, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[2, 5, 6, 7, 6],
+    );
+    // Wrap width stayed on the glyphs, so the rule ran into the word.
+    // measureText already includes the letter-spacing. The width is that
+    // plus the padding, and one pixel so the last glyph is not clipped.
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "getText",
+            "Ljava/lang/CharSequence;",
+            &[],
+        ),
+        &[2],
+    );
+    asm.move_result(0, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "toString", "Ljava/lang/String;", &[]),
+        &[0],
+    );
+    asm.move_result(0, true);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "getPaint",
+            "Landroid/text/TextPaint;",
+            &[],
+        ),
+        &[2],
+    );
+    asm.move_result(3, true);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Paint;",
+            "measureText",
+            "F",
+            &["Ljava/lang/String;"],
+        ),
+        &[3, 0],
+    );
+    asm.move_result(4, false);
+    asm.unop(0x87, 4, 4, "float-to-int");
+    asm.binop(0x90, 4, 4, 5, "add-int");
+    asm.binop(0x90, 4, 4, 7, "add-int");
+    asm.const_(0, 1);
+    asm.binop(0x90, 9, 4, 0, "add-int");
+    asm.const_(0, 0);
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.const_(6, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getLayoutParams",
+            "Landroid/view/ViewGroup$LayoutParams;",
+            &[],
+        ),
+        &[2],
+    );
+    asm.move_result(4, true);
+    asm.if_zero("eqz", 4, "line_hide");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "getClass", "Ljava/lang/Class;", &[]),
+        &[4],
+    );
+    asm.move_result(7, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Class;", "getName", "Ljava/lang/String;", &[]),
+        &[7],
+    );
+    asm.move_result(7, true);
+    asm.const_string(8, "RelativeLayout$LayoutParams");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[7, 8],
+    );
+    asm.move_result(0, false);
+    asm.if_zero("eqz", 0, "line_plain");
+    asm.check_cast(4, "Landroid/widget/RelativeLayout$LayoutParams;");
+    asm.iput(
+        9,
+        4,
+        field("Landroid/view/ViewGroup$LayoutParams;", "width", "I"),
+    );
+    asm.iput(
+        10,
+        4,
+        field("Landroid/view/ViewGroup$LayoutParams;", "height", "I"),
+    );
+    asm.const_(0, 0);
+    asm.iput(
+        0,
+        4,
+        field("Landroid/view/ViewGroup$MarginLayoutParams;", "topMargin", "I"),
+    );
+    // The word sits at the right. The rule is the row behind it.
+    asm.const_(0, 11);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "addRule",
+            "V",
+            &["I"],
+        ),
+        &[4, 0],
+    );
+    asm.const_(0, 15);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "addRule",
+            "V",
+            &["I"],
+        ),
+        &[4, 0],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setLayoutParams",
+            "V",
+            &["Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[2, 4],
+    );
+    asm.label("line_plain");
+    asm.const_(7, 0);
+    asm.const_(8, 0);
+    asm.label("line_hide");
+    asm.const_(3, 0x0102_0015);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[12, 3],
+    );
+    asm.move_result(2, true);
+    asm.if_zero("eqz", 2, "line_ret");
+    asm.const_(0, 8);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[2, 0],
+    );
+    asm.label("line_ret");
+    asm.ret(0, "void");
+}
+
+/// Now's own padding is flush. The seat is added afterwards, on the bottom only.
+/// Wiping that bottom on a row that is already flush makes the next bind add
+/// it back and ask for layout again. A row that still has side or top padding
+/// is a recycled note, so the stored seat is cleared with the wipe.
+fn emit_keep_seat(asm: &mut Asm, rt: &str, view: u16, tag: &str) {
+    let card = rt.replace("DroideRt", "DroideCard");
+    let wipe = format!("{tag}_wipe");
+    let kept = format!("{tag}_kept");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingLeft", "I", &[]),
+        &[view],
+    );
+    asm.move_result(1, false);
+    asm.if_zero("nez", 1, &wipe);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingTop", "I", &[]),
+        &[view],
+    );
+    asm.move_result(1, false);
+    asm.if_zero("nez", 1, &wipe);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingRight", "I", &[]),
+        &[view],
+    );
+    asm.move_result(1, false);
+    asm.if_zero("nez", 1, &wipe);
+    asm.goto(&kept);
+    asm.label(&wipe);
+    asm.const_(0, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[view, 0, 0, 0, 0],
+    );
+    asm.check_cast(view, &card);
+    asm.const_(0, 0);
+    asm.iput(0, view, field(&card, "seat", "I"));
+    asm.iput(0, view, field(&card, "rail", "I"));
+    asm.label(&kept);
+}
+
+/// Turbo's now rule is a double border: two 1dp strokes with a 2dp gap, centered.
+/// `v13` is the row, `v14` the accent, and `v15` the paper.
+fn emit_now_double(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 13, "dbl_view");
+    asm.ret(0, "void");
+    asm.label("dbl_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[13],
+    );
+    asm.move_result(11, true);
+    // The double rule is centered in the text line. The seat sits under it.
+    asm.const_(0, 16);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(10, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setMinimumHeight", "V", &["I"]),
+        &[13, 10],
+    );
+    emit_keep_seat(asm, rt, 13, "dbl");
+    asm.const_(0, 1);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(8, false);
+    asm.const_(0, 2);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(9, false);
+    asm.binop(0x90, 0, 8, 9, "add-int");
+    asm.binop(0x90, 0, 0, 8, "add-int");
+    asm.binop(0x91, 0, 10, 0, "sub-int");
+    asm.const_(3, 2);
+    asm.binop(0x93, 0, 0, 3, "div-int");
+    asm.const_(3, 0);
+    asm.if_cmp("ge", 0, 3, "dbl_top");
+    asm.const_(0, 0);
+    asm.label("dbl_top");
+    asm.move_(5, 0, false);
+    asm.const_(0, 3);
+    asm.new_array(1, 0, "[Landroid/graphics/drawable/Drawable;");
+    asm.new_instance(2, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "<init>",
+            "V",
+            &[],
+        ),
+        &[2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[2, 15],
+    );
+    asm.const_(0, 0);
+    asm.aput_object(2, 1, 0);
+    asm.new_instance(2, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "<init>",
+            "V",
+            &[],
+        ),
+        &[2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[2, 14],
+    );
+    asm.const_(0, 1);
+    asm.aput_object(2, 1, 0);
+    asm.new_instance(2, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "<init>",
+            "V",
+            &[],
+        ),
+        &[2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[2, 14],
+    );
+    asm.const_(0, 2);
+    asm.aput_object(2, 1, 0);
+    asm.new_instance(2, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "<init>",
+            "V",
+            &["[Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[2, 1],
+    );
+    asm.binop(0x91, 6, 10, 5, "sub-int");
+    asm.binop(0x91, 6, 6, 8, "sub-int");
+    asm.const_(3, 0);
+    asm.if_cmp("ge", 6, 3, "dbl_gap");
+    asm.const_(6, 0);
+    asm.label("dbl_gap");
+    asm.const_(3, 1);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetTop",
+            "V",
+            &["I", "I"],
+        ),
+        &[2, 3, 5],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetBottom",
+            "V",
+            &["I", "I"],
+        ),
+        &[2, 3, 6],
+    );
+    asm.binop(0x90, 0, 5, 8, "add-int");
+    asm.binop(0x90, 0, 0, 9, "add-int");
+    asm.const_(3, 2);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetTop",
+            "V",
+            &["I", "I"],
+        ),
+        &[2, 3, 0],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetBottom",
+            "V",
+            &["I", "I"],
+        ),
+        &[2, 3, 5],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[13, 2],
+    );
+    // v8 held the stroke width. The chip join treats it as a class name.
+    asm.const_(8, 0);
+    asm.const_(3, 0x0102_0014);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[13, 3],
+    );
+    asm.move_result(2, true);
+    asm.if_zero("eqz", 2, "dbl_hide");
+    asm.check_cast(2, "Landroid/widget/TextView;");
+    asm.const_(0, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[2, 0],
+    );
+    // The list clears the row's own minimum. The word keeps the height the
+    // strokes were measured for, or the rule is drawn outside the row.
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setMinimumHeight", "V", &["I"]),
+        &[2, 10],
+    );
+    asm.const_string(1, "NOW");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setText",
+            "V",
+            &["Ljava/lang/CharSequence;"],
+        ),
+        &[2, 1],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setTextColor", "V", &["I"]),
+        &[2, 14],
+    );
+    asm.const_(0, 1);
+    asm.invoke(
+        "static",
+        method("Landroid/graphics/Typeface;", "defaultFromStyle", "Landroid/graphics/Typeface;", &["I"]),
+        &[0],
+    );
+    asm.move_result(1, true);
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setTypeface", "V", &["Landroid/graphics/Typeface;"]),
+        &[2, 1],
+    );
+    asm.const_(1, 0);
+    asm.const_(0, 12);
+    asm.unop(0x82, 0, 0, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setTextSize", "V", &["F"]),
+        &[2, 0],
+    );
+    asm.const_(0, 1);
+    asm.const_(3, 10);
+    asm.invoke(
+        "static",
+        method(rt, "track", "V", &["Landroid/widget/TextView;", "I", "I"]),
+        &[2, 0, 3],
+    );
+    asm.const_(0, 17);
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setGravity", "V", &["I"]),
+        &[2, 0],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setBackgroundColor", "V", &["I"]),
+        &[2, 15],
+    );
+    asm.const_(0, 12);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(5, false);
+    asm.const_(6, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[2, 5, 6, 6, 6],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getLayoutParams",
+            "Landroid/view/ViewGroup$LayoutParams;",
+            &[],
+        ),
+        &[2],
+    );
+    asm.move_result(4, true);
+    asm.if_zero("eqz", 4, "dbl_hide");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "getClass", "Ljava/lang/Class;", &[]),
+        &[4],
+    );
+    asm.move_result(7, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Class;", "getName", "Ljava/lang/String;", &[]),
+        &[7],
+    );
+    asm.move_result(7, true);
+    asm.const_string(8, "RelativeLayout$LayoutParams");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[7, 8],
+    );
+    asm.move_result(0, false);
+    asm.if_zero("eqz", 0, "dbl_hide");
+    asm.check_cast(4, "Landroid/widget/RelativeLayout$LayoutParams;");
+    asm.const_(0, -2);
+    asm.iput(
+        0,
+        4,
+        field("Landroid/view/ViewGroup$LayoutParams;", "width", "I"),
+    );
+    asm.iput(
+        10,
+        4,
+        field("Landroid/view/ViewGroup$LayoutParams;", "height", "I"),
+    );
+    asm.const_(0, 0);
+    asm.iput(
+        0,
+        4,
+        field("Landroid/view/ViewGroup$MarginLayoutParams;", "topMargin", "I"),
+    );
+    asm.const_(0, 11);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "addRule",
+            "V",
+            &["I"],
+        ),
+        &[4, 0],
+    );
+    asm.const_(0, 15);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "addRule",
+            "V",
+            &["I"],
+        ),
+        &[4, 0],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setLayoutParams",
+            "V",
+            &["Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[2, 4],
+    );
+    asm.label("dbl_hide");
+    asm.const_(3, 0x0102_0015);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[13, 3],
+    );
+    asm.move_result(2, true);
+    asm.if_zero("eqz", 2, "dbl_ret");
+    asm.const_(0, 8);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[2, 0],
+    );
+    asm.label("dbl_ret");
+    asm.ret(0, "void");
+}
+
+/// Dungeon Now. `v13` is the row, `v14` the dash, and `v15` the paper behind it.
+/// The dash is 4dp tall, 6dp of ink and 4dp of paper, centered in the 16dp row.
+fn emit_now_coin(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 13, "coin_view");
+    asm.ret(0, "void");
+    asm.label("coin_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[13],
+    );
+    asm.move_result(0, true);
+    asm.const_(1, 6);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[0, 1],
+    );
+    asm.move_result(1, false);
+    asm.const_(2, 4);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[0, 2],
+    );
+    asm.move_result(2, false);
+    asm.binop(0x90, 3, 1, 2, "add-int");
+    asm.sget_object(
+        8,
+        field(
+            "Landroid/graphics/Bitmap$Config;",
+            "ARGB_8888",
+            "Landroid/graphics/Bitmap$Config;",
+        ),
+    );
+    asm.invoke(
+        "static",
+        method(
+            "Landroid/graphics/Bitmap;",
+            "createBitmap",
+            "Landroid/graphics/Bitmap;",
+            &["I", "I", "Landroid/graphics/Bitmap$Config;"],
+        ),
+        &[3, 2, 8],
+    );
+    asm.move_result(4, true);
+    asm.const_(5, 0);
+    asm.const_(6, 0);
+    asm.const_(7, 0);
+    asm.const_(10, 1);
+    asm.label("coin_row");
+    asm.const_(5, 0);
+    asm.label("coin_col");
+    asm.move_(7, 14, false);
+    asm.if_cmp("lt", 5, 1, "coin_ink");
+    asm.const_(7, 0);
+    asm.label("coin_ink");
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Bitmap;", "setPixel", "V", &["I", "I", "I"]),
+        &[4, 5, 6, 7],
+    );
+    asm.binop(0x90, 5, 5, 10, "add-int");
+    asm.if_cmp("lt", 5, 3, "coin_col");
+    asm.binop(0x90, 6, 6, 10, "add-int");
+    asm.if_cmp("lt", 6, 2, "coin_row");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/content/Context;",
+            "getResources",
+            "Landroid/content/res/Resources;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(8, true);
+    asm.new_instance(9, "Landroid/graphics/drawable/BitmapDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/BitmapDrawable;",
+            "<init>",
+            "V",
+            &[
+                "Landroid/content/res/Resources;",
+                "Landroid/graphics/Bitmap;",
+            ],
+        ),
+        &[9, 8, 4],
+    );
+    asm.sget_object(
+        5,
+        field(
+            "Landroid/graphics/Shader$TileMode;",
+            "REPEAT",
+            "Landroid/graphics/Shader$TileMode;",
+        ),
+    );
+    asm.sget_object(
+        6,
+        field(
+            "Landroid/graphics/Shader$TileMode;",
+            "CLAMP",
+            "Landroid/graphics/Shader$TileMode;",
+        ),
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/BitmapDrawable;",
+            "setTileModeXY",
+            "V",
+            &[
+                "Landroid/graphics/Shader$TileMode;",
+                "Landroid/graphics/Shader$TileMode;",
+            ],
+        ),
+        &[9, 5, 6],
+    );
+    asm.const_(10, 2);
+    asm.new_array(11, 10, "[Landroid/graphics/drawable/Drawable;");
+    asm.new_instance(12, "Landroid/graphics/drawable/ColorDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/ColorDrawable;",
+            "<init>",
+            "V",
+            &["I"],
+        ),
+        &[12, 15],
+    );
+    asm.const_(10, 0);
+    asm.aput_object(12, 11, 10);
+    asm.const_(10, 1);
+    asm.aput_object(9, 11, 10);
+    asm.new_instance(12, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "<init>",
+            "V",
+            &["[Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[12, 11],
+    );
+    asm.const_(1, 6);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[0, 1],
+    );
+    asm.move_result(1, false);
+    asm.const_(10, 1);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetTop",
+            "V",
+            &["I", "I"],
+        ),
+        &[12, 10, 1],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetBottom",
+            "V",
+            &["I", "I"],
+        ),
+        &[12, 10, 1],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[13, 12],
+    );
+    asm.ret(0, "void");
+}
+
+/// A Now mark. The word sits on the right and the accent line runs to its left.
+/// Bend 17 is Turbo and draws two strokes. `v7` stays the parent, and `v5` stays the row index.
+fn emit_now_row(asm: &mut Asm, rows: &str) {
+    let rt = rows.replace("DroideRows", "DroideRt");
+    let card = rows.replace("DroideRows", "DroideCard");
+    emit_clear_foot(asm, "Now");
+    emit_rule_mark(asm, false);
+    // A recycled heading leaves its margin in the padding and a seat of 0.
+    // rowGap would keep that margin and add mb-3 on top. Start from a clear row.
+    asm.const_(3, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[0, 3, 3, 3, 3],
+    );
+    asm.check_cast(0, &card);
+    asm.iput(3, 0, field(&card, "seat", "I"));
+    asm.iput(3, 0, field(&card, "rail", "I"));
+    asm.iget(1, 4, field(rows, "accent", "I"));
+    asm.if_zero("nez", 1, "now_accent");
+    asm.iget(1, 4, field(rows, "ink", "I"));
+    asm.label("now_accent");
+    asm.iget(2, 4, field(rows, "paper", "I"));
+    asm.iget(6, 4, field(rows, "bend", "I"));
+    asm.const_(3, 17);
+    asm.if_cmp("ne", 6, 3, "now_sheet");
+    // Turbo rules are chrome-rule. The word NOW stays the accent.
+    asm.iget(6, 4, field(rows, "card", "I"));
+    asm.if_zero("nez", 6, "now_face");
+    asm.move_(6, 1, false);
+    asm.label("now_face");
+    asm.invoke(
+        "static",
+        method(
+            &rt,
+            "nowDouble",
+            "V",
+            &["Landroid/view/View;", "I", "I"],
+        ),
+        &[0, 6, 2],
+    );
+    asm.const_(3, 0x01020014);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[0, 3],
+    );
+    asm.move_result(6, true);
+    asm.if_zero("eqz", 6, "now_word");
+    asm.check_cast(6, "Landroid/widget/TextView;");
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setTextColor", "V", &["I"]),
+        &[6, 1],
+    );
+    asm.label("now_word");
+    asm.const_(6, 0);
+    asm.goto("now_after");
+    asm.label("now_sheet");
+    asm.const_(3, 20);
+    asm.if_cmp("ne", 6, 3, "now_mac");
+    // Bend 20 passes a negative weight so nowLine dashes the rule and boxes the word.
+    asm.const_(3, -1);
+    asm.goto("now_weight");
+    asm.label("now_mac");
+    asm.const_(3, 19);
+    asm.if_cmp("ne", 6, 3, "now_dungeon");
+    // Bend 19 passes any other negative weight: a solid 3px rule in chrome-rule.
+    asm.iget(3, 4, field(rows, "rule", "I"));
+    asm.if_zero("eqz", 3, "now_mac_ink");
+    asm.move_(1, 3, false);
+    asm.label("now_mac_ink");
+    asm.const_(3, -2);
+    asm.goto("now_weight");
+    asm.label("now_dungeon");
+    asm.const_(3, 25);
+    asm.if_cmp("ne", 6, 3, "now_single");
+    // The word stays the accent. The rule is replaced with the dungeon dash.
+    asm.const_(3, 2);
+    asm.invoke(
+        "static",
+        method(
+            &rt,
+            "nowLine",
+            "V",
+            &["Landroid/view/View;", "I", "I", "I"],
+        ),
+        &[0, 1, 2, 3],
+    );
+    asm.iget(1, 4, field(rows, "ink", "I"));
+    asm.invoke(
+        "static",
+        method(
+            &rt,
+            "nowCoin",
+            "V",
+            &["Landroid/view/View;", "I", "I"],
+        ),
+        &[0, 1, 2],
+    );
+    asm.goto("now_after");
+    asm.label("now_single");
+    asm.iget(3, 4, field(rows, "weight", "I"));
+    asm.if_zero("nez", 3, "now_weight");
+    asm.const_(3, 2);
+    asm.label("now_weight");
+    asm.invoke(
+        "static",
+        method(
+            &rt,
+            "nowLine",
+            "V",
+            &["Landroid/view/View;", "I", "I", "I"],
+        ),
+        &[0, 1, 2, 3],
+    );
+    asm.label("now_after");
 }
 
 /// `v4` is this, `v5` the position, `v6` the convert view, and `v7` the parent.
 /// `v3` stays an int (the length, then an id) so it can join at `done`.
 /// `v2` is a text view. A missing line leaves the type line untouched.
 fn emit_rows_view(asm: &mut Asm, rows_desc: &str) {
+    let rt = rows_desc.replace("DroideRows", "DroideRt");
+    // A catalog or Turbo tab hangs above the card. That room is the list's own
+    // top padding, and only those two bends hang. Any other first row, including
+    // a plaque card, stays at the list edge. A year, a month, a day, Now, or a
+    // period does not hang. v1 stays the current top padding. v0, v2, and v3
+    // are ints before pad_apply.
     asm.invoke(
-        "super",
+        "virtual",
+        method("Landroid/view/View;", "getPaddingTop", "I", &[]),
+        &[7],
+    );
+    asm.move_result(1, false);
+    asm.iget_obj(0, 4, field(rows_desc, "details", "[Ljava/lang/String;"));
+    asm.if_zero("eqz", 0, "pad_drop");
+    asm.array_length(2, 0);
+    asm.const_(3, 0);
+    asm.if_cmp("ge", 3, 2, "pad_drop");
+    asm.aget_object(0, 0, 3);
+    asm.if_zero("eqz", 0, "pad_drop");
+    for word in ["Year", "Month", "Day", "Now"] {
+        asm.const_string(2, word);
+        asm.invoke(
+            "virtual",
+            method("Ljava/lang/String;", "equals", "Z", &["Ljava/lang/Object;"]),
+            &[0, 2],
+        );
+        asm.move_result(3, false);
+        asm.if_zero("nez", 3, "pad_none");
+    }
+    asm.const_string(2, "Period");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[0, 2],
+    );
+    asm.move_result(3, false);
+    asm.if_zero("nez", 3, "pad_none");
+    asm.const_(0, 0);
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.goto("pad_keep");
+    // The detail string is still in v0. Zero it before the int join.
+    asm.label("pad_none");
+    asm.const_(0, 0);
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.goto("pad_apply");
+    // v0 may be the array or null. Zero it, then keep the tab room.
+    asm.label("pad_drop");
+    asm.const_(0, 0);
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.label("pad_keep");
+    asm.iget(0, 4, field(rows_desc, "bend", "I"));
+    asm.const_(2, 16);
+    asm.if_cmp("eq", 0, 2, "pad_hang");
+    asm.const_(2, 17);
+    asm.if_cmp("eq", 0, 2, "pad_hang");
+    asm.const_(0, 0);
+    asm.goto("pad_apply");
+    asm.label("pad_hang");
+    asm.const_(0, 42);
+    asm.label("pad_apply");
+    asm.if_cmp("eq", 0, 1, "pad_clip");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingLeft", "I", &[]),
+        &[7],
+    );
+    asm.move_result(2, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingRight", "I", &[]),
+        &[7],
+    );
+    asm.move_result(3, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingBottom", "I", &[]),
+        &[7],
+    );
+    asm.move_result(1, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[7, 2, 0, 3, 1],
+    );
+    asm.label("pad_clip");
+    asm.check_cast(7, "Landroid/view/ViewGroup;");
+    asm.const_(0, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/ViewGroup;", "setClipToPadding", "V", &["Z"]),
+        &[7, 0],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/ViewGroup;", "setClipChildren", "V", &["Z"]),
+        &[7, 0],
+    );
+    asm.invoke(
+        "virtual",
         method(
             "Landroid/widget/ArrayAdapter;",
-            "getView",
-            "Landroid/view/View;",
-            &[
-                "I",
-                "Landroid/view/View;",
-                "Landroid/view/ViewGroup;",
-            ],
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
         ),
-        &[4, 5, 6, 7],
+        &[4],
     );
     asm.move_result(0, true);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/ArrayAdapter;",
+            "getItem",
+            "Ljava/lang/Object;",
+            &["I"],
+        ),
+        &[4, 5],
+    );
+    asm.move_result(1, true);
+    asm.invoke(
+        "static",
+        method(
+            &rt,
+            "rowView",
+            "Landroid/view/View;",
+            &[
+                "Landroid/content/Context;",
+                "Landroid/view/View;",
+                "Ljava/lang/Object;",
+            ],
+        ),
+        &[0, 6, 1],
+    );
+    asm.move_result(0, true);
+    // rowView returns a DroideCard. The type stays a card on every path so a
+    // later setRule or setCast verifies, and the paths still join.
+    asm.check_cast(0, &rows_desc.replace("DroideRows", "DroideCard"));
+    // A recycled catalog card must not keep its red line on a heading.
+    asm.const_(2, 0);
+    asm.iput(
+        2,
+        0,
+        field(&rows_desc.replace("DroideRows", "DroideCard"), "drop", "I"),
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            &rows_desc.replace("DroideRows", "DroideCard"),
+            "setLip",
+            "V",
+            &["I"],
+        ),
+        &[0, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            &rows_desc.replace("DroideRows", "DroideCard"),
+            "setPlate",
+            "V",
+            &["I"],
+        ),
+        &[0, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            &rows_desc.replace("DroideRows", "DroideCard"),
+            "setFoot",
+            "V",
+            &["I"],
+        ),
+        &[0, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            &rows_desc.replace("DroideRows", "DroideCard"),
+            "setBar",
+            "V",
+            &["I"],
+        ),
+        &[0, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            &rows_desc.replace("DroideRows", "DroideCard"),
+            "setRise",
+            "V",
+            &["I"],
+        ),
+        &[0, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            &rows_desc.replace("DroideRows", "DroideCard"),
+            "setShade",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 2, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            &rows_desc.replace("DroideRows", "DroideCard"),
+            "setSeam",
+            "V",
+            &["I"],
+        ),
+        &[0, 2],
+    );
+    // The address box reads the note name. The next call clears v1.
+    asm.invoke(
+        "static",
+        method(
+            &rt,
+            "siteUrl",
+            "V",
+            &[
+                "Landroid/view/View;",
+                "Ljava/lang/Object;",
+                rows_desc,
+                "I",
+            ],
+        ),
+        &[0, 1, 4, 5],
+    );
     // A recycled Turbo row must not keep its kind label on a heading.
     asm.const_(1, 0);
     asm.invoke(
@@ -11457,13 +20565,73 @@ fn emit_rows_view(asm: &mut Asm, rows_desc: &str) {
         ),
         &[0, 1, 1, 1],
     );
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "macStripe",
+            "V",
+            &["Landroid/view/View;", "I", "I"],
+        ),
+        &[0, 1, 1],
+    );
+    // A recycled row must not keep another note's tag.
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "paintTag",
+            "V",
+            &[
+                "Landroid/view/View;",
+                "Ljava/lang/String;",
+                "I",
+                "I",
+            ],
+        ),
+        &[0, 1, 1, 1],
+    );
+    asm.iget(1, 4, field(rows_desc, "face", "I"));
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "readyRow",
+            "V",
+            &["Landroid/view/View;", "I"],
+        ),
+        &[0, 1],
+    );
     asm.iget_obj(1, 4, field(rows_desc, "details", "[Ljava/lang/String;"));
     asm.if_zero("eqz", 1, "plain");
     asm.array_length(3, 1);
     asm.if_cmp("ge", 5, 3, "plain");
     asm.aget_object(1, 1, 5);
     asm.if_zero("eqz", 1, "plain");
-    emit_heading_gate(asm, rows_desc, "Year", "notyear", 28, "ink", 44);
+    asm.iget(2, 4, field(rows_desc, "ink", "I"));
+    asm.iget(3, 4, field(rows_desc, "muted", "I"));
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "foldHead",
+            "I",
+            &[
+                "Landroid/view/View;",
+                rows_desc,
+                "I",
+                "I",
+                "I",
+            ],
+        ),
+        &[0, 4, 5, 2, 3],
+    );
+    asm.move_result(6, false);
+    asm.if_zero("eqz", 6, "fold_keep");
+    asm.const_(2, 0);
+    asm.goto("done");
+    asm.label("fold_keep");
+    emit_heading_gate(asm, rows_desc, "Year", "notyear", 36, "ink", 64);
     emit_heading_gate(asm, rows_desc, "Month", "notmonth", 20, "ink", 32);
     emit_heading_gate(asm, rows_desc, "Day", "notday", 14, "muted", 24);
     asm.const_string(6, "PeriodEnd");
@@ -11485,9 +20653,32 @@ fn emit_rows_view(asm: &mut Asm, rows_desc: &str) {
         &[1, 6],
     );
     asm.move_result(3, false);
-    asm.if_zero("eqz", 3, "plain");
+    asm.if_zero("nez", 3, "as_period");
+    asm.const_string(6, "Period done");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[1, 6],
+    );
+    asm.move_result(3, false);
+    asm.if_zero("eqz", 3, "notperiod");
+    asm.label("as_period");
     emit_period_row(asm, rows_desc);
     asm.const_string(1, "");
+    asm.goto("done");
+    asm.label("notperiod");
+    asm.const_string(6, "Now");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "equals", "Z", &["Ljava/lang/Object;"]),
+        &[1, 6],
+    );
+    asm.move_result(3, false);
+    asm.if_zero("eqz", 3, "plain");
+    emit_now_row(asm, rows_desc);
+    asm.const_string(1, "");
+    asm.move_(2, 0, true);
+    asm.const_(6, 0);
     asm.goto("done");
     asm.label("plain");
     emit_row_card(asm, rows_desc);
@@ -11500,7 +20691,62 @@ fn emit_rows_view(asm: &mut Asm, rows_desc: &str) {
     asm.move_result(2, true);
     asm.if_zero("eqz", 2, "title_skip");
     asm.check_cast(2, "Landroid/widget/TextView;");
+    // A recycled broadsheet heading must not keep its capitals or tracking.
+    // Turbo body text is 0.02em. Everything else stays at 0.
+    asm.const_(6, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setAllCaps", "V", &["Z"]),
+        &[2, 6],
+    );
+    asm.iget(3, 4, field(rows_desc, "bend", "I"));
+    asm.const_(6, 17);
+    asm.if_cmp("ne", 3, 6, "title_track_plain");
+    asm.const_(6, 1);
+    asm.unop(0x82, 6, 6, "int-to-float");
+    asm.const_(3, 50);
+    asm.unop(0x82, 3, 3, "int-to-float");
+    asm.binop(0xA9, 6, 6, 3, "div-float");
+    asm.const_(3, 0);
+    asm.goto("title_track_set");
+    asm.label("title_track_plain");
+    asm.const_(6, 0);
+    asm.unop(0x82, 6, 6, "int-to-float");
+    asm.const_(3, 0);
+    asm.label("title_track_set");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setLetterSpacing",
+            "V",
+            &["F"],
+        ),
+        &[2, 6],
+    );
+    asm.const_(6, 0);
+    asm.const_(3, 1);
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setIncludeFontPadding", "V", &["Z"]),
+        &[2, 3],
+    );
+    asm.const_(3, 0);
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "markYear",
+            "V",
+            &["Landroid/widget/TextView;", "I"],
+        ),
+        &[2, 3],
+    );
+    // Chrome is the card's own ink. Headings keep the page ink.
+    asm.iget(3, 4, field(rows_desc, "chrome", "I"));
+    asm.if_zero("nez", 3, "title_color");
     asm.iget(3, 4, field(rows_desc, "ink", "I"));
+    asm.label("title_color");
     asm.invoke(
         "virtual",
         method("Landroid/widget/TextView;", "setTextColor", "V", &["I"]),
@@ -11515,6 +20761,18 @@ fn emit_rows_view(asm: &mut Asm, rows_desc: &str) {
         method("Landroid/widget/TextView;", "setTextSize", "V", &["F"]),
         &[2, 6],
     );
+    // v3 is still the size in sp. lead owns the line box.
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "lead",
+            "V",
+            &["Landroid/widget/TextView;", "I"],
+        ),
+        &[2, 3],
+    );
+    asm.const_(3, 0);
     asm.const_(6, 0);
     asm.label("title_sized");
     // ANTI_ALIAS, and not strike-through. A recycled done-task must not stay crossed out.
@@ -11524,12 +20782,144 @@ fn emit_rows_view(asm: &mut Asm, rows_desc: &str) {
         method("Landroid/widget/TextView;", "setPaintFlags", "V", &["I"]),
         &[2, 6],
     );
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "liftSee",
+            "V",
+            &["Landroid/widget/TextView;"],
+        ),
+        &[2],
+    );
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "liftBody",
+            "V",
+            &["Landroid/widget/TextView;"],
+        ),
+        &[2],
+    );
+    // A quote's title is italic. v6 is put back to an int so it can join title_skip.
+    asm.iget_obj(6, 4, field(rows_desc, "details", "[Ljava/lang/String;"));
+    asm.if_zero("eqz", 6, "title_face_no");
+    asm.array_length(3, 6);
+    asm.if_cmp("ge", 5, 3, "title_face_no");
+    asm.aget_object(6, 6, 5);
+    asm.if_zero("eqz", 6, "title_face_no");
+    asm.const_string(7, "Quote");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[6, 7],
+    );
+    asm.move_result(3, false);
+    asm.if_zero("nez", 3, "title_italic");
+    asm.const_string(7, "Quote done");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[6, 7],
+    );
+    asm.move_result(3, false);
+    asm.if_zero("eqz", 3, "title_face_no");
+    asm.label("title_italic");
+    asm.iget(3, 4, field(rows_desc, "face", "I"));
+    asm.const_(7, 2);
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "faceOf",
+            "Landroid/graphics/Typeface;",
+            &["I", "I"],
+        ),
+        &[3, 7],
+    );
+    asm.move_result(6, true);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setTypeface",
+            "V",
+            &["Landroid/graphics/Typeface;"],
+        ),
+        &[2, 6],
+    );
+    asm.iget(3, 4, field(rows_desc, "key", "I"));
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "quoteMarks",
+            "V",
+            &["Landroid/widget/TextView;", "I"],
+        ),
+        &[2, 3],
+    );
+    asm.const_(7, 0);
+    asm.label("title_face_no");
+    asm.const_(6, 1);
+    asm.const_(7, 0);
+    asm.iget_obj(6, 4, field(rows_desc, "details", "[Ljava/lang/String;"));
+    asm.if_zero("eqz", 6, "title_thumb_no");
+    asm.array_length(3, 6);
+    asm.if_cmp("ge", 5, 3, "title_thumb_no");
+    asm.aget_object(6, 6, 5);
+    asm.if_zero("eqz", 6, "title_thumb_no");
+    asm.const_string(7, "Image");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[6, 7],
+    );
+    asm.move_result(3, false);
+    asm.if_zero("nez", 3, "title_thumb");
+    asm.const_string(7, "Image done");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[6, 7],
+    );
+    asm.move_result(3, false);
+    asm.if_zero("eqz", 3, "title_thumb_no");
+    asm.label("title_thumb");
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "thumb",
+            "V",
+            &["Landroid/widget/TextView;"],
+        ),
+        &[2],
+    );
+    asm.label("title_thumb_no");
+    // The page line is text-sm in the primary colour. The site is a muted
+    // line above it, and the tag is cleared so the foot stays the clock.
+    asm.iget(6, 4, field(rows_desc, "muted", "I"));
+    asm.iget(3, 4, field(rows_desc, "key", "I"));
+    asm.invoke(
+        "static",
+        method(
+            &rt,
+            "siteLine",
+            "V",
+            &["Landroid/widget/TextView;", "I", "I"],
+        ),
+        &[2, 6, 3],
+    );
+    asm.const_(6, 0);
     asm.label("title_skip");
     asm.iget_obj(1, 4, field(rows_desc, "details", "[Ljava/lang/String;"));
     asm.if_zero("eqz", 1, "done");
     asm.array_length(3, 1);
     asm.if_cmp("ge", 5, 3, "done");
     asm.aget_object(1, 1, 5);
+    asm.check_cast(1, "Ljava/lang/String;");
     asm.if_zero("eqz", 1, "done");
     asm.const_(3, 0x01020015);
     asm.invoke(
@@ -11541,6 +20931,39 @@ fn emit_rows_view(asm: &mut Asm, rows_desc: &str) {
     asm.if_zero("eqz", 2, "done");
     asm.check_cast(2, "Landroid/widget/TextView;");
     asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "cardFoot",
+            "V",
+            &["Landroid/widget/TextView;"],
+        ),
+        &[2],
+    );
+    // The badge keeps the type. The second line keeps the time, source, and tags.
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "markLine",
+            "Ljava/lang/String;",
+            &["Ljava/lang/String;"],
+        ),
+        &[1],
+    );
+    asm.move_result(3, true);
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "joinSite",
+            "Ljava/lang/String;",
+            &["Landroid/view/View;", "Ljava/lang/String;"],
+        ),
+        &[0, 3],
+    );
+    asm.move_result(3, true);
+    asm.invoke(
         "virtual",
         method(
             "Landroid/widget/TextView;",
@@ -11548,28 +20971,332 @@ fn emit_rows_view(asm: &mut Asm, rows_desc: &str) {
             "V",
             &["Ljava/lang/CharSequence;"],
         ),
-        &[2, 1],
+        &[2, 3],
     );
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[3],
+    );
+    asm.move_result(6, false);
+    asm.if_zero("eqz", 6, "detail_hide");
+    asm.const_(6, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[2, 6],
+    );
+    asm.goto("detail_ink");
+    asm.label("detail_hide");
+    asm.const_(6, 8);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[2, 6],
+    );
+    asm.label("detail_ink");
+    // A light card ink needs a light time. A dark one keeps the page muted.
+    // v3 is still the detail string here, so it becomes an int before either jump.
+    asm.const_(3, 0);
+    asm.iget(6, 4, field(rows_desc, "chrome", "I"));
+    asm.if_zero("eqz", 6, "detail_muted");
+    asm.const_(3, argb(0x0080_8080));
+    asm.if_cmp("le", 6, 3, "detail_muted");
+    // Light ink at 62 percent over the card face, the website's muted mix.
+    asm.iget(3, 4, field(rows_desc, "card", "I"));
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "mixInk",
+            "I",
+            &["I", "I"],
+        ),
+        &[3, 6],
+    );
+    asm.move_result(3, false);
+    asm.goto("detail_color");
+    asm.label("detail_muted");
     asm.iget(3, 4, field(rows_desc, "muted", "I"));
+    asm.label("detail_color");
     asm.invoke(
         "virtual",
         method("Landroid/widget/TextView;", "setTextColor", "V", &["I"]),
         &[2, 3],
     );
-    // RIGHT | BOTTOM. The type sits on the lower right of the card.
-    asm.const_(3, 85);
+    // text-xs. The left inset was set with the gap under the title.
+    asm.const_(3, 12);
+    asm.unop(0x82, 3, 3, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setTextSize", "V", &["F"]),
+        &[2, 3],
+    );
+    // The clock inherits the turbo 0.02em. Other desks stay at 0.
+    asm.iget(3, 4, field(rows_desc, "bend", "I"));
+    asm.const_(6, 17);
+    asm.if_cmp("ne", 3, 6, "clock_track_plain");
+    asm.const_(6, 1);
+    asm.unop(0x82, 6, 6, "int-to-float");
+    asm.const_(3, 50);
+    asm.unop(0x82, 3, 3, "int-to-float");
+    asm.binop(0xA9, 6, 6, 3, "div-float");
+    asm.const_(3, 0);
+    asm.goto("clock_track_set");
+    asm.label("clock_track_plain");
+    asm.const_(6, 0);
+    asm.unop(0x82, 6, 6, "int-to-float");
+    asm.const_(3, 0);
+    asm.label("clock_track_set");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setLetterSpacing",
+            "V",
+            &["F"],
+        ),
+        &[2, 6],
+    );
+    // LEFT | BOTTOM. The time sits on the left of the card foot.
+    asm.const_(3, 83);
     asm.invoke(
         "virtual",
         method("Landroid/widget/TextView;", "setGravity", "V", &["I"]),
         &[2, 3],
     );
+    // mt-2, then 0.5rem under a hairline. A plain card has no foot.
+    // v1 stays the detail string. v7 is an int on every path into the join.
+    asm.const_(7, 0);
+    asm.iget(6, 4, field(rows_desc, "plain", "I"));
+    asm.if_zero("nez", 6, "foot_plain");
+    asm.iget(6, 4, field(rows_desc, "rule", "I"));
+    asm.const_(3, 0x00FF_FFFF);
+    asm.binop(0x95, 6, 6, 3, "and-int");
+    asm.const_(3, 0x8000_0000u32 as i32 as i64);
+    asm.binop(0x96, 6, 6, 3, "or-int");
+    asm.invoke(
+        "virtual",
+        method(
+            &rows_desc.replace("DroideRows", "DroideCard"),
+            "setSeam",
+            "V",
+            &["I"],
+        ),
+        &[0, 6],
+    );
+    // mt-2 above the time line, and 0.5rem between the hairline and the words.
+    // Both are written only when they differ. A repeat from inside layout
+    // would schedule the next frame.
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[2],
+    );
+    asm.move_result(6, true);
+    asm.const_(3, 8);
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "dp",
+            "I",
+            &["Landroid/content/Context;", "I"],
+        ),
+        &[6, 3],
+    );
+    asm.move_result(3, false);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getLayoutParams",
+            "Landroid/view/ViewGroup$LayoutParams;",
+            &[],
+        ),
+        &[2],
+    );
+    asm.move_result(6, true);
+    asm.if_zero("eqz", 6, "foot_held");
+    asm.check_cast(6, "Landroid/view/ViewGroup$MarginLayoutParams;");
+    // Match_parent ignores a margin until both side edges are pinned.
+    // Turbo never reaches the lower-right kind path, so the overhang is set
+    // here. A quotation hangs 0.5rem past the content edge. A draft stays flush.
+    asm.check_cast(6, "Landroid/widget/RelativeLayout$LayoutParams;");
+    asm.const_(7, 9);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "addRule",
+            "V",
+            &["I"],
+        ),
+        &[6, 7],
+    );
+    asm.const_(7, 11);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "addRule",
+            "V",
+            &["I"],
+        ),
+        &[6, 7],
+    );
+    asm.const_string(7, "Quote done");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[1, 7],
+    );
+    asm.move_result(7, false);
+    asm.if_zero("nez", 7, "quote_over");
+    asm.const_string(7, "Quote");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[1, 7],
+    );
+    asm.move_result(7, false);
+    asm.if_zero("nez", 7, "quote_over");
+    asm.const_(7, 0);
+    asm.goto("quote_margin");
+    asm.label("quote_over");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[2],
+    );
+    asm.move_result(3, true);
+    asm.const_(7, 8);
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "dp",
+            "I",
+            &["Landroid/content/Context;", "I"],
+        ),
+        &[3, 7],
+    );
+    asm.move_result(7, false);
+    asm.unop(0x7B, 7, 7, "neg-int");
+    asm.const_(3, 0);
+    asm.label("quote_margin");
+    asm.iget(
+        3,
+        6,
+        field(
+            "Landroid/view/ViewGroup$MarginLayoutParams;",
+            "rightMargin",
+            "I",
+        ),
+    );
+    asm.if_cmp("eq", 3, 7, "quote_top");
+    asm.iput(
+        7,
+        6,
+        field(
+            "Landroid/view/ViewGroup$MarginLayoutParams;",
+            "rightMargin",
+            "I",
+        ),
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "requestLayout", "V", &[]),
+        &[2],
+    );
+    asm.label("quote_top");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[2],
+    );
+    asm.move_result(7, true);
+    asm.const_(3, 8);
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "dp",
+            "I",
+            &["Landroid/content/Context;", "I"],
+        ),
+        &[7, 3],
+    );
+    asm.move_result(3, false);
+    asm.iget(
+        7,
+        6,
+        field(
+            "Landroid/view/ViewGroup$MarginLayoutParams;",
+            "topMargin",
+            "I",
+        ),
+    );
+    asm.if_cmp("eq", 7, 3, "foot_held");
+    asm.iput(
+        3,
+        6,
+        field(
+            "Landroid/view/ViewGroup$MarginLayoutParams;",
+            "topMargin",
+            "I",
+        ),
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "requestLayout", "V", &[]),
+        &[2],
+    );
+    asm.label("foot_held");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingRight", "I", &[]),
+        &[2],
+    );
+    asm.move_result(6, false);
+    asm.const_(7, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[2, 7, 3, 6, 7],
+    );
+    asm.const_(6, 0);
+    asm.const_(7, 0);
+    asm.label("foot_plain");
     asm.iget(3, 4, field(rows_desc, "bend", "I"));
+    asm.const_(6, 19);
+    asm.if_cmp("eq", 3, 6, "mac_bar");
     asm.const_(6, 18);
     asm.if_cmp("eq", 3, 6, "motif_bar");
     asm.const_(6, 17);
-    asm.if_cmp("ne", 3, 6, "badge_off");
+    asm.if_cmp("eq", 3, 6, "turbo_tab");
+    asm.const_(6, 16);
+    asm.if_cmp("eq", 3, 6, "catalog_tab");
+    // A plain list hides the lower-right kind word. The theme tabs above stay.
+    asm.iget(6, 4, field(rows_desc, "plain", "I"));
+    asm.if_zero("nez", 6, "kind_plain");
     asm.iget(3, 4, field(rows_desc, "card", "I"));
-    asm.iget(6, 4, field(rows_desc, "ink", "I"));
+    asm.iget(6, 4, field(rows_desc, "muted", "I"));
     asm.invoke(
         "static",
         method(
@@ -11584,6 +21311,199 @@ fn emit_rows_view(asm: &mut Asm, rows_desc: &str) {
             ],
         ),
         &[0, 1, 3, 6],
+    );
+    asm.const_(6, 1);
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "placeKind",
+            "V",
+            &["Landroid/view/View;", "I"],
+        ),
+        &[0, 6],
+    );
+    asm.goto("badge_on");
+    asm.label("kind_plain");
+    // v1 stays the detail line. A null word clears one left on a recycled row.
+    asm.const_(6, 0);
+    asm.const_(3, 0);
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "badge",
+            "V",
+            &[
+                "Landroid/view/View;",
+                "Ljava/lang/String;",
+                "I",
+                "I",
+            ],
+        ),
+        &[0, 6, 3, 3],
+    );
+    asm.goto("badge_on");
+    asm.label("turbo_tab");
+    asm.iget(3, 4, field(rows_desc, "card", "I"));
+    asm.iget(6, 4, field(rows_desc, "chrome", "I"));
+    asm.if_zero("nez", 6, "turbo_word");
+    asm.iget(6, 4, field(rows_desc, "ink", "I"));
+    asm.label("turbo_word");
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "badge",
+            "V",
+            &[
+                "Landroid/view/View;",
+                "Ljava/lang/String;",
+                "I",
+                "I",
+            ],
+        ),
+        &[0, 1, 3, 6],
+    );
+    asm.const_(6, 0);
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "placeKind",
+            "V",
+            &["Landroid/view/View;", "I"],
+        ),
+        &[0, 6],
+    );
+    // 0.04em, the website kind tab.
+    asm.const_(3, 4);
+    asm.unop(0x82, 3, 3, "int-to-float");
+    asm.const_(6, 100);
+    asm.unop(0x82, 6, 6, "int-to-float");
+    asm.binop(0xA9, 3, 3, 6, "div-float");
+    asm.const_(6, 0x7f0f_00e1);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[0, 6],
+    );
+    asm.move_result(6, true);
+    asm.if_zero("eqz", 6, "turbo_track_miss");
+    asm.check_cast(6, "Landroid/widget/TextView;");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setLetterSpacing",
+            "V",
+            &["F"],
+        ),
+        &[6, 3],
+    );
+    // line-height: 1. The font's extra leading was painting blue above the word.
+    asm.const_(3, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setIncludeFontPadding", "V", &["Z"]),
+        &[6, 3],
+    );
+    asm.const_(6, 0);
+    asm.const_(3, 0);
+    asm.goto("turbo_track_done");
+    asm.label("turbo_track_miss");
+    asm.const_(6, 0);
+    asm.const_(3, 0);
+    asm.label("turbo_track_done");
+    asm.goto("badge_on");
+    asm.label("catalog_tab");
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "catalogFace",
+            "I",
+            &["Ljava/lang/String;"],
+        ),
+        &[1],
+    );
+    asm.move_result(3, false);
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "catalogInk",
+            "I",
+            &["Ljava/lang/String;"],
+        ),
+        &[1],
+    );
+    asm.move_result(6, false);
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "badge",
+            "V",
+            &[
+                "Landroid/view/View;",
+                "Ljava/lang/String;",
+                "I",
+                "I",
+            ],
+        ),
+        &[0, 1, 3, 6],
+    );
+    // 0.62rem, capitals, 0.08em. The folder tab is not the plain 12sp badge.
+    asm.const_(3, 8);
+    asm.unop(0x82, 3, 3, "int-to-float");
+    asm.const_(6, 100);
+    asm.unop(0x82, 6, 6, "int-to-float");
+    asm.binop(0xA9, 3, 3, 6, "div-float");
+    asm.const_(6, 0x7f0f_00e1);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[0, 6],
+    );
+    asm.move_result(6, true);
+    asm.if_zero("eqz", 6, "catalog_tab_word");
+    asm.check_cast(6, "Landroid/widget/TextView;");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setLetterSpacing",
+            "V",
+            &["F"],
+        ),
+        &[6, 3],
+    );
+    asm.const_(3, 1);
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setAllCaps", "V", &["Z"]),
+        &[6, 3],
+    );
+    asm.const_(3, 10);
+    asm.unop(0x82, 3, 3, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setTextSize", "V", &["F"]),
+        &[6, 3],
+    );
+    asm.label("catalog_tab_word");
+    asm.const_(3, 0);
+    asm.const_(6, 2);
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "placeKind",
+            "V",
+            &["Landroid/view/View;", "I"],
+        ),
+        &[0, 6],
     );
     asm.goto("badge_on");
     asm.label("motif_bar");
@@ -11605,23 +21525,9 @@ fn emit_rows_view(asm: &mut Asm, rows_desc: &str) {
         &[0, 1, 3, 6],
     );
     asm.goto("badge_on");
-    asm.label("badge_off");
-    asm.const_(3, 0);
-    asm.invoke(
-        "static",
-        method(
-            &rows_desc.replace("DroideRows", "DroideRt"),
-            "badge",
-            "V",
-            &[
-                "Landroid/view/View;",
-                "Ljava/lang/String;",
-                "I",
-                "I",
-            ],
-        ),
-        &[0, 3, 3, 3],
-    );
+    asm.label("mac_bar");
+    asm.iget(3, 4, field(rows_desc, "card", "I"));
+    asm.iget(6, 4, field(rows_desc, "ink", "I"));
     asm.invoke(
         "static",
         method(
@@ -11635,8 +21541,19 @@ fn emit_rows_view(asm: &mut Asm, rows_desc: &str) {
                 "I",
             ],
         ),
-        &[0, 3, 3, 3],
+        &[0, 1, 3, 6],
     );
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "macStripe",
+            "V",
+            &["Landroid/view/View;", "I", "I"],
+        ),
+        &[0, 3, 6],
+    );
+    asm.goto("badge_on");
     asm.label("badge_on");
     asm.iget(6, 4, field(rows_desc, "muted", "I"));
     asm.invoke(
@@ -11649,7 +21566,68 @@ fn emit_rows_view(asm: &mut Asm, rows_desc: &str) {
         ),
         &[0, 1, 6],
     );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/ArrayAdapter;",
+            "getItem",
+            "Ljava/lang/Object;",
+            &["I"],
+        ),
+        &[4, 5],
+    );
+    asm.move_result(1, true);
+    asm.if_zero("eqz", 1, "tag_named");
+    asm.check_cast(1, "Ljava/lang/String;");
+    asm.iget(3, 4, field(rows_desc, "accent", "I"));
+    asm.iget(6, 4, field(rows_desc, "card", "I"));
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "glow",
+            "V",
+            &["Landroid/view/View;", "Ljava/lang/String;", "I", "I"],
+        ),
+        &[0, 1, 3, 6],
+    );
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "paintTag",
+            "V",
+            &[
+                "Landroid/view/View;",
+                "Ljava/lang/String;",
+                "I",
+                "I",
+            ],
+        ),
+        &[0, 1, 3, 6],
+    );
+    asm.label("tag_named");
     asm.label("done");
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "taskBox",
+            "V",
+            &["Landroid/view/View;", rows_desc, "I"],
+        ),
+        &[0, 4, 5],
+    );
+    asm.invoke(
+        "static",
+        method(
+            &rows_desc.replace("DroideRows", "DroideRt"),
+            "rowGap",
+            "V",
+            &["Landroid/view/View;", rows_desc, "I"],
+        ),
+        &[0, 4, 5],
+    );
     asm.invoke(
         "static",
         method(
@@ -12224,6 +22202,868 @@ fn emit_paint_picked(asm: &mut Asm, rows: &str) {
     );
     asm.ret(0, "void");
     asm.label("pick_no");
+    asm.ret(0, "void");
+}
+
+/// The scope rail's period bars. `v14` is the rail and `v15` the list.
+/// `v5` is the open period's colour, or 0. `v1` is how far that bar has been drawn.
+/// `v6` is the child index. Scratch `v0`–`v4` is zero at every join.
+const RAIL_TAG: i64 = 0x7f01000a;
+const RAIL_LATER: i64 = 0x7f01000b;
+
+fn emit_rail_bounds(asm: &mut Asm) {
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/ViewGroup;", "getChildAt", "Landroid/view/View;", &["I"]),
+        &[15, 6],
+    );
+    asm.move_result(0, true);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getTop", "I", &[]),
+        &[0],
+    );
+    asm.move_result(2, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getBottom", "I", &[]),
+        &[0],
+    );
+    asm.move_result(3, false);
+    asm.const_(0, 0);
+}
+
+/// Vertical bar from `v2` to `v3` in `v5`, centred on the rail. Keeps `v2`, `v3`, and `v5`.
+fn emit_rail_bar(asm: &mut Asm, tag: &str) {
+    let skip = format!("{tag}_bskip");
+    let done = format!("{tag}_bdone");
+    asm.if_cmp("ge", 2, 3, &skip);
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Paint;", "setColor", "V", &["I"]),
+        &[12, 5],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getWidth", "I", &[]),
+        &[14],
+    );
+    asm.move_result(0, false);
+    asm.const_(1, 2);
+    asm.binop(0x93, 0, 0, 1, "div-int");
+    asm.const_(1, 3);
+    asm.binop(0x91, 4, 0, 1, "sub-int");
+    asm.binop(0x90, 0, 0, 1, "add-int");
+    asm.move_(1, 4, false);
+    asm.new_instance(4, "Landroid/graphics/Rect;");
+    asm.invoke(
+        "direct",
+        method("Landroid/graphics/Rect;", "<init>", "V", &["I", "I", "I", "I"]),
+        &[4, 1, 2, 0, 3],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Canvas;",
+            "drawRect",
+            "V",
+            &["Landroid/graphics/Rect;", "Landroid/graphics/Paint;"],
+        ),
+        &[13, 4, 12],
+    );
+    asm.const_(0, 0);
+    asm.const_(1, 0);
+    asm.const_(4, 0);
+    asm.goto(&done);
+    asm.label(&skip);
+    asm.const_(0, 0);
+    asm.const_(1, 0);
+    asm.const_(4, 0);
+    asm.label(&done);
+}
+
+/// Dot at the middle of `v2`..`v3`, with a page-coloured ring. Keeps `v3` and `v5`.
+fn emit_rail_dot(asm: &mut Asm, rows: &str) {
+    asm.binop(0x90, 0, 2, 3, "add-int");
+    asm.const_(4, 2);
+    asm.binop(0x93, 0, 0, 4, "div-int");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getWidth", "I", &[]),
+        &[14],
+    );
+    asm.move_result(4, false);
+    asm.const_(2, 2);
+    asm.binop(0x93, 4, 4, 2, "div-int");
+    asm.iget(2, 9, field(rows, "paper", "I"));
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Paint;", "setColor", "V", &["I"]),
+        &[12, 2],
+    );
+    asm.unop(0x82, 0, 0, "int-to-float");
+    asm.unop(0x82, 4, 4, "int-to-float");
+    asm.const_(2, 18);
+    asm.unop(0x82, 2, 2, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Canvas;",
+            "drawCircle",
+            "V",
+            &["F", "F", "F", "Landroid/graphics/Paint;"],
+        ),
+        &[13, 4, 0, 2, 12],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Paint;", "setColor", "V", &["I"]),
+        &[12, 5],
+    );
+    asm.const_(2, 13);
+    asm.unop(0x82, 2, 2, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Canvas;",
+            "drawCircle",
+            "V",
+            &["F", "F", "F", "Landroid/graphics/Paint;"],
+        ),
+        &[13, 4, 0, 2, 12],
+    );
+    asm.const_(0, 0);
+    asm.const_(2, 0);
+    asm.const_(4, 0);
+}
+
+/// Full-width Now mark through the middle of `v2`..`v3`. Clobbers `v0`–`v4`.
+fn emit_rail_rule(asm: &mut Asm, rows: &str) {
+    asm.binop(0x90, 0, 2, 3, "add-int");
+    asm.const_(1, 2);
+    asm.binop(0x93, 0, 0, 1, "div-int");
+    asm.iget(4, 9, field(rows, "accent", "I"));
+    asm.if_zero("nez", 4, "rule_color");
+    asm.iget(4, 9, field(rows, "ink", "I"));
+    asm.label("rule_color");
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Paint;", "setColor", "V", &["I"]),
+        &[12, 4],
+    );
+    asm.const_(1, 3);
+    asm.binop(0x91, 2, 0, 1, "sub-int");
+    asm.binop(0x90, 1, 0, 1, "add-int");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getWidth", "I", &[]),
+        &[14],
+    );
+    asm.move_result(0, false);
+    asm.const_(3, 0);
+    asm.new_instance(4, "Landroid/graphics/Rect;");
+    asm.invoke(
+        "direct",
+        method("Landroid/graphics/Rect;", "<init>", "V", &["I", "I", "I", "I"]),
+        &[4, 3, 2, 0, 1],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Canvas;",
+            "drawRect",
+            "V",
+            &["Landroid/graphics/Rect;", "Landroid/graphics/Paint;"],
+        ),
+        &[13, 4, 12],
+    );
+    asm.const_(0, 0);
+    asm.const_(1, 0);
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+}
+
+/// `index` is the row. Writes the period colour into `v5` and leaves `v0`, `v2`, and `v4` zero.
+fn emit_rail_color(asm: &mut Asm, rows: &str, rt: &str, tag: &str, index: u16) {
+    let miss = format!("{tag}_miss");
+    let ink = format!("{tag}_ink");
+    let parse = format!("{tag}_parse");
+    let done = format!("{tag}_done");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/ArrayAdapter;",
+            "getItem",
+            "Ljava/lang/Object;",
+            &["I"],
+        ),
+        &[9, index],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("eqz", 0, &miss);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "toString", "Ljava/lang/String;", &[]),
+        &[0],
+    );
+    asm.move_result(0, true);
+    asm.const_string(4, "color-");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "concat", "Ljava/lang/String;", &["Ljava/lang/String;"]),
+        &[4, 0],
+    );
+    asm.move_result(0, true);
+    asm.const_(4, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getContext", "Landroid/content/Context;", &[]),
+        &[14],
+    );
+    asm.move_result(2, true);
+    asm.invoke(
+        "static",
+        method(
+            rt,
+            "readText",
+            "Ljava/lang/String;",
+            &["Landroid/content/Context;", "Ljava/lang/String;"],
+        ),
+        &[2, 0],
+    );
+    asm.move_result(0, true);
+    asm.const_(2, 0);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[0],
+    );
+    asm.move_result(4, false);
+    asm.const_(2, 7);
+    asm.if_cmp("eq", 4, 2, &parse);
+    asm.const_(2, 9);
+    asm.if_cmp("eq", 4, 2, &parse);
+    asm.goto(&ink);
+    asm.label(&parse);
+    asm.const_(2, 0);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "charAt", "C", &["I"]),
+        &[0, 2],
+    );
+    asm.move_result(2, false);
+    asm.const_(4, 35);
+    asm.if_cmp("ne", 2, 4, &ink);
+    asm.invoke(
+        "static",
+        method("Landroid/graphics/Color;", "parseColor", "I", &["Ljava/lang/String;"]),
+        &[0],
+    );
+    asm.move_result(5, false);
+    asm.const_(0, 0);
+    asm.const_(2, 0);
+    asm.const_(4, 0);
+    asm.goto(&done);
+    // The missing item never wrote v2, so the caller's string would meet the length's int.
+    asm.label(&miss);
+    asm.const_(2, 0);
+    asm.goto(&ink);
+    asm.label(&ink);
+    asm.iget(5, 9, field(rows, "ink", "I"));
+    asm.const_(0, 0);
+    asm.const_(2, 0);
+    asm.const_(4, 0);
+    asm.goto(&done);
+    asm.label(&done);
+}
+
+fn emit_rail_later(dex: &mut crate::dex::DexFile, package: &str) {
+    let desc = class_desc(package, "DroideRailLater");
+    let rt = class_desc(package, "DroideRt");
+    let mut cls = ClassModel::new(&desc, "Ljava/lang/Object;", ACC_PUBLIC, "DroideRailLater");
+    cls.interfaces().push("Ljava/lang/Runnable;".into());
+    cls.field("rail", "Landroid/view/View;", ACC_PUBLIC);
+    cls.field("list", "Landroid/view/View;", ACC_PUBLIC);
+    let mut init = Asm::new();
+    init.invoke(
+        "direct",
+        method("Ljava/lang/Object;", "<init>", "V", &[]),
+        &[3],
+    );
+    init.iput_obj(4, 3, field(&desc, "rail", "Landroid/view/View;"));
+    init.iput_obj(5, 3, field(&desc, "list", "Landroid/view/View;"));
+    init.ret(0, "void");
+    cls.method(MethodModel::new(
+        "<init>",
+        "V",
+        vec!["Landroid/view/View;".into(), "Landroid/view/View;".into()],
+        ACC_PUBLIC | ACC_CONSTRUCTOR,
+        Some(init),
+        6,
+        3,
+        1,
+    ));
+    let mut run = Asm::new();
+    run.iget_obj(0, 3, field(&desc, "rail", "Landroid/view/View;"));
+    run.iget_obj(1, 3, field(&desc, "list", "Landroid/view/View;"));
+    run.invoke(
+        "static",
+        method(
+            &rt,
+            "railMarks",
+            "V",
+            &["Landroid/view/View;", "Landroid/view/View;"],
+        ),
+        &[0, 1],
+    );
+    run.ret(0, "void");
+    cls.method(MethodModel::new(
+        "run",
+        "V",
+        Vec::new(),
+        ACC_PUBLIC,
+        Some(run),
+        4,
+        1,
+        2,
+    ));
+    dex.add(cls);
+}
+
+fn emit_rail_marks(asm: &mut Asm, rows: &str, rt: &str, later: &str) {
+    asm.if_zero("nez", 14, "scope_rail");
+    asm.ret(0, "void");
+    asm.label("scope_rail");
+    asm.if_zero("nez", 15, "scope_list");
+    asm.ret(0, "void");
+    asm.label("scope_list");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "getClass", "Ljava/lang/Class;", &[]),
+        &[15],
+    );
+    asm.move_result(0, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Class;", "getName", "Ljava/lang/String;", &[]),
+        &[0],
+    );
+    asm.move_result(0, true);
+    asm.const_string(1, "ListView");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[0, 1],
+    );
+    asm.move_result(2, false);
+    asm.if_zero("nez", 2, "scope_is_list");
+    asm.ret(0, "void");
+    asm.label("scope_is_list");
+    asm.const_(0, 0);
+    asm.const_(1, 0);
+    asm.const_(2, 0);
+    asm.check_cast(15, "Landroid/widget/ListView;");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/AdapterView;",
+            "getAdapter",
+            "Landroid/widget/Adapter;",
+            &[],
+        ),
+        &[15],
+    );
+    asm.move_result(9, true);
+    asm.if_zero("nez", 9, "scope_adapt");
+    asm.ret(0, "void");
+    asm.label("scope_adapt");
+    asm.check_cast(9, rows);
+    asm.iget_obj(10, 9, field(rows, "details", "[Ljava/lang/String;"));
+    asm.if_zero("nez", 10, "scope_details");
+    asm.ret(0, "void");
+    asm.label("scope_details");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getWidth", "I", &[]),
+        &[14],
+    );
+    asm.move_result(0, false);
+    asm.if_zero("nez", 0, "scope_wide");
+    asm.ret(0, "void");
+    asm.label("scope_wide");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getHeight", "I", &[]),
+        &[14],
+    );
+    asm.move_result(1, false);
+    asm.if_zero("nez", 1, "scope_tall");
+    asm.ret(0, "void");
+    asm.label("scope_tall");
+    // A reload lays the rows out after this call. An empty pass must not wipe
+    // the rail, and one posted retry paints once the rows exist.
+    // v0 is the width and v1 the height. This check must not reuse them.
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/ViewGroup;", "getChildCount", "I", &[]),
+        &[15],
+    );
+    asm.move_result(6, false);
+    asm.if_zero("nez", 6, "scope_live");
+    asm.const_(3, RAIL_LATER);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getTag", "Ljava/lang/Object;", &["I"]),
+        &[15, 3],
+    );
+    asm.move_result(3, true);
+    asm.if_zero("eqz", 3, "scope_post");
+    asm.ret(0, "void");
+    asm.label("scope_post");
+    asm.new_instance(3, later);
+    asm.invoke(
+        "direct",
+        method(later, "<init>", "V", &["Landroid/view/View;", "Landroid/view/View;"]),
+        &[3, 14, 15],
+    );
+    asm.const_(4, RAIL_LATER);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setTag", "V", &["I", "Ljava/lang/Object;"]),
+        &[15, 4, 3],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "post", "Z", &["Ljava/lang/Runnable;"]),
+        &[15, 3],
+    );
+    asm.move_result(4, false);
+    asm.ret(0, "void");
+    asm.label("scope_live");
+    asm.const_(3, RAIL_LATER);
+    asm.const_(4, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setTag", "V", &["I", "Ljava/lang/Object;"]),
+        &[15, 3, 4],
+    );
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.const_(2, RAIL_TAG);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getTag", "Ljava/lang/Object;", &["I"]),
+        &[14, 2],
+    );
+    asm.move_result(11, true);
+    asm.if_zero("eqz", 11, "scope_make");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "getClass", "Ljava/lang/Class;", &[]),
+        &[11],
+    );
+    asm.move_result(3, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Class;", "getName", "Ljava/lang/String;", &[]),
+        &[3],
+    );
+    asm.move_result(3, true);
+    asm.const_string(4, "Bitmap");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[3, 4],
+    );
+    asm.move_result(2, false);
+    asm.if_zero("eqz", 2, "scope_make");
+    // getTag returns Object. ART will not call Bitmap methods on it until the cast.
+    asm.check_cast(11, "Landroid/graphics/Bitmap;");
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Bitmap;", "getWidth", "I", &[]),
+        &[11],
+    );
+    asm.move_result(2, false);
+    asm.if_cmp("ne", 2, 0, "scope_make");
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Bitmap;", "getHeight", "I", &[]),
+        &[11],
+    );
+    asm.move_result(2, false);
+    asm.if_cmp("ne", 2, 1, "scope_make");
+    asm.const_(2, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Bitmap;", "eraseColor", "V", &["I"]),
+        &[11, 2],
+    );
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.goto("scope_have");
+    asm.label("scope_make");
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.sget_object(
+        3,
+        field(
+            "Landroid/graphics/Bitmap$Config;",
+            "ARGB_8888",
+            "Landroid/graphics/Bitmap$Config;",
+        ),
+    );
+    asm.invoke(
+        "static",
+        method(
+            "Landroid/graphics/Bitmap;",
+            "createBitmap",
+            "Landroid/graphics/Bitmap;",
+            &["I", "I", "Landroid/graphics/Bitmap$Config;"],
+        ),
+        &[0, 1, 3],
+    );
+    asm.move_result(11, true);
+    asm.const_(3, 0);
+    asm.const_(2, RAIL_TAG);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setTag", "V", &["I", "Ljava/lang/Object;"]),
+        &[14, 2, 11],
+    );
+    asm.label("scope_have");
+    asm.const_(0, 0);
+    asm.const_(1, 0);
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.new_instance(13, "Landroid/graphics/Canvas;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/Canvas;",
+            "<init>",
+            "V",
+            &["Landroid/graphics/Bitmap;"],
+        ),
+        &[13, 11],
+    );
+    asm.new_instance(12, "Landroid/graphics/Paint;");
+    asm.invoke(
+        "direct",
+        method("Landroid/graphics/Paint;", "<init>", "V", &[]),
+        &[12],
+    );
+    asm.const_(0, 1);
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Paint;", "setAntiAlias", "V", &["Z"]),
+        &[12, 0],
+    );
+    asm.const_(0, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/AdapterView;",
+            "getFirstVisiblePosition",
+            "I",
+            &[],
+        ),
+        &[15],
+    );
+    asm.move_result(7, false);
+    int_zero(asm, 5);
+    int_zero(asm, 6);
+    asm.const_(1, 0);
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.label("scope_scan");
+    asm.if_cmp("ge", 6, 7, "scope_armed");
+    asm.array_length(0, 10);
+    asm.if_cmp("ge", 6, 0, "scope_armed");
+    asm.aget_object(0, 10, 6);
+    asm.if_zero("eqz", 0, "scope_scan_step");
+    asm.const_string(2, "PeriodEnd");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[0, 2],
+    );
+    asm.move_result(4, false);
+    asm.if_zero("nez", 4, "scope_scan_close");
+    asm.const_string(2, "Period done");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[0, 2],
+    );
+    asm.move_result(4, false);
+    asm.if_zero("nez", 4, "scope_scan_open");
+    asm.const_string(2, "Period");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[0, 2],
+    );
+    asm.move_result(4, false);
+    asm.if_zero("nez", 4, "scope_scan_open");
+    asm.goto("scope_scan_step");
+    asm.label("scope_scan_close");
+    int_zero(asm, 5);
+    asm.goto("scope_scan_step");
+    asm.label("scope_scan_open");
+    emit_rail_color(asm, rows, rt, "scan", 6);
+    asm.goto("scope_scan_step");
+    asm.label("scope_scan_step");
+    asm.const_(0, 0);
+    asm.const_(1, 0);
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.const_(0, 1);
+    asm.binop(0x90, 6, 6, 0, "add-int");
+    asm.const_(0, 0);
+    asm.goto("scope_scan");
+    asm.label("scope_armed");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/ViewGroup;", "getChildCount", "I", &[]),
+        &[15],
+    );
+    asm.move_result(8, false);
+    int_zero(asm, 1);
+    int_zero(asm, 6);
+    asm.const_(0, 0);
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.label("scope_row");
+    asm.if_cmp("ge", 6, 8, "scope_finish");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/ViewGroup;", "getChildAt", "Landroid/view/View;", &["I"]),
+        &[15, 6],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("nez", 0, "scope_child");
+    asm.const_(0, 0);
+    asm.goto("scope_next");
+    asm.label("scope_child");
+    asm.const_(0, 0);
+    asm.binop(0x90, 4, 7, 6, "add-int");
+    asm.array_length(0, 10);
+    asm.if_cmp("ge", 4, 0, "scope_next");
+    asm.aget_object(0, 10, 4);
+    asm.if_zero("nez", 0, "scope_text");
+    asm.const_(0, 0);
+    asm.goto("scope_next");
+    asm.label("scope_text");
+    asm.const_string(2, "PeriodEnd");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[0, 2],
+    );
+    asm.move_result(3, false);
+    asm.if_zero("eqz", 3, "scope_not_end");
+    asm.const_(0, 0);
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.const_(4, 2);
+    asm.goto("scope_kind");
+    asm.label("scope_not_end");
+    asm.const_string(2, "Period done");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[0, 2],
+    );
+    asm.move_result(3, false);
+    asm.if_zero("eqz", 3, "scope_not_done");
+    asm.const_(0, 0);
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.const_(4, 1);
+    asm.goto("scope_kind");
+    asm.label("scope_not_done");
+    asm.const_string(2, "Period");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[0, 2],
+    );
+    asm.move_result(3, false);
+    asm.if_zero("eqz", 3, "scope_not_period");
+    asm.const_(0, 0);
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.const_(4, 1);
+    asm.goto("scope_kind");
+    asm.label("scope_not_period");
+    asm.const_string(2, "Now");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "equals", "Z", &["Ljava/lang/Object;"]),
+        &[0, 2],
+    );
+    asm.move_result(3, false);
+    asm.if_zero("eqz", 3, "scope_not_now");
+    asm.const_(0, 0);
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.const_(4, 3);
+    asm.goto("scope_kind");
+    asm.label("scope_not_now");
+    asm.const_(0, 0);
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.label("scope_kind");
+    emit_rail_bounds(asm);
+    asm.const_(0, 1);
+    asm.if_cmp("eq", 4, 0, "scope_open");
+    asm.const_(0, 2);
+    asm.if_cmp("eq", 4, 0, "scope_end");
+    asm.const_(0, 3);
+    asm.if_cmp("eq", 4, 0, "scope_now");
+    asm.if_zero("eqz", 5, "scope_plain_skip");
+    asm.move_(2, 1, false);
+    emit_rail_bar(asm, "plain");
+    asm.move_(1, 3, false);
+    asm.goto("scope_next");
+    asm.label("scope_plain_skip");
+    asm.move_(1, 3, false);
+    asm.goto("scope_next");
+    asm.label("scope_open");
+    asm.if_zero("eqz", 5, "scope_open_new");
+    asm.move_(3, 2, false);
+    asm.move_(2, 1, false);
+    emit_rail_bar(asm, "shut");
+    asm.label("scope_open_new");
+    emit_rail_bounds(asm);
+    asm.binop(0x90, 4, 7, 6, "add-int");
+    emit_rail_color(asm, rows, rt, "row", 4);
+    emit_rail_bounds(asm);
+    emit_rail_bar(asm, "span");
+    emit_rail_dot(asm, rows);
+    asm.move_(1, 3, false);
+    asm.goto("scope_next");
+    asm.label("scope_end");
+    asm.if_zero("eqz", 5, "scope_end_skip");
+    asm.move_(2, 1, false);
+    emit_rail_bar(asm, "endb");
+    emit_rail_bounds(asm);
+    emit_rail_dot(asm, rows);
+    int_zero(asm, 5);
+    asm.label("scope_end_skip");
+    asm.move_(1, 3, false);
+    asm.goto("scope_next");
+    asm.label("scope_now");
+    asm.if_zero("eqz", 5, "scope_now_line");
+    asm.move_(2, 1, false);
+    emit_rail_bar(asm, "thru");
+    asm.label("scope_now_line");
+    // The row's box center sits below the word, because of the gap under it.
+    // The tick uses the word's own center, which is where the double rule is.
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/ViewGroup;", "getChildAt", "Landroid/view/View;", &["I"]),
+        &[15, 6],
+    );
+    asm.move_result(0, true);
+    asm.const_(2, 0x0102_0014);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[0, 2],
+    );
+    asm.move_result(2, true);
+    asm.if_zero("eqz", 2, "scope_now_box");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getTop", "I", &[]),
+        &[2],
+    );
+    asm.move_result(3, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getHeight", "I", &[]),
+        &[2],
+    );
+    asm.move_result(4, false);
+    asm.const_(1, 2);
+    asm.binop(0x93, 4, 4, 1, "div-int");
+    asm.binop(0x90, 3, 3, 4, "add-int");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getTop", "I", &[]),
+        &[0],
+    );
+    asm.move_result(4, false);
+    asm.binop(0x90, 3, 3, 4, "add-int");
+    asm.move_(2, 3, false);
+    asm.const_(0, 0);
+    asm.goto("scope_now_rule");
+    asm.label("scope_now_box");
+    emit_rail_bounds(asm);
+    asm.label("scope_now_rule");
+    emit_rail_rule(asm, rows);
+    emit_rail_bounds(asm);
+    asm.move_(1, 3, false);
+    asm.goto("scope_next");
+    asm.label("scope_next");
+    asm.const_(0, 0);
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.const_(0, 1);
+    asm.binop(0x90, 6, 6, 0, "add-int");
+    asm.const_(0, 0);
+    asm.goto("scope_row");
+    asm.label("scope_finish");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getContext", "Landroid/content/Context;", &[]),
+        &[14],
+    );
+    asm.move_result(0, true);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/content/Context;",
+            "getResources",
+            "Landroid/content/res/Resources;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(0, true);
+    asm.new_instance(1, "Landroid/graphics/drawable/BitmapDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/BitmapDrawable;",
+            "<init>",
+            "V",
+            &[
+                "Landroid/content/res/Resources;",
+                "Landroid/graphics/Bitmap;",
+            ],
+        ),
+        &[1, 0, 11],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setForeground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[14, 1],
+    );
     asm.ret(0, "void");
 }
 
@@ -13286,7 +24126,436 @@ fn emit_patch_detail(asm: &mut Asm, rows: &str) {
     asm.label("flip_patched");
 }
 
-/// `v5` row, `v6` detail, `v7` muted colour. A task line gains a box. Done is crossed out.
+/// `v9` is the row, `v10` the rows, `v11` the index. A task gets the website's
+/// 24dp box: page fill and a 1dp line when open, the mark when done. Turbo
+/// keeps the corner square. Any other row hides a box left on a recycled card.
+fn emit_task_box(asm: &mut Asm, rows: &str, rt: &str) {
+    let have = "box_have";
+    let make = "box_make";
+    let hide = "box_hide";
+    let open = "box_open";
+    let show = "box_show";
+    let paint = "box_paint";
+    let square = "box_square";
+    let round = "box_round";
+    let turbo_done = "box_turbo_done";
+    let pad = "box_pad";
+    let pad_same = "box_pad_same";
+    asm.iget_obj(0, 10, field(rows, "details", "[Ljava/lang/String;"));
+    asm.if_zero("eqz", 0, hide);
+    asm.array_length(1, 0);
+    asm.if_cmp("ge", 11, 1, hide);
+    asm.aget_object(0, 0, 11);
+    asm.if_zero("eqz", 0, hide);
+    asm.const_string(1, " done");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[0, 1],
+    );
+    asm.move_result(1, false);
+    asm.if_zero("nez", 1, "box_is_done");
+    asm.const_string(1, "Task");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[0, 1],
+    );
+    asm.move_result(1, false);
+    asm.if_zero("eqz", 1, hide);
+    asm.const_(8, 0);
+    asm.goto(show);
+    asm.label("box_is_done");
+    asm.const_(8, 1);
+    asm.label(show);
+    asm.const_(0, 0x7f0f_00e6);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[9, 0],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("nez", 0, "box_found");
+    asm.goto(make);
+    asm.label("box_found");
+    asm.const_(1, 0);
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.goto(have);
+    asm.label(make);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getContext", "Landroid/content/Context;", &[]),
+        &[9],
+    );
+    asm.move_result(1, true);
+    asm.new_instance(0, "Landroid/widget/TextView;");
+    asm.invoke(
+        "direct",
+        method("Landroid/widget/TextView;", "<init>", "V", &["Landroid/content/Context;"]),
+        &[0, 1],
+    );
+    asm.const_(2, 0x7f0f_00e6);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setId", "V", &["I"]),
+        &[0, 2],
+    );
+    asm.const_(2, 24);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[1, 2],
+    );
+    asm.move_result(2, false);
+    asm.new_instance(3, "Landroid/widget/RelativeLayout$LayoutParams;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "<init>",
+            "V",
+            &["I", "I"],
+        ),
+        &[3, 2, 2],
+    );
+    asm.const_(2, 9);
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/RelativeLayout$LayoutParams;", "addRule", "V", &["I"]),
+        &[3, 2],
+    );
+    asm.const_(2, 10);
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/RelativeLayout$LayoutParams;", "addRule", "V", &["I"]),
+        &[3, 2],
+    );
+    asm.const_(2, 2);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[1, 2],
+    );
+    asm.move_result(2, false);
+    asm.const_(4, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/ViewGroup$MarginLayoutParams;",
+            "setMargins",
+            "V",
+            &["I", "I", "I", "I"],
+        ),
+        &[3, 4, 2, 4, 4],
+    );
+    asm.check_cast(9, "Landroid/view/ViewGroup;");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/ViewGroup;",
+            "addView",
+            "V",
+            &["Landroid/view/View;", "Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[9, 0, 3],
+    );
+    asm.const_(1, 0);
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.label(have);
+    asm.check_cast(0, "Landroid/widget/TextView;");
+    asm.iget(2, 10, field(rows, "paper", "I"));
+    asm.iget(3, 10, field(rows, "rule", "I"));
+    asm.iget(4, 10, field(rows, "bend", "I"));
+    asm.const_(1, 25);
+    asm.if_cmp("eq", 4, 1, "box_flat");
+    asm.const_(1, 17);
+    asm.if_cmp("ne", 4, 1, round);
+    asm.label("box_flat");
+    asm.const_(5, 0);
+    asm.goto(square);
+    asm.label(round);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getContext", "Landroid/content/Context;", &[]),
+        &[9],
+    );
+    asm.move_result(1, true);
+    asm.const_(5, 6);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[1, 5],
+    );
+    asm.move_result(5, false);
+    asm.const_(1, 0);
+    asm.label(square);
+    asm.const_(1, 0);
+    asm.if_cmp("eq", 8, 1, open);
+    asm.const_(1, 17);
+    asm.if_cmp("ne", 4, 1, "box_other_done");
+    asm.iget(2, 10, field(rows, "key", "I"));
+    asm.move_(3, 2, false);
+    asm.iget(7, 10, field(rows, "card", "I"));
+    asm.const_string(6, "\u{2713}");
+    asm.goto(turbo_done);
+    asm.label("box_other_done");
+    asm.iget(2, 10, field(rows, "accent", "I"));
+    asm.move_(3, 2, false);
+    asm.const_(7, argb(0x00FF_FFFF));
+    asm.const_string(6, "\u{2713}");
+    asm.label(turbo_done);
+    asm.goto(paint);
+    asm.label(open);
+    asm.const_string(6, "");
+    asm.const_(7, 0);
+    asm.label(paint);
+    // Rebinding must not call requestLayout. The tag is the fill, the stroke,
+    // the corner, and the done flag. A matching tag leaves the box alone.
+    asm.move_(4, 2, false);
+    asm.binop(0x97, 4, 4, 3, "xor-int");
+    asm.binop(0x97, 4, 4, 5, "xor-int");
+    asm.binop(0x97, 4, 4, 8, "xor-int");
+    asm.move_(8, 4, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getTag", "Ljava/lang/Object;", &[]),
+        &[0],
+    );
+    asm.move_result(1, true);
+    asm.if_zero("eqz", 1, "box_no_tag");
+    asm.check_cast(1, "Ljava/lang/Integer;");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Integer;", "intValue", "I", &[]),
+        &[1],
+    );
+    asm.move_result(1, false);
+    asm.if_cmp("eq", 1, 8, "box_same");
+    asm.const_(1, 0);
+    asm.goto("box_redraw");
+    asm.label("box_no_tag");
+    asm.const_(1, 0);
+    asm.label("box_redraw");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getBackground",
+            "Landroid/graphics/drawable/Drawable;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(1, true);
+    asm.instance_of(4, 1, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.if_zero("eqz", 4, "box_fresh");
+    asm.check_cast(1, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.goto("box_tint");
+    asm.label("box_fresh");
+    asm.new_instance(1, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method("Landroid/graphics/drawable/GradientDrawable;", "<init>", "V", &[]),
+        &[1],
+    );
+    asm.const_(4, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/drawable/GradientDrawable;", "setShape", "V", &["I"]),
+        &[1, 4],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[0, 1],
+    );
+    asm.const_(4, 17);
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setGravity", "V", &["I"]),
+        &[0, 4],
+    );
+    asm.const_(4, 14);
+    asm.unop(0x82, 4, 4, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setTextSize", "V", &["F"]),
+        &[0, 4],
+    );
+    asm.const_(4, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setIncludeFontPadding", "V", &["Z"]),
+        &[0, 4],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[0, 4, 4, 4, 4],
+    );
+    asm.label("box_tint");
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/drawable/GradientDrawable;", "setColor", "V", &["I"]),
+        &[1, 2],
+    );
+    asm.unop(0x82, 5, 5, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setCornerRadius",
+            "V",
+            &["F"],
+        ),
+        &[1, 5],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getContext", "Landroid/content/Context;", &[]),
+        &[0],
+    );
+    asm.move_result(4, true);
+    asm.const_(5, 1);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[4, 5],
+    );
+    asm.move_result(5, false);
+    asm.const_(4, 1);
+    asm.if_cmp("ge", 5, 4, "box_stroke");
+    asm.const_(5, 1);
+    asm.label("box_stroke");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setStroke",
+            "V",
+            &["I", "I"],
+        ),
+        &[1, 5, 3],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setTextColor", "V", &["I"]),
+        &[0, 7],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setText", "V", &["Ljava/lang/CharSequence;"]),
+        &[0, 6],
+    );
+    asm.invoke(
+        "static",
+        method("Ljava/lang/Integer;", "valueOf", "Ljava/lang/Integer;", &["I"]),
+        &[8],
+    );
+    asm.move_result(1, true);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setTag", "V", &["Ljava/lang/Object;"]),
+        &[0, 1],
+    );
+    asm.const_(1, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[0, 1],
+    );
+    asm.const_(5, 32);
+    asm.goto(pad);
+    asm.label("box_same");
+    asm.ret(0, "void");
+    asm.label(hide);
+    asm.const_(0, 0x7f0f_00e6);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[9, 0],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("eqz", 0, "box_no_old");
+    asm.const_(1, 8);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[0, 1],
+    );
+    asm.label("box_no_old");
+    asm.const_(5, 0);
+    asm.label(pad);
+    asm.const_(0, 0x01020014);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[9, 0],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("eqz", 0, "box_no_title");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingLeft", "I", &[]),
+        &[0],
+    );
+    asm.move_result(1, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getContext", "Landroid/content/Context;", &[]),
+        &[0],
+    );
+    asm.move_result(2, true);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[2, 5],
+    );
+    asm.move_result(3, false);
+    asm.if_cmp("eq", 1, 3, "box_pad_clear");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingTop", "I", &[]),
+        &[0],
+    );
+    asm.move_result(1, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingRight", "I", &[]),
+        &[0],
+    );
+    asm.move_result(2, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingBottom", "I", &[]),
+        &[0],
+    );
+    asm.move_result(4, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[0, 3, 1, 2, 4],
+    );
+    // The skip path still holds the Context from dp() in v2. Both paths
+    // must arrive as an int, or the join is a type conflict.
+    asm.label("box_pad_clear");
+    asm.const_(2, 0);
+    asm.label(pad_same);
+    asm.ret(0, "void");
+    asm.label("box_no_title");
+    asm.ret(0, "void");
+}
+
+/// `v5` row, `v6` detail, `v7` muted colour. A done task is crossed out.
 fn emit_paint_task(asm: &mut Asm) {
     asm.if_zero("eqz", 6, "task_no");
     asm.const_string(0, " done");
@@ -13308,61 +24577,6 @@ fn emit_paint_task(asm: &mut Asm) {
     asm.label("task_no");
     asm.ret(0, "void");
     asm.label("task_done");
-    asm.invoke(
-        "virtual",
-        method("Ljava/lang/String;", "length", "I", &[]),
-        &[6],
-    );
-    asm.move_result(1, false);
-    asm.const_(2, 5);
-    asm.binop(0x91, 1, 1, 2, "sub-int");
-    asm.const_(2, 0);
-    asm.invoke(
-        "virtual",
-        method("Ljava/lang/String;", "substring", "Ljava/lang/String;", &["I", "I"]),
-        &[6, 2, 1],
-    );
-    asm.move_result(0, true);
-    asm.const_string(1, "\u{2611} ");
-    asm.const_(2, 1);
-    asm.const_(4, 0);
-    asm.goto("task_mark");
-    asm.label("task_open");
-    asm.move_(0, 6, true);
-    asm.const_string(1, "\u{2610} ");
-    asm.const_(2, 0);
-    asm.const_(4, 0);
-    asm.goto("task_mark");
-    asm.label("task_mark");
-    asm.const_(3, 0x01020015);
-    asm.invoke(
-        "virtual",
-        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
-        &[5, 3],
-    );
-    asm.move_result(4, true);
-    asm.if_zero("eqz", 4, "task_type_miss");
-    asm.check_cast(4, "Landroid/widget/TextView;");
-    asm.invoke(
-        "virtual",
-        method(
-            "Landroid/widget/TextView;",
-            "setText",
-            "V",
-            &["Ljava/lang/CharSequence;"],
-        ),
-        &[4, 0],
-    );
-    asm.invoke(
-        "virtual",
-        method("Landroid/widget/TextView;", "setTextColor", "V", &["I"]),
-        &[4, 7],
-    );
-    asm.const_(4, 0);
-    asm.goto("task_title");
-    asm.label("task_type_miss");
-    asm.const_(4, 0);
-    asm.label("task_title");
     asm.const_(3, 0x01020014);
     asm.invoke(
         "virtual",
@@ -13372,35 +24586,7 @@ fn emit_paint_task(asm: &mut Asm) {
     asm.move_result(4, true);
     asm.if_zero("eqz", 4, "task_skip");
     asm.check_cast(4, "Landroid/widget/TextView;");
-    asm.invoke(
-        "virtual",
-        method("Landroid/widget/TextView;", "getText", "Ljava/lang/CharSequence;", &[]),
-        &[4],
-    );
-    asm.move_result(3, true);
-    asm.invoke(
-        "virtual",
-        method("Ljava/lang/Object;", "toString", "Ljava/lang/String;", &[]),
-        &[3],
-    );
-    asm.move_result(3, true);
-    asm.invoke(
-        "virtual",
-        method("Ljava/lang/String;", "concat", "Ljava/lang/String;", &["Ljava/lang/String;"]),
-        &[1, 3],
-    );
-    asm.move_result(1, true);
-    asm.invoke(
-        "virtual",
-        method(
-            "Landroid/widget/TextView;",
-            "setText",
-            "V",
-            &["Ljava/lang/CharSequence;"],
-        ),
-        &[4, 1],
-    );
-    asm.if_zero("eqz", 2, "task_open_done");
+    // STRIKE_THRU_TEXT_FLAG | ANTI_ALIAS. The square box is drawn separately.
     asm.const_(3, 17);
     asm.invoke(
         "virtual",
@@ -13413,13 +24599,13 @@ fn emit_paint_task(asm: &mut Asm) {
         &[4, 7],
     );
     asm.ret(0, "void");
-    asm.label("task_open_done");
+    asm.label("task_open");
     asm.ret(0, "void");
     asm.label("task_skip");
     asm.ret(0, "void");
 }
 
-/// `v5` list, `v6` which (0 paper, 1 card, 2 ink, 3 muted, 4 size, 5 bend), `v7` value.
+/// `v5` list, `v6` which (0 paper, 1 card, 2 ink, 3 muted, 4 size, 5 bend, 6 rule, 7 shade, 8 accent, 12 key), `v7` value.
 fn emit_row_paint(asm: &mut Asm, rows: &str) {
     asm.invoke(
         "virtual",
@@ -13469,6 +24655,20 @@ fn emit_row_paint(asm: &mut Asm, rows: &str) {
     asm.if_cmp("eq", 6, 1, "rule");
     asm.const_(1, 7);
     asm.if_cmp("eq", 6, 1, "shade");
+    asm.const_(1, 8);
+    asm.if_cmp("eq", 6, 1, "accent");
+    asm.const_(1, 9);
+    asm.if_cmp("eq", 6, 1, "weight");
+    asm.const_(1, 10);
+    asm.if_cmp("eq", 6, 1, "face");
+    asm.const_(1, 11);
+    asm.if_cmp("eq", 6, 1, "chrome");
+    asm.const_(1, 12);
+    asm.if_cmp("eq", 6, 1, "mark");
+    asm.const_(1, 13);
+    asm.if_cmp("eq", 6, 1, "hand");
+    asm.const_(1, 14);
+    asm.if_cmp("eq", 6, 1, "bare");
     asm.iput(7, 0, field(rows, "rowSize", "I"));
     asm.goto("fresh");
     asm.label("paper");
@@ -13491,6 +24691,27 @@ fn emit_row_paint(asm: &mut Asm, rows: &str) {
     asm.goto("fresh");
     asm.label("shade");
     asm.iput(7, 0, field(rows, "shade", "I"));
+    asm.goto("fresh");
+    asm.label("accent");
+    asm.iput(7, 0, field(rows, "accent", "I"));
+    asm.goto("fresh");
+    asm.label("weight");
+    asm.iput(7, 0, field(rows, "weight", "I"));
+    asm.goto("fresh");
+    asm.label("face");
+    asm.iput(7, 0, field(rows, "face", "I"));
+    asm.goto("fresh");
+    asm.label("chrome");
+    asm.iput(7, 0, field(rows, "chrome", "I"));
+    asm.goto("fresh");
+    asm.label("mark");
+    asm.iput(7, 0, field(rows, "key", "I"));
+    asm.goto("fresh");
+    asm.label("hand");
+    asm.iput(7, 0, field(rows, "hand", "I"));
+    asm.goto("fresh");
+    asm.label("bare");
+    asm.iput(7, 0, field(rows, "plain", "I"));
     asm.label("fresh");
     asm.invoke(
         "virtual",
@@ -13717,8 +24938,959 @@ fn emit_lift(asm: &mut Asm, rt: &str) {
     asm.ret(0, "void");
 }
 
-/// Now line for Motif, CDE, and IRIX. `v9` view, `v10` top colour, `v11` bottom colour.
-/// A 2dp bar keeps the top colour on the upper dp and the bottom colour on the lower dp.
+/// `v6` view, `v7` side margin in dp. Top, bottom, and gravity stay.
+fn emit_sides(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 6, "sides_view");
+    asm.ret(0, "void");
+    asm.label("sides_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getLayoutParams",
+            "Landroid/view/ViewGroup$LayoutParams;",
+            &[],
+        ),
+        &[6],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("nez", 0, "sides_box");
+    asm.ret(0, "void");
+    asm.label("sides_box");
+    asm.check_cast(0, "Landroid/widget/FrameLayout$LayoutParams;");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getContext", "Landroid/content/Context;", &[]),
+        &[6],
+    );
+    asm.move_result(1, true);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[1, 7],
+    );
+    asm.move_result(2, false);
+    asm.iget(
+        3,
+        0,
+        field(
+            "Landroid/view/ViewGroup$MarginLayoutParams;",
+            "leftMargin",
+            "I",
+        ),
+    );
+    asm.if_cmp("ne", 3, 2, "sides_write");
+    asm.iget(
+        3,
+        0,
+        field(
+            "Landroid/view/ViewGroup$MarginLayoutParams;",
+            "rightMargin",
+            "I",
+        ),
+    );
+    asm.if_cmp("eq", 3, 2, "sides_skip");
+    asm.label("sides_write");
+    asm.iput(
+        2,
+        0,
+        field(
+            "Landroid/view/ViewGroup$MarginLayoutParams;",
+            "leftMargin",
+            "I",
+        ),
+    );
+    asm.iput(
+        2,
+        0,
+        field(
+            "Landroid/view/ViewGroup$MarginLayoutParams;",
+            "rightMargin",
+            "I",
+        ),
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setLayoutParams",
+            "V",
+            &["Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[6, 0],
+    );
+    asm.label("sides_skip");
+    asm.ret(0, "void");
+}
+
+/// A 14 by 2 dash, ten pixels of `ink` then four clear, tiled across the line.
+/// `drawable` receives the BitmapDrawable. The other names are temps.
+/// `view` and `ink` are only read. `hold` is the bitmap config, then the resources.
+fn emit_dash_drawable(
+    asm: &mut Asm,
+    view: u16,
+    drawable: u16,
+    ink: u16,
+    bitmap: u16,
+    x: u16,
+    y: u16,
+    px: u16,
+    hold: u16,
+) {
+    asm.sget_object(
+        hold,
+        field(
+            "Landroid/graphics/Bitmap$Config;",
+            "ARGB_8888",
+            "Landroid/graphics/Bitmap$Config;",
+        ),
+    );
+    asm.const_(x, 14);
+    asm.const_(y, 2);
+    asm.invoke(
+        "static",
+        method(
+            "Landroid/graphics/Bitmap;",
+            "createBitmap",
+            "Landroid/graphics/Bitmap;",
+            &["I", "I", "Landroid/graphics/Bitmap$Config;"],
+        ),
+        &[x, y, hold],
+    );
+    asm.move_result(bitmap, true);
+    asm.const_(y, 0);
+    asm.label("dash_row");
+    asm.const_(x, 0);
+    asm.label("dash_col");
+    asm.const_(px, 10);
+    asm.if_cmp("ge", x, px, "dash_gap");
+    asm.move_(px, ink, false);
+    asm.goto("dash_put");
+    asm.label("dash_gap");
+    asm.const_(px, 0);
+    asm.label("dash_put");
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Bitmap;", "setPixel", "V", &["I", "I", "I"]),
+        &[bitmap, x, y, px],
+    );
+    asm.const_(px, 1);
+    asm.binop(0x90, x, x, px, "add-int");
+    asm.const_(px, 14);
+    asm.if_cmp("lt", x, px, "dash_col");
+    asm.const_(px, 1);
+    asm.binop(0x90, y, y, px, "add-int");
+    asm.const_(px, 2);
+    asm.if_cmp("lt", y, px, "dash_row");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[view],
+    );
+    asm.move_result(hold, true);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/content/Context;",
+            "getResources",
+            "Landroid/content/res/Resources;",
+            &[],
+        ),
+        &[hold],
+    );
+    asm.move_result(hold, true);
+    asm.new_instance(drawable, "Landroid/graphics/drawable/BitmapDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/BitmapDrawable;",
+            "<init>",
+            "V",
+            &[
+                "Landroid/content/res/Resources;",
+                "Landroid/graphics/Bitmap;",
+            ],
+        ),
+        &[drawable, hold, bitmap],
+    );
+    asm.sget_object(
+        x,
+        field(
+            "Landroid/graphics/Shader$TileMode;",
+            "REPEAT",
+            "Landroid/graphics/Shader$TileMode;",
+        ),
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/BitmapDrawable;",
+            "setTileModeXY",
+            "V",
+            &[
+                "Landroid/graphics/Shader$TileMode;",
+                "Landroid/graphics/Shader$TileMode;",
+            ],
+        ),
+        &[drawable, x, x],
+    );
+}
+
+/// `v12` is the line and `v0` is its height in pixels. Fresh params drop any
+/// old top-and-bottom rules, which would stretch the line to the whole row.
+fn emit_pin_line(asm: &mut Asm) {
+    asm.new_instance(1, "Landroid/widget/RelativeLayout$LayoutParams;");
+    asm.const_(2, -1);
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "<init>",
+            "V",
+            &["I", "I"],
+        ),
+        &[1, 2, 0],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setLayoutParams",
+            "V",
+            &["Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[12, 1],
+    );
+}
+
+/// `v12` is the line, `v13` its colour, `v14` the paper, and `v15` the kind.
+/// Zero is one solid 5px fill. One is a double: the colour, then paper inset 3px,
+/// so a 9px line is two strokes. Two is the blueprint dash, 2px tall.
+/// Three is the Mac rule, one solid 3px fill.
+fn emit_rule_band(asm: &mut Asm) {
+    asm.const_(0, 2);
+    asm.if_cmp("eq", 15, 0, "band_dash");
+    asm.const_(0, 3);
+    asm.if_cmp("eq", 15, 0, "band_hair");
+    asm.if_zero("nez", 15, "band_double");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setBackgroundColor", "V", &["I"]),
+        &[12, 13],
+    );
+    asm.const_(0, 5);
+    emit_pin_line(asm);
+    asm.ret(0, "void");
+    asm.label("band_hair");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setBackgroundColor", "V", &["I"]),
+        &[12, 13],
+    );
+    asm.const_(0, 3);
+    emit_pin_line(asm);
+    asm.ret(0, "void");
+    asm.label("band_double");
+    asm.const_(0, 2);
+    asm.new_array(1, 0, "[Landroid/graphics/drawable/Drawable;");
+    asm.new_instance(2, "Landroid/graphics/drawable/ColorDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/ColorDrawable;",
+            "<init>",
+            "V",
+            &["I"],
+        ),
+        &[2, 13],
+    );
+    asm.const_(0, 0);
+    asm.aput_object(2, 1, 0);
+    asm.new_instance(2, "Landroid/graphics/drawable/ColorDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/ColorDrawable;",
+            "<init>",
+            "V",
+            &["I"],
+        ),
+        &[2, 14],
+    );
+    asm.const_(0, 1);
+    asm.aput_object(2, 1, 0);
+    asm.new_instance(2, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "<init>",
+            "V",
+            &["[Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[2, 1],
+    );
+    asm.const_(0, 1);
+    asm.const_(3, 3);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetTop",
+            "V",
+            &["I", "I"],
+        ),
+        &[2, 0, 3],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetBottom",
+            "V",
+            &["I", "I"],
+        ),
+        &[2, 0, 3],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[12, 2],
+    );
+    asm.const_(0, 9);
+    emit_pin_line(asm);
+    asm.ret(0, "void");
+    asm.label("band_dash");
+    asm.const_(6, 0xFFE7_F2FF);
+    emit_dash_drawable(asm, 12, 2, 6, 1, 0, 4, 3, 7);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[12, 2],
+    );
+    asm.const_(0, 5);
+    emit_pin_line(asm);
+    asm.ret(0, "void");
+}
+
+/// `v6` is the card face and `v7` is the ink. The result is 62 percent ink over the face.
+fn emit_mix_ink(asm: &mut Asm, rt: &str) {
+    asm.const_(0, 62);
+    asm.const_(1, 100);
+    asm.invoke(
+        "static",
+        method(rt, "tint", "I", &["I", "I", "I", "I"]),
+        &[6, 7, 0, 1],
+    );
+    asm.move_result(0, false);
+    asm.ret(0, "int");
+}
+
+/// `v12` base, `v13` ink, `v14` parts of the ink, `v15` parts in all.
+/// Each channel is `(base * (den - num) + ink * num) / den`. A zero or backwards
+/// fraction returns the base. Alpha stays opaque.
+fn emit_tint(asm: &mut Asm) {
+    asm.const_(0, 0);
+    asm.if_cmp("le", 15, 0, "tint_base");
+    asm.if_cmp("le", 14, 0, "tint_base");
+    asm.if_cmp("ge", 14, 15, "tint_over");
+    asm.const_(1, 16);
+    asm.label("tint_chan");
+    asm.binop(0x9A, 2, 12, 1, "ushr-int");
+    asm.const_(5, 255);
+    asm.binop(0x95, 2, 2, 5, "and-int");
+    asm.binop(0x9A, 3, 13, 1, "ushr-int");
+    asm.binop(0x95, 3, 3, 5, "and-int");
+    asm.binop(0x91, 4, 15, 14, "sub-int");
+    asm.binop(0x92, 2, 2, 4, "mul-int");
+    asm.binop(0x92, 3, 3, 14, "mul-int");
+    asm.binop(0x90, 2, 2, 3, "add-int");
+    asm.binop(0x93, 2, 2, 15, "div-int");
+    asm.binop(0x98, 2, 2, 1, "shl-int");
+    asm.binop(0x96, 0, 0, 2, "or-int");
+    asm.const_(5, 8);
+    asm.binop(0x91, 1, 1, 5, "sub-int");
+    asm.const_(5, 0);
+    asm.if_cmp("ge", 1, 5, "tint_chan");
+    asm.const_(5, 0xFF00_0000u32 as i32 as i64);
+    asm.binop(0x96, 0, 0, 5, "or-int");
+    asm.ret(0, "int");
+    asm.label("tint_base");
+    asm.ret(12, "int");
+    asm.label("tint_over");
+    asm.ret(13, "int");
+}
+
+/// `v12` is the row, `v13` its name, `v14` the accent, and `v15` the card colour.
+/// A name written to `flash` washes that card from 40% accent back to the card
+/// over two seconds. The file's second line is when the wash began.
+fn emit_glow(asm: &mut Asm, rt: &str) {
+    let card = rt.replace("DroideRt", "DroideCard");
+    asm.if_zero("nez", 12, "glow_view");
+    asm.ret(0, "void");
+    asm.label("glow_view");
+    asm.check_cast(12, &card);
+    asm.if_zero("nez", 13, "glow_item");
+    asm.const_string(13, "");
+    asm.label("glow_item");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[12],
+    );
+    asm.move_result(0, true);
+    asm.const_string(1, "flash");
+    asm.invoke(
+        "static",
+        method(
+            rt,
+            "readText",
+            "Ljava/lang/String;",
+            &["Landroid/content/Context;", "Ljava/lang/String;"],
+        ),
+        &[0, 1],
+    );
+    asm.move_result(2, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[2],
+    );
+    asm.move_result(3, false);
+    asm.if_zero("nez", 3, "glow_held");
+    asm.goto("glow_stop");
+    asm.label("glow_held");
+    asm.const_(3, 10);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "indexOf", "I", &["I"]),
+        &[2, 3],
+    );
+    asm.move_result(4, false);
+    asm.const_(3, 0);
+    asm.if_cmp("lt", 4, 3, "glow_whole");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "substring", "Ljava/lang/String;", &["I", "I"]),
+        &[2, 3, 4],
+    );
+    asm.move_result(5, true);
+    asm.const_(3, 1);
+    asm.binop(0x90, 4, 4, 3, "add-int");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "substring", "Ljava/lang/String;", &["I"]),
+        &[2, 4],
+    );
+    asm.move_result(6, true);
+    asm.invoke(
+        "static",
+        method("Ljava/lang/Integer;", "parseInt", "I", &["Ljava/lang/String;"]),
+        &[6],
+    );
+    asm.move_result(7, false);
+    asm.goto("glow_named");
+    asm.label("glow_whole");
+    asm.move_(5, 2, true);
+    asm.const_(7, -1);
+    asm.label("glow_named");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "equals", "Z", &["Ljava/lang/Object;"]),
+        &[13, 5],
+    );
+    asm.move_result(3, false);
+    asm.if_zero("eqz", 3, "glow_stop");
+    asm.invoke(
+        "static",
+        method("Landroid/os/SystemClock;", "uptimeMillis", "J", &[]),
+        &[],
+    );
+    asm.move_result_wide(8);
+    asm.unop(0x84, 3, 8, "long-to-int");
+    asm.const_(4, 0);
+    asm.if_cmp("ge", 7, 4, "glow_aged");
+    asm.new_instance(6, "Ljava/lang/StringBuilder;");
+    asm.invoke(
+        "direct",
+        method("Ljava/lang/StringBuilder;", "<init>", "V", &[]),
+        &[6],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Ljava/lang/StringBuilder;",
+            "append",
+            "Ljava/lang/StringBuilder;",
+            &["Ljava/lang/String;"],
+        ),
+        &[6, 5],
+    );
+    asm.move_result(6, true);
+    asm.const_string(4, "\n");
+    asm.invoke(
+        "virtual",
+        method(
+            "Ljava/lang/StringBuilder;",
+            "append",
+            "Ljava/lang/StringBuilder;",
+            &["Ljava/lang/String;"],
+        ),
+        &[6, 4],
+    );
+    asm.move_result(6, true);
+    asm.invoke(
+        "static",
+        method("Ljava/lang/String;", "valueOf", "Ljava/lang/String;", &["I"]),
+        &[3],
+    );
+    asm.move_result(4, true);
+    asm.invoke(
+        "virtual",
+        method(
+            "Ljava/lang/StringBuilder;",
+            "append",
+            "Ljava/lang/StringBuilder;",
+            &["Ljava/lang/String;"],
+        ),
+        &[6, 4],
+    );
+    asm.move_result(6, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/StringBuilder;", "toString", "Ljava/lang/String;", &[]),
+        &[6],
+    );
+    asm.move_result(6, true);
+    asm.const_string(4, "flash");
+    asm.invoke(
+        "static",
+        method(
+            rt,
+            "writeText",
+            "V",
+            &[
+                "Landroid/content/Context;",
+                "Ljava/lang/String;",
+                "Ljava/lang/String;",
+            ],
+        ),
+        &[0, 4, 6],
+    );
+    asm.iget_obj(6, 12, field(&card, "glowRun", "Landroid/animation/ValueAnimator;"));
+    asm.if_zero("eqz", 6, "glow_fresh");
+    asm.invoke(
+        "virtual",
+        method("Landroid/animation/ValueAnimator;", "cancel", "V", &[]),
+        &[6],
+    );
+    asm.const_(6, 0);
+    asm.iput_obj(6, 12, field(&card, "glowRun", "Landroid/animation/ValueAnimator;"));
+    asm.label("glow_fresh");
+    asm.const_(4, 1);
+    asm.const_(9, 2000);
+    asm.goto("glow_arm");
+    asm.label("glow_aged");
+    asm.binop(0x91, 9, 3, 7, "sub-int");
+    asm.const_(4, 2000);
+    asm.if_cmp("ge", 9, 4, "glow_clear");
+    asm.const_(4, 0);
+    asm.if_cmp("lt", 9, 4, "glow_clear");
+    asm.const_(4, 2000);
+    asm.binop(0x91, 9, 4, 9, "sub-int");
+    asm.const_(8, 1);
+    asm.label("glow_arm");
+    asm.iget_obj(6, 12, field(&card, "glowRun", "Landroid/animation/ValueAnimator;"));
+    asm.if_zero("eqz", 6, "glow_start");
+    asm.invoke(
+        "virtual",
+        method("Landroid/animation/ValueAnimator;", "isRunning", "Z", &[]),
+        &[6],
+    );
+    asm.move_result(4, false);
+    asm.if_zero("nez", 4, "glow_keep");
+    asm.label("glow_start");
+    asm.const_(10, 5);
+    asm.const_(11, 2);
+    asm.invoke(
+        "static",
+        method(rt, "tint", "I", &["I", "I", "I", "I"]),
+        &[15, 14, 11, 10],
+    );
+    asm.move_result(6, false);
+    asm.iput(6, 12, field(&card, "glowFrom", "I"));
+    asm.iput(15, 12, field(&card, "glowTo", "I"));
+    asm.iput(14, 12, field(&card, "glowInk", "I"));
+    asm.new_instance(6, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method("Landroid/graphics/drawable/GradientDrawable;", "<init>", "V", &[]),
+        &[6],
+    );
+    asm.const_(4, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[6, 4],
+    );
+    asm.const_(4, 2);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setStroke",
+            "V",
+            &["I", "I"],
+        ),
+        &[6, 4, 14],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setForeground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[12, 6],
+    );
+    asm.const_(4, 2);
+    asm.new_array(6, 4, "[I");
+    asm.const_(4, 0);
+    asm.const_(10, 0);
+    asm.aput(10, 6, 4);
+    asm.const_(4, 1);
+    asm.const_(10, 1000);
+    asm.aput(10, 6, 4);
+    asm.const_string(4, "glow");
+    asm.invoke(
+        "static",
+        method(
+            "Landroid/animation/ObjectAnimator;",
+            "ofInt",
+            "Landroid/animation/ObjectAnimator;",
+            &["Ljava/lang/Object;", "Ljava/lang/String;", "[I"],
+        ),
+        &[12, 4, 6],
+    );
+    asm.move_result(6, true);
+    asm.unop(0x81, 10, 9, "int-to-long");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/animation/ObjectAnimator;",
+            "setDuration",
+            "Landroid/animation/ObjectAnimator;",
+            &["J"],
+        ),
+        &[6, 10, 11],
+    );
+    asm.move_result(6, true);
+    asm.new_instance(4, "Landroid/view/animation/DecelerateInterpolator;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/view/animation/DecelerateInterpolator;",
+            "<init>",
+            "V",
+            &[],
+        ),
+        &[4],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/animation/ValueAnimator;",
+            "setInterpolator",
+            "V",
+            &["Landroid/animation/TimeInterpolator;"],
+        ),
+        &[6, 4],
+    );
+    asm.iput_obj(6, 12, field(&card, "glowRun", "Landroid/animation/ValueAnimator;"));
+    asm.const_(4, 0);
+    asm.invoke(
+        "virtual",
+        method(&card, "setGlow", "V", &["I"]),
+        &[12, 4],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/animation/ValueAnimator;", "start", "V", &[]),
+        &[6],
+    );
+    asm.label("glow_keep");
+    asm.ret(0, "void");
+    asm.label("glow_clear");
+    asm.const_string(4, "flash");
+    asm.const_string(6, "");
+    asm.invoke(
+        "static",
+        method(
+            rt,
+            "writeText",
+            "V",
+            &[
+                "Landroid/content/Context;",
+                "Ljava/lang/String;",
+                "Ljava/lang/String;",
+            ],
+        ),
+        &[0, 4, 6],
+    );
+    asm.const_(4, 1);
+    asm.label("glow_stop");
+    asm.iget_obj(6, 12, field(&card, "glowRun", "Landroid/animation/ValueAnimator;"));
+    asm.if_zero("eqz", 6, "glow_bare");
+    asm.invoke(
+        "virtual",
+        method("Landroid/animation/ValueAnimator;", "cancel", "V", &[]),
+        &[6],
+    );
+    asm.const_(6, 0);
+    asm.iput_obj(6, 12, field(&card, "glowRun", "Landroid/animation/ValueAnimator;"));
+    asm.label("glow_bare");
+    asm.const_(6, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setForeground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[12, 6],
+    );
+    asm.ret(0, "void");
+}
+
+/// `v14` is the card and `v15` is the wash, 0 at the accent mix and 1000 at the card.
+fn emit_set_glow(asm: &mut Asm, card: &str, rt: &str) {
+    asm.iget(0, 14, field(card, "glowTo", "I"));
+    asm.iget(1, 14, field(card, "glowFrom", "I"));
+    asm.const_(2, 1000);
+    asm.binop(0x91, 3, 2, 15, "sub-int");
+    asm.const_(4, 0);
+    asm.if_cmp("ge", 3, 4, "glow_num");
+    asm.const_(3, 0);
+    asm.label("glow_num");
+    asm.invoke(
+        "static",
+        method(rt, "tint", "I", &["I", "I", "I", "I"]),
+        &[0, 1, 3, 2],
+    );
+    asm.move_result(4, false);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getBackground",
+            "Landroid/graphics/drawable/Drawable;",
+            &[],
+        ),
+        &[14],
+    );
+    asm.move_result(5, true);
+    asm.if_zero("eqz", 5, "glow_stroke");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "getClass", "Ljava/lang/Class;", &[]),
+        &[5],
+    );
+    asm.move_result(6, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Class;", "getName", "Ljava/lang/String;", &[]),
+        &[6],
+    );
+    asm.move_result(6, true);
+    asm.const_string(7, "LayerDrawable");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[6, 7],
+    );
+    asm.move_result(8, false);
+    asm.if_zero("nez", 8, "glow_layer");
+    asm.const_string(7, "GradientDrawable");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[6, 7],
+    );
+    asm.move_result(8, false);
+    asm.if_zero("eqz", 8, "glow_stroke");
+    asm.check_cast(5, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[5, 4],
+    );
+    asm.goto("glow_stroke");
+    asm.label("glow_layer");
+    asm.check_cast(5, "Landroid/graphics/drawable/LayerDrawable;");
+    for index in [1i64, 3, 5] {
+        let skip = format!("glow_layer_{index}");
+        asm.const_(8, index);
+        asm.invoke(
+            "virtual",
+            method(
+                "Landroid/graphics/drawable/LayerDrawable;",
+                "getNumberOfLayers",
+                "I",
+                &[],
+            ),
+            &[5],
+        );
+        asm.move_result(9, false);
+        asm.if_cmp("le", 9, 8, &skip);
+        asm.invoke(
+            "virtual",
+            method(
+                "Landroid/graphics/drawable/LayerDrawable;",
+                "getDrawable",
+                "Landroid/graphics/drawable/Drawable;",
+                &["I"],
+            ),
+            &[5, 8],
+        );
+        asm.move_result(6, true);
+        asm.if_zero("eqz", 6, &skip);
+        asm.check_cast(6, "Landroid/graphics/drawable/GradientDrawable;");
+        asm.invoke(
+            "virtual",
+            method(
+                "Landroid/graphics/drawable/GradientDrawable;",
+                "setColor",
+                "V",
+                &["I"],
+            ),
+            &[6, 4],
+        );
+        asm.label(&skip);
+    }
+    asm.label("glow_stroke");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getForeground",
+            "Landroid/graphics/drawable/Drawable;",
+            &[],
+        ),
+        &[14],
+    );
+    asm.move_result(5, true);
+    asm.if_zero("eqz", 5, "glow_end");
+    asm.check_cast(5, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.const_(0, 255);
+    asm.binop(0x92, 0, 3, 0, "mul-int");
+    asm.const_(1, 1000);
+    asm.binop(0x93, 0, 0, 1, "div-int");
+    asm.iget(1, 14, field(card, "glowInk", "I"));
+    asm.const_(2, 0x00FF_FFFF);
+    asm.binop(0x95, 1, 1, 2, "and-int");
+    asm.const_(2, 24);
+    asm.binop(0x98, 0, 0, 2, "shl-int");
+    asm.binop(0x96, 0, 0, 1, "or-int");
+    asm.const_(1, 2);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setStroke",
+            "V",
+            &["I", "I"],
+        ),
+        &[5, 1, 0],
+    );
+    asm.label("glow_end");
+    asm.const_(0, 1000);
+    asm.if_cmp("lt", 15, 0, "glow_draw");
+    asm.const_(0, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setForeground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[14, 0],
+    );
+    asm.iput_obj(0, 14, field(card, "glowRun", "Landroid/animation/ValueAnimator;"));
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[14],
+    );
+    asm.move_result(1, true);
+    asm.const_string(2, "flash");
+    asm.const_string(3, "");
+    asm.invoke(
+        "static",
+        method(
+            rt,
+            "writeText",
+            "V",
+            &[
+                "Landroid/content/Context;",
+                "Ljava/lang/String;",
+                "Ljava/lang/String;",
+            ],
+        ),
+        &[1, 2, 3],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "invalidate", "V", &[]),
+        &[14],
+    );
+    asm.ret(0, "void");
+    asm.label("glow_draw");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "invalidate", "V", &[]),
+        &[14],
+    );
+    asm.ret(0, "void");
+}
+
 fn emit_wash(asm: &mut Asm, rt: &str) {
     asm.if_zero("nez", 9, "wash_view");
     asm.ret(0, "void");
@@ -13807,6 +25979,3786 @@ fn emit_wash(asm: &mut Asm, rt: &str) {
 /// `v13` face, `v14` shadow, `v15` title line. The inner sunken line is black.
 /// Raised keeps a light top and left, a shadow on the right, and the title colour on the bottom.
 /// Sunken keeps a shadow, then a darker line, on the top and left, and a light bottom and right.
+/// `v12` view, `v13` face, `v14` words, `v15` corner or Turbo shadow.
+/// `v11` view, `v12` face, `v13` words, `v14` bend, `v15` first-letter colour.
+/// A zero letter colour leaves the word alone. Each early return is its own
+/// path so an unset register never joins a later int or reference.
+fn emit_tune(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 11, "tune_view");
+    asm.ret(0, "void");
+    asm.label("tune_view");
+    asm.invoke(
+        "static",
+        method(rt, "recolor", "V", &["Landroid/view/View;", "I"]),
+        &[11, 12],
+    );
+    asm.move_(0, 11, true);
+    asm.check_cast(0, "Landroid/widget/TextView;");
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setTextColor", "V", &["I"]),
+        &[0, 13],
+    );
+    asm.invoke(
+        "static",
+        method(rt, "bend", "V", &["Landroid/view/View;", "I"]),
+        &[11, 14],
+    );
+    asm.if_zero("eqz", 15, "tune_plain");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "getText",
+            "Ljava/lang/CharSequence;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(1, true);
+    asm.if_zero("eqz", 1, "tune_notext");
+    asm.invoke(
+        "interface",
+        method("Ljava/lang/CharSequence;", "length", "I", &[]),
+        &[1],
+    );
+    asm.move_result(2, false);
+    asm.if_zero("eqz", 2, "tune_blank");
+    asm.new_instance(3, "Landroid/text/SpannableString;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/text/SpannableString;",
+            "<init>",
+            "V",
+            &["Ljava/lang/CharSequence;"],
+        ),
+        &[3, 1],
+    );
+    asm.new_instance(4, "Landroid/text/style/ForegroundColorSpan;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/text/style/ForegroundColorSpan;",
+            "<init>",
+            "V",
+            &["I"],
+        ),
+        &[4, 15],
+    );
+    asm.const_(5, 0);
+    asm.const_(6, 1);
+    // SPAN_EXCLUSIVE_EXCLUSIVE. The colour stays on the first character.
+    asm.const_(2, 34);
+    asm.invoke(
+        "interface",
+        method(
+            "Landroid/text/Spannable;",
+            "setSpan",
+            "V",
+            &["Ljava/lang/Object;", "I", "I", "I"],
+        ),
+        &[3, 4, 5, 6, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setText",
+            "V",
+            &["Ljava/lang/CharSequence;"],
+        ),
+        &[0, 3],
+    );
+    asm.ret(0, "void");
+    asm.label("tune_plain");
+    asm.ret(0, "void");
+    asm.label("tune_notext");
+    asm.ret(0, "void");
+    asm.label("tune_blank");
+    asm.ret(0, "void");
+}
+
+fn emit_solid_layer(asm: &mut Asm, drawable: u16, array: u16, idx: u16, color: u16, index: i64) {
+    asm.new_instance(drawable, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "<init>",
+            "V",
+            &[],
+        ),
+        &[drawable],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[drawable, color],
+    );
+    asm.const_(idx, index);
+    asm.aput_object(drawable, array, idx);
+}
+
+/// Broadsheet mast. `v13` is the view, `v14` the page, `v15` the ink.
+/// The face is clear. At the bottom: 4dp of ink, 6dp of the page, then 1dp of ink.
+fn emit_mast(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 13, "mast_view");
+    asm.ret(0, "void");
+    asm.label("mast_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[13],
+    );
+    asm.move_result(11, true);
+    asm.const_(0, 1);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(8, false);
+    asm.const_(0, 4);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(9, false);
+    asm.const_(0, 6);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(10, false);
+    asm.binop(0x90, 7, 8, 10, "add-int");
+    asm.const_(4, 0);
+    asm.const_(0, 4);
+    asm.new_array(1, 0, "[Landroid/graphics/drawable/Drawable;");
+    emit_solid_layer(asm, 2, 1, 3, 4, 0);
+    emit_solid_layer(asm, 2, 1, 3, 15, 1);
+    emit_solid_layer(asm, 2, 1, 3, 14, 2);
+    emit_solid_layer(asm, 2, 1, 3, 15, 3);
+    asm.new_instance(0, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "<init>",
+            "V",
+            &["[Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[0, 1],
+    );
+    asm.const_(1, 1);
+    asm.const_(2, 80);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerGravity",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerHeight",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 9],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetBottom",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 7],
+    );
+    asm.const_(1, 2);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerGravity",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerHeight",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 10],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetBottom",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 8],
+    );
+    asm.const_(1, 3);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerGravity",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerHeight",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 8],
+    );
+    asm.const_(2, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetBottom",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[13, 0],
+    );
+    asm.ret(0, "void");
+}
+
+/// Blueprint header. `v13` is the view, `v14` the face, `v15` the ink.
+/// Two 1dp ink lines sit at the bottom with 4dp of the face between them.
+fn emit_sheet(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 13, "sheet_view");
+    asm.ret(0, "void");
+    asm.label("sheet_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[13],
+    );
+    asm.move_result(11, true);
+    asm.const_(0, 1);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(8, false);
+    asm.const_(0, 5);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(9, false);
+    asm.const_(0, 3);
+    asm.new_array(1, 0, "[Landroid/graphics/drawable/Drawable;");
+    emit_solid_layer(asm, 2, 1, 3, 14, 0);
+    emit_solid_layer(asm, 2, 1, 3, 15, 1);
+    emit_solid_layer(asm, 2, 1, 3, 15, 2);
+    asm.new_instance(0, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "<init>",
+            "V",
+            &["[Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[0, 1],
+    );
+    asm.const_(1, 1);
+    asm.const_(2, 80);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerGravity",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerHeight",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 8],
+    );
+    asm.const_(1, 2);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerGravity",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerHeight",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 8],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetBottom",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 9],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[13, 0],
+    );
+    asm.ret(0, "void");
+}
+
+/// Terminal bezel. `v12` is the view, `v13` the face, `v14` the inner line, `v15` the outer ink.
+/// One dp of ink, then one dp of the inner line, then the face.
+fn emit_bezel(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 12, "bezel_view");
+    asm.ret(0, "void");
+    asm.label("bezel_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[12],
+    );
+    asm.move_result(11, true);
+    asm.const_(0, 1);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(8, false);
+    asm.const_(0, 2);
+    asm.new_array(1, 0, "[Landroid/graphics/drawable/Drawable;");
+    emit_solid_layer(asm, 2, 1, 3, 15, 0);
+    asm.new_instance(2, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "<init>",
+            "V",
+            &[],
+        ),
+        &[2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[2, 13],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setStroke",
+            "V",
+            &["I", "I"],
+        ),
+        &[2, 8, 14],
+    );
+    asm.const_(3, 1);
+    asm.aput_object(2, 1, 3);
+    asm.new_instance(0, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "<init>",
+            "V",
+            &["[Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[0, 1],
+    );
+    asm.const_(1, 1);
+    for name in [
+        "setLayerInsetLeft",
+        "setLayerInsetTop",
+        "setLayerInsetRight",
+        "setLayerInsetBottom",
+    ] {
+        asm.invoke(
+            "virtual",
+            method(
+                "Landroid/graphics/drawable/LayerDrawable;",
+                name,
+                "V",
+                &["I", "I"],
+            ),
+            &[0, 1, 8],
+        );
+    }
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[12, 0],
+    );
+    asm.ret(0, "void");
+}
+
+/// Scope rail. `v12` is the view, `v13` the face, `v14` the ink, `v15` the side.
+/// Zero draws the 1dp line on the left. One draws it on the right. Two draws both.
+fn emit_lip(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 12, "lip_view");
+    asm.ret(0, "void");
+    asm.label("lip_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[12],
+    );
+    asm.move_result(11, true);
+    asm.const_(0, 1);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(8, false);
+    asm.const_(2, 2);
+    asm.if_cmp("eq", 15, 2, "lip_both");
+    asm.const_(0, 2);
+    asm.new_array(1, 0, "[Landroid/graphics/drawable/Drawable;");
+    emit_solid_layer(asm, 2, 1, 3, 13, 0);
+    emit_solid_layer(asm, 2, 1, 3, 14, 1);
+    asm.new_instance(0, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "<init>",
+            "V",
+            &["[Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[0, 1],
+    );
+    asm.const_(1, 1);
+    asm.const_(2, 0);
+    asm.if_cmp("eq", 15, 2, "lip_left");
+    asm.const_(2, 5);
+    asm.goto("lip_edge");
+    asm.label("lip_left");
+    asm.const_(2, 3);
+    asm.label("lip_edge");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerGravity",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerWidth",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 8],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[12, 0],
+    );
+    asm.ret(0, "void");
+    asm.label("lip_both");
+    asm.const_(0, 3);
+    asm.new_array(1, 0, "[Landroid/graphics/drawable/Drawable;");
+    emit_solid_layer(asm, 2, 1, 3, 13, 0);
+    emit_solid_layer(asm, 2, 1, 3, 14, 1);
+    emit_solid_layer(asm, 2, 1, 3, 14, 2);
+    asm.new_instance(0, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "<init>",
+            "V",
+            &["[Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[0, 1],
+    );
+    asm.const_(1, 1);
+    asm.const_(2, 3);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerGravity",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerWidth",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 8],
+    );
+    asm.const_(1, 2);
+    asm.const_(2, 5);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerGravity",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerWidth",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 8],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[12, 0],
+    );
+    asm.ret(0, "void");
+}
+
+/// Mac header. `v12` is the view, `v13` the face, `v14` the bottom ink, `v15` the top light.
+/// One dp of light sits on the top and one dp of ink sits on the bottom.
+fn emit_ledge(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 12, "ledge_view");
+    asm.ret(0, "void");
+    asm.label("ledge_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[12],
+    );
+    asm.move_result(11, true);
+    asm.const_(0, 1);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(8, false);
+    asm.const_(0, 3);
+    asm.new_array(1, 0, "[Landroid/graphics/drawable/Drawable;");
+    emit_solid_layer(asm, 2, 1, 3, 13, 0);
+    emit_solid_layer(asm, 2, 1, 3, 15, 1);
+    emit_solid_layer(asm, 2, 1, 3, 14, 2);
+    asm.new_instance(0, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "<init>",
+            "V",
+            &["[Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[0, 1],
+    );
+    asm.const_(1, 1);
+    asm.const_(2, 48);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerGravity",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerHeight",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 8],
+    );
+    asm.const_(1, 2);
+    asm.const_(2, 80);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerGravity",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerHeight",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 8],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[12, 0],
+    );
+    asm.ret(0, "void");
+}
+
+/// Mac scope rail. `v12` is the view, `v13` the face, `v14` the left light, `v15` the right shade.
+/// The light stays on the left. The shade stays on the right.
+fn emit_groove(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 12, "groove_view");
+    asm.ret(0, "void");
+    asm.label("groove_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[12],
+    );
+    asm.move_result(11, true);
+    asm.const_(0, 1);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(8, false);
+    asm.const_(0, 3);
+    asm.new_array(1, 0, "[Landroid/graphics/drawable/Drawable;");
+    emit_solid_layer(asm, 2, 1, 3, 13, 0);
+    emit_solid_layer(asm, 2, 1, 3, 14, 1);
+    emit_solid_layer(asm, 2, 1, 3, 15, 2);
+    asm.new_instance(0, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "<init>",
+            "V",
+            &["[Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[0, 1],
+    );
+    asm.const_(1, 1);
+    asm.const_(2, 3);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerGravity",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerWidth",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 8],
+    );
+    asm.const_(1, 2);
+    asm.const_(2, 5);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerGravity",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerWidth",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 8],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[12, 0],
+    );
+    asm.ret(0, "void");
+}
+
+/// Mac button. `v12` is the view, `v13` the top colour, `v14` the bottom colour, `v15` the ink.
+/// The fill runs from top to bottom, the border is 1dp, and a white line sits inside the top.
+fn emit_stud(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 12, "stud_view");
+    asm.ret(0, "void");
+    asm.label("stud_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[12],
+    );
+    asm.move_result(11, true);
+    asm.const_(0, 1);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(8, false);
+    asm.const_(0, 5);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(9, false);
+    asm.const_(0, 2);
+    asm.new_array(1, 0, "[I");
+    asm.const_(0, 0);
+    asm.aput(13, 1, 0);
+    asm.const_(0, 1);
+    asm.aput(14, 1, 0);
+    asm.new_instance(2, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "<init>",
+            "V",
+            &[],
+        ),
+        &[2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColors",
+            "V",
+            &["[I"],
+        ),
+        &[2, 1],
+    );
+    asm.unop(0x82, 0, 9, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setCornerRadius",
+            "V",
+            &["F"],
+        ),
+        &[2, 0],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setStroke",
+            "V",
+            &["I", "I"],
+        ),
+        &[2, 8, 15],
+    );
+    asm.const_(4, 0xFFFF_FFFFu32 as i32 as i64);
+    asm.new_instance(3, "Landroid/graphics/drawable/ColorDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/ColorDrawable;",
+            "<init>",
+            "V",
+            &["I"],
+        ),
+        &[3, 4],
+    );
+    asm.const_(0, 2);
+    asm.new_array(1, 0, "[Landroid/graphics/drawable/Drawable;");
+    asm.const_(0, 0);
+    asm.aput_object(2, 1, 0);
+    asm.const_(0, 1);
+    asm.aput_object(3, 1, 0);
+    asm.new_instance(0, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "<init>",
+            "V",
+            &["[Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[0, 1],
+    );
+    asm.const_(1, 1);
+    asm.const_(2, 48);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerGravity",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerHeight",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 8],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetTop",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 8],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetLeft",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 9],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetRight",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 9],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[12, 0],
+    );
+    asm.ret(0, "void");
+}
+
+/// Plaque button. `v12` is the view, `v13` the fill, `v14` the border, `v15` the cap.
+/// The corner is 2dp. The border is 1dp. A 2dp brass bar sits inside the bottom.
+/// A non-zero cap is a 2dp band inside the top, the pressed inset.
+/// `v14` view, `v15` ink. Digit runs take the ink. The words stay the view colour.
+fn emit_ink_digits(asm: &mut Asm) {
+    asm.if_zero("nez", 14, "digits_view");
+    asm.ret(0, "void");
+    asm.label("digits_view");
+    asm.check_cast(14, "Landroid/widget/TextView;");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "getText",
+            "Ljava/lang/CharSequence;",
+            &[],
+        ),
+        &[14],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("eqz", 0, "digits_empty");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "toString", "Ljava/lang/String;", &[]),
+        &[0],
+    );
+    asm.move_result(0, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[0],
+    );
+    asm.move_result(2, false);
+    asm.if_zero("eqz", 2, "digits_none");
+    asm.new_instance(1, "Landroid/text/SpannableString;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/text/SpannableString;",
+            "<init>",
+            "V",
+            &["Ljava/lang/CharSequence;"],
+        ),
+        &[1, 0],
+    );
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.const_(5, -1);
+    asm.const_(6, 0);
+    asm.const_(7, 0);
+    asm.const_(8, 33);
+    asm.label("digits_loop");
+    asm.if_cmp("ge", 3, 2, "digits_done");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "charAt", "C", &["I"]),
+        &[0, 3],
+    );
+    asm.move_result(4, false);
+    asm.const_(6, 48);
+    asm.if_cmp("lt", 4, 6, "digits_word");
+    asm.const_(6, 57);
+    asm.if_cmp("gt", 4, 6, "digits_word");
+    asm.const_(6, 0);
+    asm.if_cmp("ge", 5, 6, "digits_step");
+    asm.move_(5, 3, false);
+    asm.goto("digits_step");
+    asm.label("digits_word");
+    asm.const_(6, 0);
+    asm.if_cmp("lt", 5, 6, "digits_step");
+    asm.new_instance(7, "Landroid/text/style/ForegroundColorSpan;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/text/style/ForegroundColorSpan;",
+            "<init>",
+            "V",
+            &["I"],
+        ),
+        &[7, 15],
+    );
+    asm.invoke(
+        "interface",
+        method(
+            "Landroid/text/Spannable;",
+            "setSpan",
+            "V",
+            &["Ljava/lang/Object;", "I", "I", "I"],
+        ),
+        &[1, 7, 5, 3, 8],
+    );
+    asm.const_(7, 0);
+    asm.const_(5, -1);
+    asm.label("digits_step");
+    asm.const_(6, 1);
+    asm.binop(0x90, 3, 3, 6, "add-int");
+    asm.goto("digits_loop");
+    asm.label("digits_done");
+    asm.const_(6, 0);
+    asm.if_cmp("lt", 5, 6, "digits_paint");
+    asm.new_instance(7, "Landroid/text/style/ForegroundColorSpan;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/text/style/ForegroundColorSpan;",
+            "<init>",
+            "V",
+            &["I"],
+        ),
+        &[7, 15],
+    );
+    asm.invoke(
+        "interface",
+        method(
+            "Landroid/text/Spannable;",
+            "setSpan",
+            "V",
+            &["Ljava/lang/Object;", "I", "I", "I"],
+        ),
+        &[1, 7, 5, 2, 8],
+    );
+    asm.const_(7, 0);
+    asm.label("digits_paint");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setText",
+            "V",
+            &["Ljava/lang/CharSequence;"],
+        ),
+        &[14, 1],
+    );
+    asm.ret(0, "void");
+    asm.label("digits_empty");
+    asm.ret(0, "void");
+    asm.label("digits_none");
+    asm.ret(0, "void");
+}
+
+/// `v12` view, `v13` fill, `v14` ink, `v15` corner in dp. A 1dp ring at 6% ink, and 2dp of the 4% shade under the face.
+fn emit_well(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 12, "well_view");
+    asm.ret(0, "void");
+    asm.label("well_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[12],
+    );
+    asm.move_result(11, true);
+    asm.const_(0, 1);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(8, false);
+    asm.const_(0, 2);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(9, false);
+    asm.move_(0, 15, false);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(7, false);
+    asm.const_(0, 0x00FF_FFFF);
+    asm.binop(0x95, 4, 14, 0, "and-int");
+    asm.const_(0, 0x0F00_0000);
+    asm.binop(0x96, 4, 4, 0, "or-int");
+    asm.const_(0, 0x00FF_FFFF);
+    asm.binop(0x95, 5, 14, 0, "and-int");
+    asm.const_(0, 0x0A00_0000);
+    asm.binop(0x96, 5, 5, 0, "or-int");
+    asm.new_instance(2, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method("Landroid/graphics/drawable/GradientDrawable;", "<init>", "V", &[]),
+        &[2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[2, 13],
+    );
+    asm.unop(0x82, 6, 7, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setCornerRadius",
+            "V",
+            &["F"],
+        ),
+        &[2, 6],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setStroke",
+            "V",
+            &["I", "I"],
+        ),
+        &[2, 8, 4],
+    );
+    asm.new_instance(3, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method("Landroid/graphics/drawable/GradientDrawable;", "<init>", "V", &[]),
+        &[3],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[3, 5],
+    );
+    asm.unop(0x82, 6, 7, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setCornerRadius",
+            "V",
+            &["F"],
+        ),
+        &[3, 6],
+    );
+    asm.const_(0, 2);
+    asm.new_array(1, 0, "[Landroid/graphics/drawable/Drawable;");
+    asm.const_(0, 0);
+    asm.aput_object(3, 1, 0);
+    asm.const_(0, 1);
+    asm.aput_object(2, 1, 0);
+    asm.new_instance(0, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "<init>",
+            "V",
+            &["[Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[0, 1],
+    );
+    asm.const_(6, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetTop",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 6, 9],
+    );
+    asm.const_(6, 1);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetBottom",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 6, 9],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[12, 0],
+    );
+    asm.const_(0, 12);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(6, false);
+    asm.const_(4, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[12, 6, 4, 6, 4],
+    );
+    asm.ret(0, "void");
+}
+
+/// `v13` is the view, `v14` the fill, and `v15` the corner in dp.
+/// A flat colour. The ring and the shade belong to Well.
+fn emit_fill(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 13, "fill_view");
+    asm.ret(0, "void");
+    asm.label("fill_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[13],
+    );
+    asm.move_result(11, true);
+    asm.move_(0, 15, false);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(7, false);
+    asm.new_instance(2, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method("Landroid/graphics/drawable/GradientDrawable;", "<init>", "V", &[]),
+        &[2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[2, 14],
+    );
+    asm.unop(0x82, 6, 7, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setCornerRadius",
+            "V",
+            &["F"],
+        ),
+        &[2, 6],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[13, 2],
+    );
+    asm.ret(0, "void");
+}
+
+/// `v12` is the view, `v13` the fill, `v14` the stroke, and `v15` the corner in dp.
+/// A flat colour with a 1dp stroke. No shade.
+fn emit_stroke(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 12, "stroke_view");
+    asm.ret(0, "void");
+    asm.label("stroke_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[12],
+    );
+    asm.move_result(11, true);
+    asm.const_(0, 1);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(8, false);
+    asm.move_(0, 15, false);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(7, false);
+    asm.new_instance(2, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method("Landroid/graphics/drawable/GradientDrawable;", "<init>", "V", &[]),
+        &[2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[2, 13],
+    );
+    asm.unop(0x82, 6, 7, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setCornerRadius",
+            "V",
+            &["F"],
+        ),
+        &[2, 6],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setStroke",
+            "V",
+            &["I", "I"],
+        ),
+        &[2, 8, 14],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[12, 2],
+    );
+    asm.ret(0, "void");
+}
+
+/// `v13` is the view, `v14` the ink, and `v15` the elevation in dp.
+/// The spot shadow is that ink at 6 percent. The ambient halo stays clear.
+fn emit_soft(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 13, "soft_view");
+    asm.ret(0, "void");
+    asm.label("soft_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[13],
+    );
+    asm.move_result(11, true);
+    asm.move_(0, 15, false);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(7, false);
+    asm.unop(0x82, 6, 7, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setElevation", "V", &["F"]),
+        &[13, 6],
+    );
+    asm.sget_object(
+        0,
+        field(
+            "Landroid/view/ViewOutlineProvider;",
+            "BACKGROUND",
+            "Landroid/view/ViewOutlineProvider;",
+        ),
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setOutlineProvider",
+            "V",
+            &["Landroid/view/ViewOutlineProvider;"],
+        ),
+        &[13, 0],
+    );
+    asm.const_(0, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setClipToOutline", "V", &["Z"]),
+        &[13, 0],
+    );
+    asm.sget(0, field("Landroid/os/Build$VERSION;", "SDK_INT", "I"));
+    asm.const_(1, 28);
+    asm.if_cmp("lt", 0, 1, "soft_done");
+    asm.const_(2, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setOutlineAmbientShadowColor", "V", &["I"]),
+        &[13, 2],
+    );
+    asm.const_(1, 0x00FF_FFFF);
+    asm.binop(0x95, 3, 14, 1, "and-int");
+    asm.const_(1, 0x8000_0000);
+    asm.binop(0x96, 3, 3, 1, "or-int");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setOutlineSpotShadowColor", "V", &["I"]),
+        &[13, 3],
+    );
+    asm.label("soft_done");
+    asm.ret(0, "void");
+}
+
+/// `v13` is the view, `v14` the colour, and `v15` the opacity in percent.
+/// The modal scrim is the ink at 40 percent.
+fn emit_veil(asm: &mut Asm) {
+    asm.if_zero("nez", 13, "veil_view");
+    asm.ret(0, "void");
+    asm.label("veil_view");
+    asm.const_(0, 255);
+    asm.binop(0x92, 0, 15, 0, "mul-int");
+    asm.const_(1, 100);
+    asm.binop(0x93, 0, 0, 1, "div-int");
+    asm.const_(1, 24);
+    asm.binop(0x98, 0, 0, 1, "shl-int");
+    asm.const_(1, 0x00FF_FFFF);
+    asm.binop(0x95, 2, 14, 1, "and-int");
+    asm.binop(0x96, 2, 2, 0, "or-int");
+    asm.new_instance(3, "Landroid/graphics/drawable/ColorDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/ColorDrawable;",
+            "<init>",
+            "V",
+            &["I"],
+        ),
+        &[3, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[13, 3],
+    );
+    asm.ret(0, "void");
+}
+
+/// `v11` view, `v12` left dp, `v13` top dp, `v14` right dp, `v15` bottom dp.
+fn emit_pad(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 11, "pad_view");
+    asm.ret(0, "void");
+    asm.label("pad_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[11],
+    );
+    asm.move_result(10, true);
+    asm.move_(0, 12, false);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[10, 0],
+    );
+    asm.move_result(6, false);
+    asm.move_(0, 13, false);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[10, 0],
+    );
+    asm.move_result(7, false);
+    asm.move_(0, 14, false);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[10, 0],
+    );
+    asm.move_result(8, false);
+    asm.move_(0, 15, false);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[10, 0],
+    );
+    asm.move_result(9, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[11, 6, 7, 8, 9],
+    );
+    asm.ret(0, "void");
+}
+
+/// `v7` view. Drops the background and the button minimum so the glyph is the control.
+/// `v0` stays the null drawable. `v1` stays the integer zero.
+fn emit_bare(asm: &mut Asm) {
+    asm.if_zero("nez", 7, "bare_view");
+    asm.ret(0, "void");
+    asm.label("bare_view");
+    asm.const_(0, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[7, 0],
+    );
+    asm.const_(1, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setMinimumWidth", "V", &["I"]),
+        &[7, 1],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setMinimumHeight", "V", &["I"]),
+        &[7, 1],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[7, 1, 1, 1, 1],
+    );
+    asm.ret(0, "void");
+}
+
+fn emit_brass(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 12, "brass_view");
+    asm.ret(0, "void");
+    asm.label("brass_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[12],
+    );
+    asm.move_result(11, true);
+    asm.const_(0, 1);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(8, false);
+    asm.const_(0, 2);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(9, false);
+    asm.new_instance(2, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method("Landroid/graphics/drawable/GradientDrawable;", "<init>", "V", &[]),
+        &[2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[2, 13],
+    );
+    asm.unop(0x82, 0, 9, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setCornerRadius",
+            "V",
+            &["F"],
+        ),
+        &[2, 0],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setStroke",
+            "V",
+            &["I", "I"],
+        ),
+        &[2, 8, 14],
+    );
+    asm.const_(4, 0xFFC6_A15Bu32 as i32 as i64);
+    asm.new_instance(3, "Landroid/graphics/drawable/ColorDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/ColorDrawable;",
+            "<init>",
+            "V",
+            &["I"],
+        ),
+        &[3, 4],
+    );
+    asm.const_(0, 2);
+    asm.new_array(1, 0, "[Landroid/graphics/drawable/Drawable;");
+    asm.const_(0, 0);
+    asm.aput_object(2, 1, 0);
+    asm.const_(0, 1);
+    asm.aput_object(3, 1, 0);
+    asm.new_instance(0, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "<init>",
+            "V",
+            &["[Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[0, 1],
+    );
+    asm.const_(1, 1);
+    asm.const_(2, 80);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerGravity",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerHeight",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 9],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetBottom",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 8],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetLeft",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 9],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetRight",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 9],
+    );
+    asm.if_zero("eqz", 15, "brass_face");
+    asm.new_instance(3, "Landroid/graphics/drawable/ColorDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/ColorDrawable;",
+            "<init>",
+            "V",
+            &["I"],
+        ),
+        &[3, 15],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "addLayer",
+            "I",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[0, 3],
+    );
+    asm.move_result(1, false);
+    asm.const_(2, 48);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerGravity",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerHeight",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 9],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetTop",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 8],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetLeft",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 9],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetRight",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 9],
+    );
+    asm.label("brass_face");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[12, 0],
+    );
+    asm.ret(0, "void");
+}
+
+/// The face already includes this 4dp drop. `View.setTag` wants a key at `0x7f`.
+const TAG_DROP: i64 = 0x7f01_000a;
+
+/// `v14` is the view and `v15` is the mode. Call this after Place or Widen.
+/// Mode 0 hangs 4dp below a bottom-anchored face and 4dp to its right.
+/// Mode 1 hangs 4dp below and to the right of a top-left face whose width was just set.
+/// The black sits outside the face: the right strip starts 4dp down, the bottom strip 4dp in.
+fn emit_drop(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 14, "drop_view");
+    asm.ret(0, "void");
+    asm.label("drop_view");
+    asm.const_(5, 0);
+    asm.const_(6, 0);
+    asm.const_(7, 0);
+    asm.const_(8, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[14],
+    );
+    asm.move_result(11, true);
+    asm.const_(0, 4);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(1, false);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getLayoutParams",
+            "Landroid/view/ViewGroup$LayoutParams;",
+            &[],
+        ),
+        &[14],
+    );
+    asm.move_result(2, true);
+    asm.if_zero("nez", 2, "drop_box");
+    asm.ret(0, "void");
+    asm.label("drop_box");
+    asm.check_cast(2, "Landroid/widget/FrameLayout$LayoutParams;");
+    asm.const_(3, TAG_DROP);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getTag", "Ljava/lang/Object;", &["I"]),
+        &[14, 3],
+    );
+    asm.move_result(4, true);
+    asm.if_zero("nez", 4, "drop_have");
+    asm.iget(5, 2, field("Landroid/view/ViewGroup$LayoutParams;", "height", "I"));
+    asm.binop(0x90, 5, 5, 1, "add-int");
+    asm.iput(5, 2, field("Landroid/view/ViewGroup$LayoutParams;", "height", "I"));
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingLeft", "I", &[]),
+        &[14],
+    );
+    asm.move_result(5, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingTop", "I", &[]),
+        &[14],
+    );
+    asm.move_result(6, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingRight", "I", &[]),
+        &[14],
+    );
+    asm.move_result(7, false);
+    asm.binop(0x90, 7, 7, 1, "add-int");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingBottom", "I", &[]),
+        &[14],
+    );
+    asm.move_result(8, false);
+    asm.binop(0x90, 8, 8, 1, "add-int");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[14, 5, 6, 7, 8],
+    );
+    asm.const_(0, 1);
+    asm.invoke(
+        "static",
+        method("Ljava/lang/Integer;", "valueOf", "Ljava/lang/Integer;", &["I"]),
+        &[0],
+    );
+    asm.move_result(4, true);
+    asm.const_(3, TAG_DROP);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setTag",
+            "V",
+            &["I", "Ljava/lang/Object;"],
+        ),
+        &[14, 3, 4],
+    );
+    asm.const_(0, 1);
+    asm.if_cmp("eq", 15, 0, "drop_have");
+    asm.iget(5, 2, field("Landroid/view/ViewGroup$LayoutParams;", "width", "I"));
+    asm.binop(0x90, 5, 5, 1, "add-int");
+    asm.iput(5, 2, field("Landroid/view/ViewGroup$LayoutParams;", "width", "I"));
+    asm.goto("drop_margin");
+    asm.label("drop_have");
+    asm.const_(0, 1);
+    asm.if_cmp("ne", 15, 0, "drop_margin");
+    asm.iget(5, 2, field("Landroid/view/ViewGroup$LayoutParams;", "width", "I"));
+    asm.binop(0x90, 5, 5, 1, "add-int");
+    asm.iput(5, 2, field("Landroid/view/ViewGroup$LayoutParams;", "width", "I"));
+    asm.goto("drop_face");
+    asm.label("drop_margin");
+    asm.iget(
+        5,
+        2,
+        field("Landroid/widget/FrameLayout$LayoutParams;", "gravity", "I"),
+    );
+    asm.const_(0, 80);
+    asm.if_cmp("ne", 5, 0, "drop_face");
+    asm.iget(
+        5,
+        2,
+        field(
+            "Landroid/view/ViewGroup$MarginLayoutParams;",
+            "bottomMargin",
+            "I",
+        ),
+    );
+    asm.binop(0x91, 5, 5, 1, "sub-int");
+    asm.iput(
+        5,
+        2,
+        field(
+            "Landroid/view/ViewGroup$MarginLayoutParams;",
+            "bottomMargin",
+            "I",
+        ),
+    );
+    asm.label("drop_face");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getBackground",
+            "Landroid/graphics/drawable/Drawable;",
+            &[],
+        ),
+        &[14],
+    );
+    asm.move_result(7, true);
+    asm.if_zero("nez", 7, "drop_wrap");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setLayoutParams",
+            "V",
+            &["Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[14, 2],
+    );
+    asm.ret(0, "void");
+    asm.label("drop_wrap");
+    asm.const_(10, 0xFF00_0000u32 as i32 as i64);
+    asm.const_(0, 3);
+    asm.new_array(8, 0, "[Landroid/graphics/drawable/Drawable;");
+    emit_solid_layer(asm, 6, 8, 0, 10, 0);
+    emit_solid_layer(asm, 6, 8, 0, 10, 1);
+    asm.const_(0, 2);
+    asm.aput_object(7, 8, 0);
+    asm.new_instance(9, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "<init>",
+            "V",
+            &["[Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[9, 8],
+    );
+    // Right strip. RIGHT|TOP is 53. It starts one drop down, so the top corner stays clear.
+    asm.const_(0, 0);
+    asm.const_(3, 53);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerGravity",
+            "V",
+            &["I", "I"],
+        ),
+        &[9, 0, 3],
+    );
+    asm.const_(0, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerWidth",
+            "V",
+            &["I", "I"],
+        ),
+        &[9, 0, 1],
+    );
+    asm.const_(0, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetTop",
+            "V",
+            &["I", "I"],
+        ),
+        &[9, 0, 1],
+    );
+    // Bottom strip. BOTTOM|LEFT is 83. It starts one drop in from the left.
+    asm.const_(0, 1);
+    asm.const_(3, 83);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerGravity",
+            "V",
+            &["I", "I"],
+        ),
+        &[9, 0, 3],
+    );
+    asm.const_(0, 1);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerHeight",
+            "V",
+            &["I", "I"],
+        ),
+        &[9, 0, 1],
+    );
+    asm.const_(0, 1);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetLeft",
+            "V",
+            &["I", "I"],
+        ),
+        &[9, 0, 1],
+    );
+    asm.const_(0, 2);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetRight",
+            "V",
+            &["I", "I"],
+        ),
+        &[9, 0, 1],
+    );
+    asm.const_(0, 2);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetBottom",
+            "V",
+            &["I", "I"],
+        ),
+        &[9, 0, 1],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[14, 9],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setLayoutParams",
+            "V",
+            &["Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[14, 2],
+    );
+    asm.ret(0, "void");
+}
+
+/// `v15` is the view. A tagged face loses the 4dp that Drop added. Margins stay.
+fn emit_shed(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 15, "shed_view");
+    asm.ret(0, "void");
+    asm.label("shed_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getLayoutParams",
+            "Landroid/view/ViewGroup$LayoutParams;",
+            &[],
+        ),
+        &[15],
+    );
+    asm.move_result(2, true);
+    asm.if_zero("nez", 2, "shed_box");
+    asm.ret(0, "void");
+    asm.label("shed_box");
+    asm.check_cast(2, "Landroid/widget/FrameLayout$LayoutParams;");
+    asm.const_(3, TAG_DROP);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getTag", "Ljava/lang/Object;", &["I"]),
+        &[15, 3],
+    );
+    asm.move_result(4, true);
+    asm.if_zero("nez", 4, "shed_size");
+    asm.ret(0, "void");
+    asm.label("shed_size");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[15],
+    );
+    asm.move_result(11, true);
+    asm.const_(0, 4);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(1, false);
+    asm.iget(5, 2, field("Landroid/view/ViewGroup$LayoutParams;", "width", "I"));
+    asm.binop(0x91, 5, 5, 1, "sub-int");
+    asm.iput(5, 2, field("Landroid/view/ViewGroup$LayoutParams;", "width", "I"));
+    asm.iget(5, 2, field("Landroid/view/ViewGroup$LayoutParams;", "height", "I"));
+    asm.binop(0x91, 5, 5, 1, "sub-int");
+    asm.iput(5, 2, field("Landroid/view/ViewGroup$LayoutParams;", "height", "I"));
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingLeft", "I", &[]),
+        &[15],
+    );
+    asm.move_result(5, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingTop", "I", &[]),
+        &[15],
+    );
+    asm.move_result(6, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingRight", "I", &[]),
+        &[15],
+    );
+    asm.move_result(7, false);
+    asm.binop(0x91, 7, 7, 1, "sub-int");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingBottom", "I", &[]),
+        &[15],
+    );
+    asm.move_result(8, false);
+    asm.binop(0x91, 8, 8, 1, "sub-int");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[15, 5, 6, 7, 8],
+    );
+    asm.const_(3, TAG_DROP);
+    asm.const_(4, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setTag",
+            "V",
+            &["I", "Ljava/lang/Object;"],
+        ),
+        &[15, 3, 4],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setLayoutParams",
+            "V",
+            &["Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[15, 2],
+    );
+    asm.ret(0, "void");
+}
+
+/// Pressed dungeon button. `v15` is the view.
+/// Gold, a 3dp light band on the top and left, a 3dp dark band on the bottom and right.
+/// The bands are the mixed colours, so a corner is one coat. The two mixed corners are dark over light.
+fn emit_recess(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 15, "press_view");
+    asm.ret(0, "void");
+    asm.label("press_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[15],
+    );
+    asm.move_result(0, true);
+    asm.const_(1, 3);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[0, 1],
+    );
+    asm.move_result(1, false);
+    asm.const_(4, 0xFFE8_C547u32 as i32 as i64);
+    // White 28% over the gold, then black 45% over the gold, then black 45% over that light.
+    asm.const_(5, 0xFFEED57Au32 as i32 as i64);
+    asm.const_(6, 0xFF7F6C27u32 as i32 as i64);
+    asm.const_(8, 0xFF837543u32 as i32 as i64);
+    asm.const_(7, 7);
+    asm.new_array(2, 7, "[Landroid/graphics/drawable/Drawable;");
+    emit_solid_layer(asm, 3, 2, 7, 4, 0);
+    emit_solid_layer(asm, 3, 2, 7, 5, 1);
+    emit_solid_layer(asm, 3, 2, 7, 5, 2);
+    emit_solid_layer(asm, 3, 2, 7, 6, 3);
+    emit_solid_layer(asm, 3, 2, 7, 6, 4);
+    emit_solid_layer(asm, 3, 2, 7, 8, 5);
+    emit_solid_layer(asm, 3, 2, 7, 8, 6);
+    asm.new_instance(0, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "<init>",
+            "V",
+            &["[Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[0, 2],
+    );
+    // Top, left, bottom, right, then the top-right and bottom-left corners.
+    let bars: [(i64, i64, bool, bool); 6] = [
+        (1, 48, true, false),
+        (2, 3, false, true),
+        (3, 80, true, false),
+        (4, 5, false, true),
+        (5, 53, true, true),
+        (6, 83, true, true),
+    ];
+    for (index, gravity, height, width) in bars {
+        asm.const_(7, index);
+        asm.const_(3, gravity);
+        asm.invoke(
+            "virtual",
+            method(
+                "Landroid/graphics/drawable/LayerDrawable;",
+                "setLayerGravity",
+                "V",
+                &["I", "I"],
+            ),
+            &[0, 7, 3],
+        );
+        if height {
+            asm.const_(7, index);
+            asm.invoke(
+                "virtual",
+                method(
+                    "Landroid/graphics/drawable/LayerDrawable;",
+                    "setLayerHeight",
+                    "V",
+                    &["I", "I"],
+                ),
+                &[0, 7, 1],
+            );
+        }
+        if width {
+            asm.const_(7, index);
+            asm.invoke(
+                "virtual",
+                method(
+                    "Landroid/graphics/drawable/LayerDrawable;",
+                    "setLayerWidth",
+                    "V",
+                    &["I", "I"],
+                ),
+                &[0, 7, 1],
+            );
+        }
+    }
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[15, 0],
+    );
+    asm.ret(0, "void");
+}
+
+/// Offside frame. `v12` is the view, `v13` the face, `v14` the ink, `v15` the veil.
+/// One dp of ink, three dp of the face, then one dp of the veil.
+/// Dungeon window. `v14` is the view and `v15` is the fill.
+/// Outside in: 3dp gold, 3dp `#1A1208`, 2dp gold, then the fill.
+fn emit_vault(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 14, "vault_view");
+    asm.ret(0, "void");
+    asm.label("vault_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[14],
+    );
+    asm.move_result(11, true);
+    asm.const_(0, 3);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(8, false);
+    asm.const_(0, 6);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(9, false);
+    asm.const_(0, 8);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(10, false);
+    asm.const_(0, 4);
+    asm.new_array(1, 0, "[Landroid/graphics/drawable/Drawable;");
+    asm.const_(4, 0xFFE8_C547u32 as i32 as i64);
+    emit_solid_layer(asm, 2, 1, 3, 4, 0);
+    asm.const_(4, 0xFF1A_1208u32 as i32 as i64);
+    emit_solid_layer(asm, 2, 1, 3, 4, 1);
+    asm.const_(4, 0xFFE8_C547u32 as i32 as i64);
+    emit_solid_layer(asm, 2, 1, 3, 4, 2);
+    emit_solid_layer(asm, 2, 1, 3, 15, 3);
+    asm.new_instance(0, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "<init>",
+            "V",
+            &["[Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[0, 1],
+    );
+    for (layer, inset) in [(1i64, 8u16), (2, 9), (3, 10)] {
+        asm.const_(1, layer);
+        for name in [
+            "setLayerInsetLeft",
+            "setLayerInsetTop",
+            "setLayerInsetRight",
+            "setLayerInsetBottom",
+        ] {
+            asm.invoke(
+                "virtual",
+                method(
+                    "Landroid/graphics/drawable/LayerDrawable;",
+                    name,
+                    "V",
+                    &["I", "I"],
+                ),
+                &[0, 1, inset],
+            );
+        }
+    }
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[14, 0],
+    );
+    asm.ret(0, "void");
+}
+
+fn emit_inlay(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 12, "inlay_view");
+    asm.ret(0, "void");
+    asm.label("inlay_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[12],
+    );
+    asm.move_result(11, true);
+    asm.const_(0, 1);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(8, false);
+    asm.const_(0, 4);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(9, false);
+    asm.const_(0, 3);
+    asm.new_array(1, 0, "[Landroid/graphics/drawable/Drawable;");
+    emit_solid_layer(asm, 2, 1, 3, 14, 0);
+    emit_solid_layer(asm, 2, 1, 3, 13, 1);
+    asm.new_instance(2, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "<init>",
+            "V",
+            &[],
+        ),
+        &[2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[2, 13],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setStroke",
+            "V",
+            &["I", "I"],
+        ),
+        &[2, 8, 15],
+    );
+    asm.const_(3, 2);
+    asm.aput_object(2, 1, 3);
+    asm.new_instance(0, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "<init>",
+            "V",
+            &["[Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[0, 1],
+    );
+    asm.const_(1, 1);
+    for name in [
+        "setLayerInsetLeft",
+        "setLayerInsetTop",
+        "setLayerInsetRight",
+        "setLayerInsetBottom",
+    ] {
+        asm.invoke(
+            "virtual",
+            method(
+                "Landroid/graphics/drawable/LayerDrawable;",
+                name,
+                "V",
+                &["I", "I"],
+            ),
+            &[0, 1, 8],
+        );
+    }
+    asm.const_(1, 2);
+    for name in [
+        "setLayerInsetLeft",
+        "setLayerInsetTop",
+        "setLayerInsetRight",
+        "setLayerInsetBottom",
+    ] {
+        asm.invoke(
+            "virtual",
+            method(
+                "Landroid/graphics/drawable/LayerDrawable;",
+                name,
+                "V",
+                &["I", "I"],
+            ),
+            &[0, 1, 9],
+        );
+    }
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[12, 0],
+    );
+    asm.ret(0, "void");
+}
+
+/// Offside plaque. `v12` is the view, `v13` the top, `v14` the bottom, `v15` the ink.
+/// A second brass line sits 3dp inside the border. Each corner has a 7dp brass tick.
+/// The label is set in capitals.
+fn emit_crest(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 12, "crest_view");
+    asm.ret(0, "void");
+    asm.label("crest_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[12],
+    );
+    asm.move_result(11, true);
+    asm.const_(0, 1);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(8, false);
+    asm.const_(0, 3);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(9, false);
+    asm.const_(0, 7);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(10, false);
+    asm.const_(0, 2);
+    asm.new_array(1, 0, "[I");
+    asm.const_(0, 0);
+    asm.aput(13, 1, 0);
+    asm.const_(0, 1);
+    asm.aput(14, 1, 0);
+    asm.new_instance(2, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "<init>",
+            "V",
+            &[],
+        ),
+        &[2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColors",
+            "V",
+            &["[I"],
+        ),
+        &[2, 1],
+    );
+    asm.const_(0, 0);
+    asm.unop(0x82, 0, 0, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setCornerRadius",
+            "V",
+            &["F"],
+        ),
+        &[2, 0],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setStroke",
+            "V",
+            &["I", "I"],
+        ),
+        &[2, 8, 15],
+    );
+    asm.new_instance(3, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "<init>",
+            "V",
+            &[],
+        ),
+        &[3],
+    );
+    asm.const_(4, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[3, 4],
+    );
+    asm.const_(4, 0x808D_7040u32 as i32 as i64);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setStroke",
+            "V",
+            &["I", "I"],
+        ),
+        &[3, 8, 4],
+    );
+    asm.const_(0, 10);
+    asm.new_array(1, 0, "[Landroid/graphics/drawable/Drawable;");
+    asm.const_(0, 0);
+    asm.aput_object(2, 1, 0);
+    asm.const_(0, 1);
+    asm.aput_object(3, 1, 0);
+    for index in 2..10 {
+        asm.new_instance(2, "Landroid/graphics/drawable/ColorDrawable;");
+        asm.invoke(
+            "direct",
+            method(
+                "Landroid/graphics/drawable/ColorDrawable;",
+                "<init>",
+                "V",
+                &["I"],
+            ),
+            &[2, 15],
+        );
+        asm.const_(0, index);
+        asm.aput_object(2, 1, 0);
+    }
+    asm.new_instance(0, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "<init>",
+            "V",
+            &["[Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[0, 1],
+    );
+    asm.const_(1, 1);
+    for name in [
+        "setLayerInsetLeft",
+        "setLayerInsetTop",
+        "setLayerInsetRight",
+        "setLayerInsetBottom",
+    ] {
+        asm.invoke(
+            "virtual",
+            method(
+                "Landroid/graphics/drawable/LayerDrawable;",
+                name,
+                "V",
+                &["I", "I"],
+            ),
+            &[0, 1, 9],
+        );
+    }
+    // Eight corner ticks. Gravity is left/right combined with top/bottom.
+    // A wide tick is 7dp by 1dp. A tall tick is 1dp by 7dp. Inset is 1dp.
+    let ticks: [(i64, i64, bool, &str, &str); 8] = [
+        (2, 51, true, "setLayerInsetLeft", "setLayerInsetTop"),
+        (3, 51, false, "setLayerInsetLeft", "setLayerInsetTop"),
+        (4, 53, true, "setLayerInsetRight", "setLayerInsetTop"),
+        (5, 53, false, "setLayerInsetRight", "setLayerInsetTop"),
+        (6, 83, true, "setLayerInsetLeft", "setLayerInsetBottom"),
+        (7, 83, false, "setLayerInsetLeft", "setLayerInsetBottom"),
+        (8, 85, true, "setLayerInsetRight", "setLayerInsetBottom"),
+        (9, 85, false, "setLayerInsetRight", "setLayerInsetBottom"),
+    ];
+    for (index, gravity, wide, across, down) in ticks {
+        asm.const_(1, index);
+        asm.const_(2, gravity);
+        asm.invoke(
+            "virtual",
+            method(
+                "Landroid/graphics/drawable/LayerDrawable;",
+                "setLayerGravity",
+                "V",
+                &["I", "I"],
+            ),
+            &[0, 1, 2],
+        );
+        let (width, height) = if wide { (10u16, 8u16) } else { (8, 10) };
+        asm.invoke(
+            "virtual",
+            method(
+                "Landroid/graphics/drawable/LayerDrawable;",
+                "setLayerWidth",
+                "V",
+                &["I", "I"],
+            ),
+            &[0, 1, width],
+        );
+        asm.invoke(
+            "virtual",
+            method(
+                "Landroid/graphics/drawable/LayerDrawable;",
+                "setLayerHeight",
+                "V",
+                &["I", "I"],
+            ),
+            &[0, 1, height],
+        );
+        for name in [across, down] {
+            asm.invoke(
+                "virtual",
+                method(
+                    "Landroid/graphics/drawable/LayerDrawable;",
+                    name,
+                    "V",
+                    &["I", "I"],
+                ),
+                &[0, 1, 8],
+            );
+        }
+    }
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[12, 0],
+    );
+    asm.check_cast(12, "Landroid/widget/TextView;");
+    asm.const_(1, 1);
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setAllCaps", "V", &["Z"]),
+        &[12, 1],
+    );
+    asm.ret(0, "void");
+}
+
+/// `v6` is the text view. Zero clears capitals. Any other value sets them.
+fn emit_caps(asm: &mut Asm) {
+    asm.if_zero("nez", 6, "caps_view");
+    asm.ret(0, "void");
+    asm.label("caps_view");
+    asm.check_cast(6, "Landroid/widget/TextView;");
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setAllCaps", "V", &["Z"]),
+        &[6, 7],
+    );
+    asm.ret(0, "void");
+}
+
+/// `v5` is the text, `v6` the numerator, `v7` the denominator.
+/// Spacing is that fraction of an em. A zero denominator leaves the text alone.
+fn emit_track(asm: &mut Asm) {
+    asm.if_zero("eqz", 5, "track_noview");
+    asm.if_zero("eqz", 7, "track_noden");
+    asm.unop(0x82, 0, 6, "int-to-float");
+    asm.unop(0x82, 1, 7, "int-to-float");
+    asm.binop(0xA9, 0, 0, 1, "div-float");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setLetterSpacing",
+            "V",
+            &["F"],
+        ),
+        &[5, 0],
+    );
+    asm.ret(0, "void");
+    asm.label("track_noden");
+    asm.ret(0, "void");
+    asm.label("track_noview");
+    asm.ret(0, "void");
+}
+
+/// Catalog header. `v12` is the view, `v13` the face, `v14` the ink, `v15` the shadow.
+/// The plate sits 12dp in from each side. A 2dp shadow shows at the right and the bottom.
+fn emit_slip(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 12, "slip_view");
+    asm.ret(0, "void");
+    asm.label("slip_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[12],
+    );
+    asm.move_result(11, true);
+    asm.const_(0, 1);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(8, false);
+    asm.const_(0, 2);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(9, false);
+    asm.const_(0, 12);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(10, false);
+    asm.binop(0x90, 4, 10, 9, "add-int");
+    asm.new_instance(0, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "<init>",
+            "V",
+            &[],
+        ),
+        &[0],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[0, 13],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setStroke",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 8, 14],
+    );
+    asm.new_instance(1, "Landroid/graphics/drawable/ColorDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/ColorDrawable;",
+            "<init>",
+            "V",
+            &["I"],
+        ),
+        &[1, 15],
+    );
+    asm.const_(2, 2);
+    asm.new_array(3, 2, "[Landroid/graphics/drawable/Drawable;");
+    asm.const_(2, 0);
+    asm.aput_object(1, 3, 2);
+    asm.const_(2, 1);
+    asm.aput_object(0, 3, 2);
+    asm.new_instance(5, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "<init>",
+            "V",
+            &["[Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[5, 3],
+    );
+    asm.const_(2, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetLeft",
+            "V",
+            &["I", "I"],
+        ),
+        &[5, 2, 4],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetTop",
+            "V",
+            &["I", "I"],
+        ),
+        &[5, 2, 9],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetRight",
+            "V",
+            &["I", "I"],
+        ),
+        &[5, 2, 10],
+    );
+    asm.const_(2, 1);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetLeft",
+            "V",
+            &["I", "I"],
+        ),
+        &[5, 2, 10],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetRight",
+            "V",
+            &["I", "I"],
+        ),
+        &[5, 2, 4],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetBottom",
+            "V",
+            &["I", "I"],
+        ),
+        &[5, 2, 9],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[12, 5],
+    );
+    asm.ret(0, "void");
+}
+
+/// `v14` is the year text. A non-zero flag draws the catalog chip. Zero clears it.
+fn emit_mark_year(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 14, "mark_view");
+    asm.ret(0, "void");
+    asm.label("mark_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getLayoutParams",
+            "Landroid/view/ViewGroup$LayoutParams;",
+            &[],
+        ),
+        &[14],
+    );
+    asm.move_result(13, true);
+    asm.if_zero("nez", 15, "mark_chip");
+    asm.if_zero("eqz", 13, "mark_clear");
+    asm.check_cast(13, "Landroid/widget/RelativeLayout$LayoutParams;");
+    asm.const_(0, -1);
+    asm.iput(
+        0,
+        13,
+        field("Landroid/view/ViewGroup$LayoutParams;", "width", "I"),
+    );
+    asm.const_(0, 0);
+    asm.const_(1, 0);
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/ViewGroup$MarginLayoutParams;",
+            "setMargins",
+            "V",
+            &["I", "I", "I", "I"],
+        ),
+        &[13, 0, 1, 2, 3],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setLayoutParams",
+            "V",
+            &["Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[14, 13],
+    );
+    asm.label("mark_clear");
+    asm.const_(0, 0);
+    asm.const_(1, 0);
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[14, 0, 1, 2, 3],
+    );
+    asm.const_(0, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[14, 0],
+    );
+    asm.ret(0, "void");
+    asm.label("mark_chip");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[14],
+    );
+    asm.move_result(12, true);
+    asm.const_(0, 1);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[12, 0],
+    );
+    asm.move_result(10, false);
+    asm.const_(0, 3);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[12, 0],
+    );
+    asm.move_result(11, false);
+    asm.const_(0, 11);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[12, 0],
+    );
+    asm.move_result(8, false);
+    asm.const_(0, 20);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[12, 0],
+    );
+    asm.move_result(9, false);
+    asm.const_(0, 0x441A_140C);
+    asm.new_instance(2, "Landroid/graphics/drawable/ColorDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/ColorDrawable;",
+            "<init>",
+            "V",
+            &["I"],
+        ),
+        &[2, 0],
+    );
+    asm.new_instance(3, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "<init>",
+            "V",
+            &[],
+        ),
+        &[3],
+    );
+    asm.const_(0, 0xFFEF_E4CFu32 as i32 as i64);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[3, 0],
+    );
+    asm.const_(0, 0xFF2A_2118u32 as i32 as i64);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setStroke",
+            "V",
+            &["I", "I"],
+        ),
+        &[3, 10, 0],
+    );
+    asm.const_(0, 2);
+    asm.new_array(4, 0, "[Landroid/graphics/drawable/Drawable;");
+    asm.const_(0, 0);
+    asm.aput_object(2, 4, 0);
+    asm.const_(0, 1);
+    asm.aput_object(3, 4, 0);
+    asm.new_instance(0, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "<init>",
+            "V",
+            &["[Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[0, 4],
+    );
+    asm.const_(1, 1);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetRight",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 11],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetBottom",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 1, 11],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[14, 0],
+    );
+    asm.const_(0, 2);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[12, 0],
+    );
+    asm.move_result(1, false);
+    asm.binop(0x90, 1, 1, 11, "add-int");
+    asm.binop(0x90, 2, 8, 11, "add-int");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[14, 8, 11, 2, 1],
+    );
+    asm.const_(0, 0xFF2A_2118u32 as i32 as i64);
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setTextColor", "V", &["I"]),
+        &[14, 0],
+    );
+    asm.if_zero("eqz", 13, "mark_set");
+    asm.check_cast(13, "Landroid/widget/RelativeLayout$LayoutParams;");
+    asm.const_(0, -2);
+    asm.iput(
+        0,
+        13,
+        field("Landroid/view/ViewGroup$LayoutParams;", "width", "I"),
+    );
+    asm.const_(0, 0);
+    asm.const_(1, 0);
+    asm.const_(2, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/ViewGroup$MarginLayoutParams;",
+            "setMargins",
+            "V",
+            &["I", "I", "I", "I"],
+        ),
+        &[13, 0, 9, 1, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setLayoutParams",
+            "V",
+            &["Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[14, 13],
+    );
+    asm.label("mark_set");
+    asm.ret(0, "void");
+}
+
+/// Turbo scope rail. `v4` is the view, `v5` the line width in dp, `v6` the line, `v7` the fill.
+fn emit_rim(asm: &mut Asm, rt: &str) {
+    asm.if_zero("eqz", 4, "rim_none");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[4],
+    );
+    asm.move_result(0, true);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[0, 5],
+    );
+    asm.move_result(1, false);
+    asm.new_instance(2, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "<init>",
+            "V",
+            &[],
+        ),
+        &[2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[2, 7],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setStroke",
+            "V",
+            &["I", "I"],
+        ),
+        &[2, 1, 6],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[4, 2],
+    );
+    asm.ret(0, "void");
+    asm.label("rim_none");
+    asm.ret(0, "void");
+}
+
+/// Turbo field. `v13` is the view, `v14` the line, `v15` the face.
+/// Turbo block caret. `v6` is the view and `v7` the colour. Zero clears it.
+/// `setTextCursorDrawable` exists from Android 10. The 8dp width is one
+/// character of the composer, which is what `caret-shape: block` draws.
+fn emit_caret(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 6, "caret_view");
+    asm.ret(0, "void");
+    asm.label("caret_view");
+    asm.sget(0, field("Landroid/os/Build$VERSION;", "SDK_INT", "I"));
+    asm.const_(1, 29);
+    asm.if_cmp("lt", 0, 1, "caret_skip");
+    asm.if_zero("eqz", 7, "caret_clear");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[6],
+    );
+    asm.move_result(2, true);
+    asm.const_(0, 8);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[2, 0],
+    );
+    asm.move_result(3, false);
+    asm.const_(0, 24);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[2, 0],
+    );
+    asm.move_result(4, false);
+    asm.new_instance(5, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "<init>",
+            "V",
+            &[],
+        ),
+        &[5],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[5, 7],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setSize",
+            "V",
+            &["I", "I"],
+        ),
+        &[5, 3, 4],
+    );
+    asm.goto("caret_set");
+    asm.label("caret_clear");
+    asm.const_(5, 0);
+    asm.label("caret_set");
+    asm.check_cast(6, "Landroid/widget/TextView;");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setTextCursorDrawable",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[6, 5],
+    );
+    asm.label("caret_skip");
+    asm.ret(0, "void");
+}
+
+/// A face fill, a double line, and a face rim, all square.
+fn emit_frame(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 13, "frame_view");
+    asm.ret(0, "void");
+    asm.label("frame_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[13],
+    );
+    asm.move_result(11, true);
+    asm.const_(0, 3);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(8, false);
+    asm.const_(0, 1);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(9, false);
+    asm.const_(0, 2);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(10, false);
+    asm.binop(0x90, 6, 8, 9, "add-int");
+    asm.binop(0x90, 7, 6, 10, "add-int");
+    asm.binop(0x90, 4, 7, 9, "add-int");
+    asm.binop(0x90, 5, 4, 9, "add-int");
+    asm.const_(0, 5);
+    asm.new_array(1, 0, "[Landroid/graphics/drawable/Drawable;");
+    let layers: [(i64, u16); 5] = [(0, 15), (1, 14), (2, 15), (3, 14), (4, 15)];
+    for (index, color) in layers {
+        asm.new_instance(2, "Landroid/graphics/drawable/GradientDrawable;");
+        asm.invoke(
+            "direct",
+            method(
+                "Landroid/graphics/drawable/GradientDrawable;",
+                "<init>",
+                "V",
+                &[],
+            ),
+            &[2],
+        );
+        asm.invoke(
+            "virtual",
+            method(
+                "Landroid/graphics/drawable/GradientDrawable;",
+                "setColor",
+                "V",
+                &["I"],
+            ),
+            &[2, color],
+        );
+        asm.const_(3, index);
+        asm.aput_object(2, 1, 3);
+    }
+    asm.new_instance(0, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "<init>",
+            "V",
+            &["[Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[0, 1],
+    );
+    let insets: [(i64, u16); 4] = [(1, 8), (2, 6), (3, 7), (4, 4)];
+    for (index, inset) in insets {
+        for name in [
+            "setLayerInsetLeft",
+            "setLayerInsetTop",
+            "setLayerInsetRight",
+            "setLayerInsetBottom",
+        ] {
+            asm.const_(3, index);
+            asm.invoke(
+                "virtual",
+                method(
+                    "Landroid/graphics/drawable/LayerDrawable;",
+                    name,
+                    "V",
+                    &["I", "I"],
+                ),
+                &[0, 3, inset],
+            );
+        }
+    }
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[13, 0],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[13, 5, 5, 5, 5],
+    );
+    asm.ret(0, "void");
+}
+
+/// Turbo lift panel. A 4dp surface halo, a 5dp double line, and a hard shadow
+/// 8dp right and 12dp down. The shadow sits inside the view, so a clipping
+/// parent still shows it. `v12` is the view, `v13` the line, `v14` the surface,
+/// `v15` the shadow.
+fn emit_panel(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 12, "panel_view");
+    asm.ret(0, "void");
+    asm.label("panel_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[12],
+    );
+    asm.move_result(11, true);
+    for (reg, dp) in [(0u16, 1i64), (1, 2), (2, 4), (3, 8), (4, 12)] {
+        asm.const_(5, dp);
+        asm.invoke(
+            "static",
+            method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+            &[11, 5],
+        );
+        asm.move_result(reg, false);
+    }
+    asm.const_(5, 6);
+    asm.new_array(6, 5, "[Landroid/graphics/drawable/Drawable;");
+    for (index, color) in [(0i64, 15u16), (1, 14), (2, 13), (3, 14), (4, 13), (5, 14)] {
+        emit_solid_layer(asm, 5, 6, 7, color, index);
+    }
+    asm.new_instance(8, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "<init>",
+            "V",
+            &["[Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[8, 6],
+    );
+    let punch = |asm: &mut Asm, index: i64, left: u16, top: u16, right: u16, bottom: u16| {
+        for (name, reg) in [
+            ("setLayerInsetLeft", left),
+            ("setLayerInsetTop", top),
+            ("setLayerInsetRight", right),
+            ("setLayerInsetBottom", bottom),
+        ] {
+            asm.const_(10, index);
+            asm.invoke(
+                "virtual",
+                method(
+                    "Landroid/graphics/drawable/LayerDrawable;",
+                    name,
+                    "V",
+                    &["I", "I"],
+                ),
+                &[8, 10, reg],
+            );
+        }
+    };
+    asm.binop(0x90, 5, 2, 4, "add-int");
+    asm.const_(9, 0);
+    punch(asm, 0, 4, 5, 9, 9);
+    punch(asm, 1, 9, 9, 2, 3);
+    punch(asm, 2, 2, 2, 3, 4);
+    asm.binop(0x90, 5, 2, 1, "add-int");
+    asm.binop(0x90, 7, 3, 1, "add-int");
+    asm.binop(0x90, 9, 4, 1, "add-int");
+    punch(asm, 3, 5, 5, 7, 9);
+    asm.binop(0x90, 5, 5, 0, "add-int");
+    asm.binop(0x90, 7, 7, 0, "add-int");
+    asm.binop(0x90, 9, 9, 0, "add-int");
+    punch(asm, 4, 5, 5, 7, 9);
+    asm.binop(0x90, 5, 5, 1, "add-int");
+    asm.binop(0x90, 7, 7, 1, "add-int");
+    asm.binop(0x90, 9, 9, 1, "add-int");
+    punch(asm, 5, 5, 5, 7, 9);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[12, 8],
+    );
+    asm.binop(0x90, 5, 3, 4, "add-int");
+    // A field has no inner margin, so the padding keeps its text in the fill.
+    // A sheet already places its rows inside the fill, and the search-bar
+    // padding would clip them against the rail.
+    asm.instance_of(9, 12, "Landroid/view/ViewGroup;");
+    asm.if_zero("nez", 9, "panel_group");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[12, 4, 4, 5, 5],
+    );
+    asm.ret(0, "void");
+    asm.label("panel_group");
+    asm.binop(0x90, 6, 0, 1, "add-int");
+    asm.binop(0x90, 9, 4, 0, "add-int");
+    asm.binop(0x90, 5, 4, 2, "add-int");
+    asm.binop(0x90, 5, 5, 0, "add-int");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[12, 6, 2, 9, 5],
+    );
+    asm.ret(0, "void");
+}
+
 fn emit_bevel(asm: &mut Asm, rt: &str) {
     asm.if_zero("nez", 11, "bevel_view");
     asm.ret(0, "void");
@@ -13975,6 +29927,1205 @@ fn emit_edge(asm: &mut Asm, rt: &str) {
         &[9, 3, 0, 4, 1],
     );
     asm.ret(0, "void");
+}
+
+/// Tags for the extra inset already applied to a row. The top byte is `0x7f`,
+/// which `View.setTag(int, Object)` accepts.
+const TAG_STEP: i64 = 0x7f01_0004;
+const TAG_LAYER: i64 = 0x7f01_0005;
+const TAG_ORIG: i64 = 0x7f01_0006;
+const TAG_REST: i64 = 0x7f01_0007;
+/// A period row. The line stays straight and stops short of the bar.
+const TAG_RULE: i64 = 0x7f01_0008;
+const TAG_SITE: i64 = 0x7f01_0009;
+const ID_ADDRESS: i64 = 0x7f0f_00e7;
+
+/// `v0` is the row. A period keeps this mark so the bar shortens it in a rectangle.
+fn emit_rule_mark(asm: &mut Asm, on: bool) {
+    asm.const_(1, TAG_RULE);
+    if on {
+        asm.const_string(2, "1");
+    } else {
+        asm.const_(2, 0);
+    }
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setTag",
+            "V",
+            &["I", "Ljava/lang/Object;"],
+        ),
+        &[0, 1, 2],
+    );
+}
+
+/// `v14` is the row and `v15` is a signed pixel inset. Positive narrows the
+/// right, negative the left, and zero puts the card back. The list ignores
+/// child margins, so the card's own padding grows and its background is inset
+/// by the same amount.
+fn emit_step_row(asm: &mut Asm, card: &str) {
+    asm.if_zero("eqz", 14, "step_ret");
+    asm.const_(0, TAG_STEP);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getTag", "Ljava/lang/Object;", &["I"]),
+        &[14, 0],
+    );
+    asm.move_result(1, true);
+    asm.const_(2, 0);
+    asm.if_zero("eqz", 1, "step_last_ready");
+    asm.check_cast(1, "Ljava/lang/Integer;");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Integer;", "intValue", "I", &[]),
+        &[1],
+    );
+    asm.move_result(2, false);
+    asm.label("step_last_ready");
+    asm.const_(0, TAG_LAYER);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getTag", "Ljava/lang/Object;", &["I"]),
+        &[14, 0],
+    );
+    asm.move_result(3, true);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getBackground",
+            "Landroid/graphics/drawable/Drawable;",
+            &[],
+        ),
+        &[14],
+    );
+    asm.move_result(4, true);
+    asm.if_cmp("eq", 4, 3, "step_last_kept");
+    asm.const_(2, 0);
+    asm.label("step_last_kept");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingLeft", "I", &[]),
+        &[14],
+    );
+    asm.move_result(5, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingTop", "I", &[]),
+        &[14],
+    );
+    asm.move_result(6, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingRight", "I", &[]),
+        &[14],
+    );
+    asm.move_result(7, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingBottom", "I", &[]),
+        &[14],
+    );
+    asm.move_result(8, false);
+    asm.const_(0, 0);
+    asm.if_cmp("le", 2, 0, "step_last_nonpos");
+    asm.binop(0x91, 7, 7, 2, "sub-int");
+    asm.goto("step_pad_base");
+    asm.label("step_last_nonpos");
+    asm.if_cmp("ge", 2, 0, "step_pad_base");
+    asm.const_(0, 0);
+    asm.binop(0x91, 0, 0, 2, "sub-int");
+    asm.binop(0x91, 5, 5, 0, "sub-int");
+    asm.label("step_pad_base");
+    asm.const_(9, 0);
+    asm.const_(10, 0);
+    asm.const_(0, 0);
+    asm.if_cmp("eq", 15, 0, "step_pad_apply");
+    asm.if_cmp("lt", 15, 0, "step_left_extra");
+    asm.move_(10, 15, false);
+    asm.goto("step_pad_apply");
+    asm.label("step_left_extra");
+    asm.const_(0, 0);
+    asm.binop(0x91, 9, 0, 15, "sub-int");
+    asm.label("step_pad_apply");
+    // The rail inset is already in the base padding. Keep the larger of that
+    // and the button depth, and store only the extra so the next pass can
+    // recover the base.
+    asm.check_cast(14, card);
+    asm.iget(0, 14, field(card, "rail", "I"));
+    asm.const_(1, 0);
+    asm.if_cmp("le", 0, 1, "step_rail_left");
+    asm.if_cmp("le", 10, 1, "step_extra_done");
+    asm.binop(0x91, 10, 10, 0, "sub-int");
+    asm.if_cmp("gt", 10, 1, "step_rail_tag_right");
+    asm.const_(10, 0);
+    asm.label("step_rail_tag_right");
+    asm.move_(15, 10, false);
+    asm.goto("step_extra_done");
+    asm.label("step_rail_left");
+    asm.if_cmp("ge", 0, 1, "step_extra_done");
+    asm.if_cmp("le", 9, 1, "step_extra_done");
+    asm.const_(1, 0);
+    asm.binop(0x91, 1, 1, 0, "sub-int");
+    asm.binop(0x91, 9, 9, 1, "sub-int");
+    asm.const_(1, 0);
+    asm.if_cmp("gt", 9, 1, "step_rail_tag_left");
+    asm.const_(9, 0);
+    asm.label("step_rail_tag_left");
+    asm.const_(15, 0);
+    asm.binop(0x91, 15, 15, 9, "sub-int");
+    asm.label("step_extra_done");
+    asm.binop(0x90, 5, 5, 9, "add-int");
+    asm.binop(0x90, 7, 7, 10, "add-int");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[14, 5, 6, 7, 8],
+    );
+    asm.const_(0, 0);
+    asm.if_cmp("ne", 15, 0, "step_paint");
+    asm.if_zero("eqz", 3, "step_clear_tags");
+    asm.if_cmp("ne", 4, 3, "step_clear_tags");
+    asm.const_(0, TAG_ORIG);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getTag", "Ljava/lang/Object;", &["I"]),
+        &[14, 0],
+    );
+    asm.move_result(1, true);
+    asm.if_zero("eqz", 1, "step_clear_tags");
+    asm.check_cast(1, "Landroid/graphics/drawable/Drawable;");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[14, 1],
+    );
+    asm.label("step_clear_tags");
+    asm.const_(0, TAG_STEP);
+    asm.const_(1, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setTag",
+            "V",
+            &["I", "Ljava/lang/Object;"],
+        ),
+        &[14, 0, 1],
+    );
+    asm.const_(0, TAG_LAYER);
+    asm.const_(1, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setTag",
+            "V",
+            &["I", "Ljava/lang/Object;"],
+        ),
+        &[14, 0, 1],
+    );
+    asm.goto("step_ret");
+    asm.label("step_paint");
+    asm.if_cmp("ne", 4, 3, "step_orig_fresh");
+    asm.const_(0, TAG_ORIG);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getTag", "Ljava/lang/Object;", &["I"]),
+        &[14, 0],
+    );
+    asm.move_result(1, true);
+    asm.check_cast(1, "Landroid/graphics/drawable/Drawable;");
+    asm.goto("step_have_orig");
+    asm.label("step_orig_fresh");
+    asm.move_(1, 4, true);
+    asm.label("step_have_orig");
+    asm.if_zero("eqz", 1, "step_store_last");
+    asm.const_(0, 1);
+    asm.new_array(11, 0, "[Landroid/graphics/drawable/Drawable;");
+    asm.const_(0, 0);
+    asm.aput_object(1, 11, 0);
+    asm.new_instance(12, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "<init>",
+            "V",
+            &["[Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[12, 11],
+    );
+    asm.const_(0, 0);
+    asm.if_zero("eqz", 10, "step_inset_left");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetRight",
+            "V",
+            &["I", "I"],
+        ),
+        &[12, 0, 10],
+    );
+    asm.label("step_inset_left");
+    asm.const_(0, 0);
+    asm.if_zero("eqz", 9, "step_inset_done");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "setLayerInsetLeft",
+            "V",
+            &["I", "I"],
+        ),
+        &[12, 0, 9],
+    );
+    asm.label("step_inset_done");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[14, 12],
+    );
+    asm.const_(0, TAG_ORIG);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setTag",
+            "V",
+            &["I", "Ljava/lang/Object;"],
+        ),
+        &[14, 0, 1],
+    );
+    asm.const_(0, TAG_LAYER);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setTag",
+            "V",
+            &["I", "Ljava/lang/Object;"],
+        ),
+        &[14, 0, 12],
+    );
+    asm.label("step_store_last");
+    asm.invoke(
+        "static",
+        method("Ljava/lang/Integer;", "valueOf", "Ljava/lang/Integer;", &["I"]),
+        &[15],
+    );
+    asm.move_result(1, true);
+    asm.const_(0, TAG_STEP);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setTag",
+            "V",
+            &["I", "Ljava/lang/Object;"],
+        ),
+        &[14, 0, 1],
+    );
+    asm.label("step_ret");
+    asm.ret(0, "void");
+}
+
+/// `v12` is the list, `v13` the top of the bar, `v14` the bottom of the bar,
+/// and `v15` the hand: positive is the right, negative the left, and zero puts
+/// every row back. The depth is how far the row crosses the bar, plus a gap,
+/// not the number in `v15`. A row that only meets part of the bar keeps its
+/// height and steps in a square. A row that sits fully beside the bar is a
+/// rectangle. A row clear of the bar is put back.
+fn emit_wrap_rows(asm: &mut Asm, rt: &str) {
+    asm.if_zero("eqz", 12, "wrap_ret");
+    asm.if_zero("eqz", 13, "wrap_ret");
+    asm.if_zero("eqz", 14, "wrap_ret");
+    asm.const_(1, 2);
+    asm.new_array(0, 1, "[I");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getLocationOnScreen",
+            "V",
+            &["[I"],
+        ),
+        &[13, 0],
+    );
+    asm.const_(2, 1);
+    asm.aget(3, 0, 2);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[12],
+    );
+    asm.move_result(4, true);
+    asm.const_(5, 28);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[4, 5],
+    );
+    asm.move_result(5, false);
+    asm.binop(0x91, 3, 3, 5, "sub-int");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getLocationOnScreen",
+            "V",
+            &["[I"],
+        ),
+        &[14, 0],
+    );
+    asm.aget(6, 0, 2);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getHeight", "I", &[]),
+        &[14],
+    );
+    asm.move_result(7, false);
+    asm.binop(0x90, 6, 6, 7, "add-int");
+    asm.binop(0x90, 6, 6, 5, "add-int");
+    // v5 becomes the bar's inner edge, pulled out by the same 0.75rem gap the site uses.
+    // 12dp is 0.75rem. The card stops there, so it does not touch the bar.
+    asm.const_(1, 0);
+    asm.if_cmp("eq", 15, 1, "wrap_limit_none");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getLocationOnScreen",
+            "V",
+            &["[I"],
+        ),
+        &[13, 0],
+    );
+    asm.const_(2, 0);
+    asm.aget(5, 0, 2);
+    asm.const_(1, 12);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[4, 1],
+    );
+    asm.move_result(1, false);
+    asm.if_cmp("lt", 15, 2, "wrap_limit_left");
+    asm.binop(0x91, 5, 5, 1, "sub-int");
+    asm.goto("wrap_limit_ready");
+    asm.label("wrap_limit_left");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getWidth", "I", &[]),
+        &[13],
+    );
+    asm.move_result(7, false);
+    asm.binop(0x90, 5, 5, 7, "add-int");
+    asm.binop(0x90, 5, 5, 1, "add-int");
+    asm.goto("wrap_limit_ready");
+    asm.label("wrap_limit_none");
+    asm.const_(5, 0);
+    asm.label("wrap_limit_ready");
+    asm.check_cast(12, "Landroid/view/ViewGroup;");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/ViewGroup;", "getChildCount", "I", &[]),
+        &[12],
+    );
+    asm.move_result(7, false);
+    asm.const_(8, 0);
+    // v4 held the context. The loop reuses it as an int, so the jump back must not see a reference.
+    asm.const_(4, 0);
+    asm.label("wrap_loop");
+    asm.if_cmp("ge", 8, 7, "wrap_ret");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/ViewGroup;",
+            "getChildAt",
+            "Landroid/view/View;",
+            &["I"],
+        ),
+        &[12, 8],
+    );
+    asm.move_result(9, true);
+    asm.if_zero("eqz", 9, "wrap_next");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getLocationOnScreen",
+            "V",
+            &["[I"],
+        ),
+        &[9, 0],
+    );
+    asm.const_(2, 1);
+    asm.aget(10, 0, 2);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getHeight", "I", &[]),
+        &[9],
+    );
+    asm.move_result(11, false);
+    asm.binop(0x90, 11, 10, 11, "add-int");
+    // v1 is the top of the overlap on this row. v4 is the bottom. Both stay 0 when the row is clear.
+    asm.const_(1, 0);
+    asm.const_(4, 0);
+    asm.if_cmp("le", 11, 3, "wrap_clear");
+    asm.if_cmp("ge", 10, 6, "wrap_clear");
+    asm.binop(0x91, 1, 3, 10, "sub-int");
+    asm.const_(4, 0);
+    asm.if_cmp("ge", 1, 4, "wrap_y0");
+    asm.const_(1, 0);
+    asm.label("wrap_y0");
+    asm.binop(0x91, 4, 6, 10, "sub-int");
+    asm.binop(0x91, 10, 11, 10, "sub-int");
+    asm.if_cmp("le", 4, 10, "wrap_apply");
+    asm.move_(4, 10, false);
+    asm.label("wrap_apply");
+    asm.const_(2, 0);
+    asm.if_cmp("eq", 15, 2, "wrap_reset");
+    asm.aget(11, 0, 2);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getWidth", "I", &[]),
+        &[9],
+    );
+    asm.move_result(10, false);
+    asm.if_cmp("gt", 15, 2, "wrap_right");
+    asm.binop(0x91, 10, 5, 11, "sub-int");
+    asm.goto("wrap_depth");
+    asm.label("wrap_right");
+    asm.binop(0x90, 10, 11, 10, "add-int");
+    asm.binop(0x91, 10, 10, 5, "sub-int");
+    asm.label("wrap_depth");
+    asm.const_(2, 1);
+    asm.if_cmp("le", 10, 2, "wrap_reset");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getWidth", "I", &[]),
+        &[9],
+    );
+    asm.move_result(11, false);
+    asm.const_(2, 8);
+    asm.binop(0x91, 11, 11, 2, "sub-int");
+    asm.const_(2, 1);
+    asm.if_cmp("le", 11, 2, "wrap_reset");
+    asm.if_cmp("le", 10, 11, "wrap_fit");
+    asm.move_(10, 11, false);
+    asm.label("wrap_fit");
+    asm.const_(2, 0);
+    asm.if_cmp("gt", 15, 2, "wrap_signed");
+    asm.binop(0x91, 10, 2, 10, "sub-int");
+    asm.label("wrap_signed");
+    asm.invoke(
+        "static",
+        method(rt, "armRow", "V", &["Landroid/view/View;", "I", "I", "I"]),
+        &[9, 10, 1, 4],
+    );
+    asm.goto("wrap_next");
+    asm.label("wrap_reset");
+    asm.const_(2, 0);
+    asm.invoke(
+        "static",
+        method(rt, "armRow", "V", &["Landroid/view/View;", "I", "I", "I"]),
+        &[9, 2, 2, 2],
+    );
+    asm.goto("wrap_next");
+    asm.label("wrap_clear");
+    asm.invoke(
+        "static",
+        method(rt, "armRow", "V", &["Landroid/view/View;", "I", "I", "I"]),
+        &[9, 1, 1, 4],
+    );
+    asm.label("wrap_next");
+    asm.const_(1, 1);
+    asm.binop(0x90, 8, 8, 1, "add-int");
+    asm.goto("wrap_loop");
+    asm.label("wrap_ret");
+    asm.ret(0, "void");
+}
+
+/// Writes `height` into the row's layout params. `v3` holds those params.
+/// A row with no params keeps the height it already has.
+fn pin_row_height(asm: &mut Asm, height: u16, label: &str) {
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getLayoutParams",
+            "Landroid/view/ViewGroup$LayoutParams;",
+            &[],
+        ),
+        &[12],
+    );
+    asm.move_result(3, true);
+    asm.if_zero("eqz", 3, label);
+    asm.check_cast(3, "Landroid/view/ViewGroup$LayoutParams;");
+    // setLayoutParams asks for layout even when the object is the same one.
+    // WrapRows runs from the scroll callback during that layout, so a repeat
+    // pins the next frame forever.
+    asm.iget(
+        0,
+        3,
+        field("Landroid/view/ViewGroup$LayoutParams;", "height", "I"),
+    );
+    asm.if_cmp("eq", 0, height, label);
+    asm.iput(
+        height,
+        3,
+        field("Landroid/view/ViewGroup$LayoutParams;", "height", "I"),
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setLayoutParams",
+            "V",
+            &["Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[12, 3],
+    );
+    asm.label(label);
+}
+
+/// `v12` is the row, `v13` a signed pixel inset, `v14` the overlap top on the
+/// row, and `v15` the overlap bottom. A partial overlap clips a square step.
+/// A row that is covered from top to bottom is clipped to a rectangle instead.
+fn emit_arm_row(asm: &mut Asm, rt: &str, card: &str) {
+    let prose = card.replacen("DroideCard", "DroideProse", 1);
+    asm.if_zero("eqz", 12, "arm_none");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "getClass", "Ljava/lang/Class;", &[]),
+        &[12],
+    );
+    asm.move_result(0, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Class;", "getName", "Ljava/lang/String;", &[]),
+        &[0],
+    );
+    asm.move_result(0, true);
+    asm.const_string(1, "DroideCard");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[0, 1],
+    );
+    asm.move_result(0, false);
+    asm.if_zero("eqz", 0, "arm_plain");
+    asm.check_cast(12, card);
+    // A hard shadow sits outside the face. On the right, step far enough that the block stays off the bar.
+    asm.iget(0, 12, field(card, "castX", "I"));
+    asm.const_(1, 0);
+    asm.if_cmp("le", 13, 1, "arm_cast");
+    asm.if_cmp("le", 0, 1, "arm_cast");
+    asm.binop(0x90, 13, 13, 0, "add-int");
+    asm.label("arm_cast");
+    asm.const_(0, 0);
+    asm.if_cmp("ne", 13, 0, "arm_hold");
+    // setMinimumHeight asks for layout even when the minimum is already 0.
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getMinimumHeight", "I", &[]),
+        &[12],
+    );
+    asm.move_result(1, false);
+    asm.if_zero("eqz", 1, "arm_min_open");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setMinimumHeight", "V", &["I"]),
+        &[12, 0],
+    );
+    asm.label("arm_min_open");
+    asm.const_(1, -2);
+    pin_row_height(asm, 1, "pin_open");
+    asm.const_(0, TAG_REST);
+    asm.const_(1, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setTag",
+            "V",
+            &["I", "Ljava/lang/Object;"],
+        ),
+        &[12, 0, 1],
+    );
+    asm.goto("arm_shape");
+    asm.label("arm_hold");
+    asm.const_(0, TAG_REST);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getTag", "Ljava/lang/Object;", &["I"]),
+        &[12, 0],
+    );
+    asm.move_result(1, true);
+    asm.const_(2, 0);
+    asm.if_zero("eqz", 1, "arm_measure");
+    asm.check_cast(1, "Ljava/lang/Integer;");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Integer;", "intValue", "I", &[]),
+        &[1],
+    );
+    asm.move_result(2, false);
+    asm.goto("arm_lock");
+    asm.label("arm_measure");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getHeight", "I", &[]),
+        &[12],
+    );
+    asm.move_result(2, false);
+    asm.const_(0, 1);
+    asm.const_(1, 0);
+    asm.if_cmp("le", 2, 0, "arm_shape");
+    asm.invoke(
+        "static",
+        method("Ljava/lang/Integer;", "valueOf", "Ljava/lang/Integer;", &["I"]),
+        &[2],
+    );
+    asm.move_result(1, true);
+    asm.const_(0, TAG_REST);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setTag",
+            "V",
+            &["I", "Ljava/lang/Object;"],
+        ),
+        &[12, 0, 1],
+    );
+    asm.label("arm_lock");
+    asm.const_(0, 1);
+    asm.const_(1, 0);
+    asm.if_cmp("le", 2, 0, "arm_shape");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getMinimumHeight", "I", &[]),
+        &[12],
+    );
+    asm.move_result(0, false);
+    asm.if_cmp("eq", 0, 2, "arm_min_held");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setMinimumHeight", "V", &["I"]),
+        &[12, 2],
+    );
+    asm.label("arm_min_held");
+    pin_row_height(asm, 2, "pin_lock");
+    asm.label("arm_shape");
+    asm.const_(0, 0);
+    asm.const_(1, 0);
+    asm.const_(2, 0);
+    asm.invoke(
+        "virtual",
+        method(card, "setNotch", "V", &["I", "I", "I"]),
+        &[12, 0, 1, 2],
+    );
+    asm.const_(0, 0);
+    asm.if_cmp("ne", 13, 0, "arm_live");
+    asm.invoke(
+        "static",
+        method(rt, "stepRow", "V", &["Landroid/view/View;", "I"]),
+        &[12, 0],
+    );
+    call_step_foot(asm, rt);
+    call_set_bow(asm, &prose, "bow_clear");
+    asm.ret(0, "void");
+    asm.label("arm_live");
+    // A period stays one straight line. The square step is for a card.
+    asm.const_(0, TAG_RULE);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getTag", "Ljava/lang/Object;", &["I"]),
+        &[12, 0],
+    );
+    asm.move_result(1, true);
+    asm.if_zero("eqz", 1, "arm_square");
+    asm.invoke(
+        "static",
+        method(rt, "stepRow", "V", &["Landroid/view/View;", "I"]),
+        &[12, 13],
+    );
+    asm.ret(0, "void");
+    asm.label("arm_square");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getHeight", "I", &[]),
+        &[12],
+    );
+    asm.move_result(0, false);
+    asm.const_(1, 1);
+    asm.if_cmp("gt", 14, 1, "arm_partial");
+    asm.binop(0x91, 1, 0, 1, "sub-int");
+    asm.if_cmp("lt", 15, 1, "arm_partial");
+    asm.const_(2, 0);
+    asm.invoke(
+        "static",
+        method(rt, "stepRow", "V", &["Landroid/view/View;", "I"]),
+        &[12, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(card, "setNotch", "V", &["I", "I", "I"]),
+        &[12, 13, 2, 0],
+    );
+    call_step_foot(asm, rt);
+    call_set_bow(asm, &prose, "bow_full");
+    asm.ret(0, "void");
+    asm.label("arm_partial");
+    asm.const_(0, 0);
+    asm.invoke(
+        "static",
+        method(rt, "stepRow", "V", &["Landroid/view/View;", "I"]),
+        &[12, 0],
+    );
+    asm.invoke(
+        "virtual",
+        method(card, "setNotch", "V", &["I", "I", "I"]),
+        &[12, 13, 14, 15],
+    );
+    call_step_foot(asm, rt);
+    call_set_bow(asm, &prose, "bow_part");
+    asm.ret(0, "void");
+    asm.label("arm_plain");
+    asm.const_(1, 0);
+    asm.const_(0, 0);
+    asm.if_cmp("ne", 13, 0, "arm_plain_live");
+    asm.invoke(
+        "static",
+        method(rt, "stepRow", "V", &["Landroid/view/View;", "I"]),
+        &[12, 0],
+    );
+    asm.ret(0, "void");
+    asm.label("arm_plain_live");
+    asm.invoke(
+        "static",
+        method(rt, "stepRow", "V", &["Landroid/view/View;", "I"]),
+        &[12, 13],
+    );
+    asm.label("arm_ret");
+    asm.ret(0, "void");
+    asm.label("arm_none");
+    asm.ret(0, "void");
+}
+
+/// The title is the prose. `v13` `v14` `v15` are the signed depth and the overlap.
+/// A missing title is left alone.
+fn call_set_bow(asm: &mut Asm, prose: &str, skip: &str) {
+    asm.const_(0, 0x0102_0014);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[12, 0],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("eqz", 0, skip);
+    asm.check_cast(0, prose);
+    asm.invoke(
+        "virtual",
+        method(prose, "setBow", "V", &["I", "I", "I"]),
+        &[0, 13, 14, 15],
+    );
+    asm.label(skip);
+}
+
+fn call_step_foot(asm: &mut Asm, rt: &str) {
+    asm.invoke(
+        "static",
+        method(rt, "stepFoot", "V", &["Landroid/view/View;", "I", "I", "I"]),
+        &[12, 13, 14, 15],
+    );
+}
+
+/// `v12` is the row, `v13` the signed depth, `v14` the overlap top, and `v15`
+/// the overlap bottom. When that overlap reaches the bottom 44dp (2.75rem),
+/// the lower-right type label and the date move in on the right, and the date
+/// and tags move in on the left. The values are written in full, because this
+/// runs again on every scroll.
+fn emit_step_foot(asm: &mut Asm, rt: &str) {
+    asm.if_zero("eqz", 12, "foot_none");
+    asm.const_(3, 0);
+    asm.const_(2, 0);
+    asm.if_zero("eqz", 13, "foot_apply");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[12],
+    );
+    asm.move_result(1, true);
+    asm.const_(0, 44);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[1, 0],
+    );
+    asm.move_result(0, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getHeight", "I", &[]),
+        &[12],
+    );
+    asm.move_result(4, false);
+    asm.const_(2, 1);
+    asm.if_cmp("le", 4, 2, "foot_apply");
+    asm.binop(0x91, 2, 4, 0, "sub-int");
+    asm.if_cmp("le", 15, 2, "foot_apply");
+    asm.if_cmp("ge", 14, 4, "foot_apply");
+    asm.move_(3, 13, false);
+    asm.const_(2, 0);
+    asm.if_cmp("ge", 3, 2, "foot_apply");
+    asm.unop(0x7B, 3, 3, "neg-int");
+    asm.label("foot_apply");
+    asm.const_(5, 0);
+    asm.const_(0, 0x7f0f_00e1);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[12, 0],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("eqz", 0, "foot_date");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getLayoutParams",
+            "Landroid/view/ViewGroup$LayoutParams;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(6, true);
+    asm.if_zero("eqz", 6, "foot_date");
+    asm.check_cast(6, "Landroid/widget/RelativeLayout$LayoutParams;");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "getRules",
+            "[I",
+            &[],
+        ),
+        &[6],
+    );
+    asm.move_result(8, true);
+    // ALIGN_PARENT_RIGHT. A turbo tab is pinned to the top left, so this rule is clear.
+    asm.const_(2, 11);
+    asm.aget(2, 8, 2);
+    asm.if_zero("eqz", 2, "foot_date");
+    asm.const_(5, 1);
+    asm.const_(7, 16);
+    asm.const_(2, 0);
+    asm.if_cmp("le", 13, 2, "foot_kind_margin");
+    asm.binop(0x90, 7, 7, 3, "add-int");
+    asm.label("foot_kind_margin");
+    asm.const_(9, 0);
+    asm.const_(10, 0);
+    asm.const_(11, 8);
+    // setLayoutParams asks for layout even when the margins are unchanged.
+    // WrapRows calls this during that layout.
+    asm.iget(
+        2,
+        6,
+        field("Landroid/view/ViewGroup$MarginLayoutParams;", "leftMargin", "I"),
+    );
+    asm.if_cmp("ne", 2, 9, "foot_kind_write");
+    asm.iget(
+        2,
+        6,
+        field("Landroid/view/ViewGroup$MarginLayoutParams;", "topMargin", "I"),
+    );
+    asm.if_cmp("ne", 2, 10, "foot_kind_write");
+    asm.iget(
+        2,
+        6,
+        field("Landroid/view/ViewGroup$MarginLayoutParams;", "rightMargin", "I"),
+    );
+    asm.if_cmp("ne", 2, 7, "foot_kind_write");
+    asm.iget(
+        2,
+        6,
+        field("Landroid/view/ViewGroup$MarginLayoutParams;", "bottomMargin", "I"),
+    );
+    asm.if_cmp("ne", 2, 11, "foot_kind_write");
+    asm.goto("foot_date");
+    asm.label("foot_kind_write");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/ViewGroup$MarginLayoutParams;",
+            "setMargins",
+            "V",
+            &["I", "I", "I", "I"],
+        ),
+        &[6, 9, 10, 7, 11],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setLayoutParams",
+            "V",
+            &["Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[0, 6],
+    );
+    asm.label("foot_date");
+    asm.const_(4, 0x0102_0015);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[12, 4],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("eqz", 0, "foot_date_miss");
+    asm.const_(7, 0);
+    asm.const_(2, 0);
+    asm.if_cmp("ge", 13, 2, "foot_pad_base");
+    asm.move_(7, 3, false);
+    asm.label("foot_pad_base");
+    asm.const_(8, 0);
+    asm.const_(2, 1);
+    asm.if_cmp("ne", 5, 2, "foot_pad_right");
+    asm.const_(8, 150);
+    asm.label("foot_pad_right");
+    asm.const_(2, 0);
+    asm.if_cmp("le", 13, 2, "foot_pad_set");
+    asm.binop(0x90, 8, 8, 3, "add-int");
+    asm.label("foot_pad_set");
+    // The title keeps 6dp. A scroll used to clear that inset on the time.
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(2, true);
+    asm.const_(3, 6);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[2, 3],
+    );
+    asm.move_result(3, false);
+    asm.binop(0x90, 7, 7, 3, "add-int");
+    asm.const_(9, 3);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[2, 9],
+    );
+    asm.move_result(9, false);
+    asm.const_(2, 0);
+    asm.const_(10, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[0, 7, 9, 8, 10],
+    );
+    asm.const_(7, 0);
+    asm.const_(8, 0);
+    asm.const_(9, 0);
+    asm.const_(10, 0);
+    asm.const_(11, 0);
+    asm.goto("foot_tag");
+    asm.label("foot_date_miss");
+    asm.const_(7, 0);
+    asm.const_(8, 0);
+    asm.const_(9, 0);
+    asm.const_(10, 0);
+    asm.const_(11, 0);
+    asm.label("foot_tag");
+    asm.const_(0, 0x7f0f_00e4);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[12, 0],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("eqz", 0, "foot_none");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getLayoutParams",
+            "Landroid/view/ViewGroup$LayoutParams;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(6, true);
+    asm.if_zero("eqz", 6, "foot_none");
+    asm.check_cast(6, "Landroid/view/ViewGroup$MarginLayoutParams;");
+    asm.const_(7, 8);
+    asm.const_(2, 0);
+    asm.if_cmp("ge", 13, 2, "foot_tag_margin");
+    asm.binop(0x90, 7, 7, 3, "add-int");
+    asm.label("foot_tag_margin");
+    asm.const_(9, 0);
+    asm.const_(10, 0);
+    asm.const_(11, 6);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/ViewGroup$MarginLayoutParams;",
+            "setMargins",
+            "V",
+            &["I", "I", "I", "I"],
+        ),
+        &[6, 7, 9, 10, 11],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setLayoutParams",
+            "V",
+            &["Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[0, 6],
+    );
+    asm.label("foot_none");
+    asm.ret(0, "void");
+}
+
+/// `v9` is the context, `v10` a recycled row, and `v11` the line. The row is a
+/// `DroideCard`: a relative layout with the title, the time, and the kind tab.
+/// The title is not the row itself, because the tab is positioned against it.
+fn emit_row_view(asm: &mut Asm, package: &str) {
+    let card = class_desc(package, "DroideCard");
+    asm.if_zero("eqz", 10, "row_make");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "getClass", "Ljava/lang/Class;", &[]),
+        &[10],
+    );
+    asm.move_result(0, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Class;", "getName", "Ljava/lang/String;", &[]),
+        &[0],
+    );
+    asm.move_result(0, true);
+    asm.const_string(1, "DroideCard");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[0, 1],
+    );
+    asm.move_result(2, false);
+    asm.if_zero("eqz", 2, "row_make");
+    asm.check_cast(10, &card);
+    asm.const_(0, 0);
+    asm.const_(1, 0);
+    asm.const_(2, 0);
+    asm.goto("row_text");
+    asm.label("row_make");
+    asm.new_instance(10, &card);
+    asm.invoke(
+        "direct",
+        method(&card, "<init>", "V", &["Landroid/content/Context;"]),
+        &[10, 9],
+    );
+    asm.const_(0, -1);
+    asm.const_(1, -2);
+    asm.new_instance(2, "Landroid/widget/AbsListView$LayoutParams;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/widget/AbsListView$LayoutParams;",
+            "<init>",
+            "V",
+            &["I", "I"],
+        ),
+        &[2, 0, 1],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setLayoutParams",
+            "V",
+            &["Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[10, 2],
+    );
+    asm.const_(0, 0);
+    asm.const_(1, 0);
+    asm.const_(2, 0);
+    asm.label("row_text");
+    asm.const_(0, 0x0102_0014);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[10, 0],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("eqz", 0, "row_done");
+    asm.check_cast(0, "Landroid/widget/TextView;");
+    asm.const_(1, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[0, 1],
+    );
+    asm.if_zero("nez", 11, "row_words");
+    asm.const_string(11, "");
+    asm.label("row_words");
+    asm.check_cast(11, "Ljava/lang/String;");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setText",
+            "V",
+            &["Ljava/lang/CharSequence;"],
+        ),
+        &[0, 11],
+    );
+    let prose = class_desc(package, "DroideProse");
+    asm.check_cast(0, &prose);
+    asm.const_(1, 0);
+    asm.const_(2, 0);
+    asm.invoke(
+        "virtual",
+        method(&prose, "setBow", "V", &["I", "I", "I"]),
+        &[0, 1, 1, 1],
+    );
+    asm.label("row_done");
+    asm.ret(10, "obj");
 }
 
 /// One Return counts as another line, including a trailing one. The field grows
@@ -14298,6 +31449,11 @@ fn emit_plaque(asm: &mut Asm) {
         method("Landroid/view/ViewGroup;", "setClipToPadding", "V", &["Z"]),
         &[12, 1],
     );
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/ViewGroup;", "setClipChildren", "V", &["Z"]),
+        &[12, 1],
+    );
     // Room for the rim, the double line, the kind name, and the shadow.
     asm.const_(1, 34);
     asm.const_(2, 46);
@@ -14313,7 +31469,1336 @@ fn emit_plaque(asm: &mut Asm) {
     asm.ret(0, "void");
 }
 
-/// Kind name on the top edge. `v12` view, `v13` mark line, `v14` face, `v15` ink.
+/// `v12` row, `v13` note name, `v14` tag ink, `v15` card fill.
+/// A tag replaces the time, as on the website. An empty name only clears a recycled chip.
+fn emit_paint_tag(asm: &mut Asm, rt: &str) {
+    asm.if_zero("eqz", 12, "tag_noview");
+    asm.const_(0, 0x7f0f_00e4);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[12, 0],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("eqz", 13, "tag_clear");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[13],
+    );
+    asm.move_result(1, false);
+    asm.if_zero("eqz", 1, "tag_clear");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[12],
+    );
+    asm.move_result(5, true);
+    asm.const_string(1, "tag-");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "concat", "Ljava/lang/String;", &["Ljava/lang/String;"]),
+        &[1, 13],
+    );
+    asm.move_result(1, true);
+    asm.invoke(
+        "static",
+        method(
+            rt,
+            "readText",
+            "Ljava/lang/String;",
+            &["Landroid/content/Context;", "Ljava/lang/String;"],
+        ),
+        &[5, 1],
+    );
+    asm.move_result(2, true);
+    asm.if_zero("eqz", 2, "tag_off");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[2],
+    );
+    asm.move_result(3, false);
+    asm.if_zero("eqz", 3, "tag_off");
+    asm.const_string(1, "\n");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "indexOf", "I", &["Ljava/lang/String;"]),
+        &[2, 1],
+    );
+    asm.move_result(3, false);
+    asm.const_(4, 0);
+    asm.if_cmp("lt", 3, 4, "tag_whole");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "substring", "Ljava/lang/String;", &["I", "I"]),
+        &[2, 4, 3],
+    );
+    asm.move_result(2, true);
+    asm.label("tag_whole");
+    asm.const_string(1, ", ");
+    asm.const_string(4, " · ");
+    asm.invoke(
+        "virtual",
+        method(
+            "Ljava/lang/String;",
+            "replace",
+            "Ljava/lang/String;",
+            &["Ljava/lang/CharSequence;", "Ljava/lang/CharSequence;"],
+        ),
+        &[2, 1, 4],
+    );
+    asm.move_result(2, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "trim", "Ljava/lang/String;", &[]),
+        &[2],
+    );
+    asm.move_result(2, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[2],
+    );
+    asm.move_result(3, false);
+    asm.if_zero("eqz", 3, "tag_off");
+    asm.const_(1, 0);
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.const_(6, 0);
+    asm.if_zero("nez", 0, "tag_ready");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[12],
+    );
+    asm.move_result(5, true);
+    asm.new_instance(0, "Landroid/widget/TextView;");
+    asm.invoke(
+        "direct",
+        method("Landroid/widget/TextView;", "<init>", "V", &["Landroid/content/Context;"]),
+        &[0, 5],
+    );
+    asm.const_(1, 0x7f0f_00e4);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setId", "V", &["I"]),
+        &[0, 1],
+    );
+    asm.new_instance(1, "Landroid/widget/RelativeLayout$LayoutParams;");
+    asm.const_(3, -2);
+    asm.const_(4, -2);
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "<init>",
+            "V",
+            &["I", "I"],
+        ),
+        &[1, 3, 4],
+    );
+    asm.const_(3, 12);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "addRule",
+            "V",
+            &["I"],
+        ),
+        &[1, 3],
+    );
+    asm.const_(3, 9);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "addRule",
+            "V",
+            &["I"],
+        ),
+        &[1, 3],
+    );
+    asm.const_(3, 8);
+    asm.const_(4, 0);
+    asm.const_(6, 6);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/ViewGroup$MarginLayoutParams;",
+            "setMargins",
+            "V",
+            &["I", "I", "I", "I"],
+        ),
+        &[1, 3, 4, 4, 6],
+    );
+    asm.move_(6, 12, true);
+    asm.check_cast(6, "Landroid/view/ViewGroup;");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/ViewGroup;",
+            "addView",
+            "V",
+            &["Landroid/view/View;", "Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[6, 0, 1],
+    );
+    asm.const_(1, 0);
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.const_(6, 0);
+    asm.label("tag_ready");
+    asm.check_cast(0, "Landroid/widget/TextView;");
+    asm.const_(1, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[0, 1],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setText",
+            "V",
+            &["Ljava/lang/CharSequence;"],
+        ),
+        &[0, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setTextColor", "V", &["I"]),
+        &[0, 14],
+    );
+    asm.const_(1, 12);
+    asm.unop(0x82, 1, 1, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setTextSize", "V", &["F"]),
+        &[0, 1],
+    );
+    asm.const_(1, 1);
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setMaxLines", "V", &["I"]),
+        &[0, 1],
+    );
+    asm.const_(1, 360);
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setMaxWidth", "V", &["I"]),
+        &[0, 1],
+    );
+    asm.const_(1, 16);
+    asm.const_(3, 4);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[0, 1, 3, 1, 3],
+    );
+    asm.new_instance(1, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method("Landroid/graphics/drawable/GradientDrawable;", "<init>", "V", &[]),
+        &[1],
+    );
+    asm.const_(3, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/drawable/GradientDrawable;", "setShape", "V", &["I"]),
+        &[1, 3],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/drawable/GradientDrawable;", "setColor", "V", &["I"]),
+        &[1, 15],
+    );
+    asm.const_(3, 24);
+    asm.unop(0x82, 3, 3, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setCornerRadius",
+            "V",
+            &["F"],
+        ),
+        &[1, 3],
+    );
+    asm.const_(3, 2);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setStroke",
+            "V",
+            &["I", "I"],
+        ),
+        &[1, 3, 14],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setBackground", "V", &["Landroid/graphics/drawable/Drawable;"]),
+        &[0, 1],
+    );
+    asm.const_(1, 0x01020015);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[12, 1],
+    );
+    asm.move_result(1, true);
+    asm.if_zero("eqz", 1, "tag_shown");
+    asm.check_cast(1, "Landroid/widget/TextView;");
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setTextColor", "V", &["I"]),
+        &[1, 15],
+    );
+    asm.label("tag_shown");
+    asm.ret(0, "void");
+    asm.label("tag_clear");
+    asm.const_(1, 0x01020015);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[12, 1],
+    );
+    asm.move_result(1, true);
+    asm.if_zero("eqz", 1, "tag_off");
+    asm.const_(3, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[1, 3],
+    );
+    asm.label("tag_off");
+    asm.if_zero("eqz", 0, "tag_noview");
+    asm.const_(1, 8);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[0, 1],
+    );
+    asm.label("tag_noview");
+    asm.ret(0, "void");
+}
+
+/// `v6` is the row and `v7` is 1 to put the kind in capitals on the lower right.
+/// 0 keeps Turbo's tab on the top edge. 2 is the catalog folder tab.
+fn emit_place_kind(asm: &mut Asm, rt: &str) {
+    asm.if_zero("eqz", 6, "kind_none");
+    asm.const_(0, 0x7f0f_00e1);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[6, 0],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("eqz", 0, "kind_none");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getLayoutParams", "Landroid/view/ViewGroup$LayoutParams;", &[]),
+        &[0],
+    );
+    asm.move_result(1, true);
+    asm.if_zero("eqz", 1, "kind_none");
+    asm.check_cast(1, "Landroid/widget/RelativeLayout$LayoutParams;");
+    asm.const_(2, 2);
+    asm.if_cmp("eq", 7, 2, "kind_file");
+    asm.const_(2, 1);
+    asm.if_cmp("ne", 7, 2, "kind_tab");
+    asm.const_(2, 10);
+    asm.const_(3, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "addRule",
+            "V",
+            &["I", "I"],
+        ),
+        &[1, 2, 3],
+    );
+    asm.const_(2, 9);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "addRule",
+            "V",
+            &["I", "I"],
+        ),
+        &[1, 2, 3],
+    );
+    asm.const_(2, 12);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "addRule",
+            "V",
+            &["I"],
+        ),
+        &[1, 2],
+    );
+    asm.const_(2, 11);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "addRule",
+            "V",
+            &["I"],
+        ),
+        &[1, 2],
+    );
+    // right-2 and bottom-3, from the face edge. Padding already insets the word,
+    // and the rail and the seat are added to that padding after this runs.
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[6],
+    );
+    asm.move_result(5, true);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingRight", "I", &[]),
+        &[6],
+    );
+    asm.move_result(3, false);
+    asm.const_(2, 8);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[5, 2],
+    );
+    asm.move_result(2, false);
+    asm.binop(0x91, 3, 2, 3, "sub-int");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingBottom", "I", &[]),
+        &[6],
+    );
+    asm.move_result(4, false);
+    asm.const_(2, 12);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[5, 2],
+    );
+    asm.move_result(2, false);
+    asm.binop(0x91, 4, 2, 4, "sub-int");
+    asm.const_(2, 0);
+    // Tag 1 means this lower-right word was already seated.
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getTag", "Ljava/lang/Object;", &[]),
+        &[0],
+    );
+    asm.move_result(7, true);
+    asm.if_zero("eqz", 7, "kind_plain_null");
+    asm.check_cast(7, "Ljava/lang/Integer;");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Integer;", "intValue", "I", &[]),
+        &[7],
+    );
+    asm.move_result(7, false);
+    asm.const_(2, 1);
+    asm.if_cmp("eq", 7, 2, "kind_plain_skip");
+    asm.const_(2, 0);
+    asm.const_(7, 0);
+    asm.goto("kind_move");
+    asm.label("kind_plain_null");
+    asm.const_(2, 0);
+    asm.const_(7, 0);
+    asm.label("kind_move");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/ViewGroup$MarginLayoutParams;",
+            "setMargins",
+            "V",
+            &["I", "I", "I", "I"],
+        ),
+        &[1, 2, 2, 3, 4],
+    );
+    asm.const_(7, 1);
+    asm.invoke(
+        "static",
+        method("Ljava/lang/Integer;", "valueOf", "Ljava/lang/Integer;", &["I"]),
+        &[7],
+    );
+    asm.move_result(7, true);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setTag", "V", &["Ljava/lang/Object;"]),
+        &[0, 7],
+    );
+    asm.const_(7, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setLayoutParams",
+            "V",
+            &["Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[0, 1],
+    );
+    asm.goto("kind_word");
+    asm.label("kind_plain_skip");
+    asm.const_(2, 0);
+    asm.const_(7, 0);
+    asm.label("kind_word");
+    asm.const_(2, 0x01020015);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[6, 2],
+    );
+    asm.move_result(2, true);
+    asm.if_zero("eqz", 2, "kind_caps");
+    // card-foot-full keeps 5rem clear. A quotation foot is 3.5rem.
+    // The type is the last word of the detail, before this method capitalises it.
+    asm.check_cast(0, "Landroid/widget/TextView;");
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "getText", "Ljava/lang/CharSequence;", &[]),
+        &[0],
+    );
+    asm.move_result(1, true);
+    asm.if_zero("eqz", 1, "kind_wide");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "toString", "Ljava/lang/String;", &[]),
+        &[1],
+    );
+    asm.move_result(1, true);
+    asm.const_string(3, "Quote done");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[1, 3],
+    );
+    asm.move_result(4, false);
+    asm.if_zero("nez", 4, "kind_quote");
+    asm.const_string(3, "Quote");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[1, 3],
+    );
+    asm.move_result(4, false);
+    asm.if_zero("nez", 4, "kind_quote");
+    asm.const_(3, 0);
+    asm.const_(4, 80);
+    asm.goto("kind_pad");
+    asm.label("kind_wide");
+    asm.const_(3, 0);
+    asm.const_(4, 80);
+    asm.goto("kind_pad");
+    asm.label("kind_quote");
+    asm.const_(3, 0);
+    asm.const_(4, 56);
+    asm.label("kind_pad");
+    // v1 keeps 56 or 80. dp() below overwrites v4, and v0 stays the kind word.
+    asm.move_(1, 4, false);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[5, 4],
+    );
+    asm.move_result(4, false);
+    // 0.5rem under the hairline. The right clearance stays 56dp or 80dp.
+    asm.const_(3, 8);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[5, 3],
+    );
+    asm.move_result(3, false);
+    asm.const_(7, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[2, 7, 3, 4, 7],
+    );
+    // The site's quotation foot uses margin-right -3.25rem beside a 2.75rem
+    // share column, so the line hangs 0.5rem past the content edge. A draft
+    // foot is flush. Written only when the margin differs.
+    asm.const_(3, 56);
+    asm.if_cmp("ne", 1, 3, "foot_flush");
+    asm.const_(1, 8);
+    asm.goto("foot_dp");
+    asm.label("foot_flush");
+    asm.const_(1, 0);
+    asm.label("foot_dp");
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[5, 1],
+    );
+    asm.move_result(1, false);
+    asm.const_(3, 0);
+    asm.if_cmp("eq", 1, 3, "foot_ready");
+    asm.unop(0x7B, 1, 1, "neg-int");
+    asm.label("foot_ready");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getLayoutParams",
+            "Landroid/view/ViewGroup$LayoutParams;",
+            &[],
+        ),
+        &[2],
+    );
+    asm.move_result(3, true);
+    asm.if_zero("eqz", 3, "foot_join");
+    asm.check_cast(3, "Landroid/view/ViewGroup$MarginLayoutParams;");
+    asm.iget(
+        4,
+        3,
+        field("Landroid/view/ViewGroup$MarginLayoutParams;", "rightMargin", "I"),
+    );
+    asm.if_cmp("eq", 4, 1, "foot_join");
+    asm.iput(
+        1,
+        3,
+        field("Landroid/view/ViewGroup$MarginLayoutParams;", "rightMargin", "I"),
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setLayoutParams",
+            "V",
+            &["Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[2, 3],
+    );
+    // kind_caps is also reached when the time line is missing. That path still
+    // holds the kind view in v1 and an int in v3. Put the same types back.
+    asm.label("foot_join");
+    asm.move_(3, 4, false);
+    asm.move_(1, 0, true);
+    asm.label("kind_caps");
+    asm.check_cast(0, "Landroid/widget/TextView;");
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "getText", "Ljava/lang/CharSequence;", &[]),
+        &[0],
+    );
+    asm.move_result(1, true);
+    asm.if_zero("eqz", 1, "kind_none");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "toString", "Ljava/lang/String;", &[]),
+        &[1],
+    );
+    asm.move_result(1, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "toUpperCase", "Ljava/lang/String;", &[]),
+        &[1],
+    );
+    asm.move_result(2, true);
+    // setText compares with String.equals. A Spannable never matches, so the
+    // same capitals would ask for layout on every bind.
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "equals", "Z", &["Ljava/lang/Object;"]),
+        &[2, 1],
+    );
+    asm.move_result(3, false);
+    asm.if_zero("nez", 3, "kind_caps_held");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setText",
+            "V",
+            &["Ljava/lang/CharSequence;"],
+        ),
+        &[0, 2],
+    );
+    asm.label("kind_caps_held");
+    // badge() builds a folder chip. This word is only the type.
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getBackground",
+            "Landroid/graphics/drawable/Drawable;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(1, true);
+    asm.if_zero("eqz", 1, "kind_caps_clear");
+    asm.const_(1, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[0, 1],
+    );
+    asm.label("kind_caps_clear");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingLeft", "I", &[]),
+        &[0],
+    );
+    asm.move_result(2, false);
+    asm.if_zero("nez", 2, "kind_caps_pad");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingTop", "I", &[]),
+        &[0],
+    );
+    asm.move_result(2, false);
+    asm.if_zero("nez", 2, "kind_caps_pad");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingRight", "I", &[]),
+        &[0],
+    );
+    asm.move_result(2, false);
+    asm.if_zero("nez", 2, "kind_caps_pad");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingBottom", "I", &[]),
+        &[0],
+    );
+    asm.move_result(2, false);
+    asm.if_zero("nez", 2, "kind_caps_pad");
+    asm.const_(2, 0);
+    asm.goto("kind_caps_min");
+    asm.label("kind_caps_pad");
+    asm.const_(2, 0);
+    asm.const_(3, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[0, 2, 2, 2, 2],
+    );
+    asm.label("kind_caps_min");
+    // setMinimumHeight asks for layout even when the value is already 0.
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getMinimumHeight", "I", &[]),
+        &[0],
+    );
+    asm.move_result(2, false);
+    asm.const_(3, 0);
+    asm.if_cmp("eq", 2, 3, "kind_caps_type");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setMinimumHeight", "V", &["I"]),
+        &[0, 3],
+    );
+    asm.label("kind_caps_type");
+    // The title already wears the journal face. The kind word is that face at 600.
+    // Below Android 9 it is the same face in bold. A repeated bind hits the cache.
+    asm.const_(4, 0x0102_0014);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[6, 4],
+    );
+    asm.move_result(4, true);
+    asm.if_zero("eqz", 4, "kind_caps_own");
+    asm.check_cast(4, "Landroid/widget/TextView;");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "getTypeface",
+            "Landroid/graphics/Typeface;",
+            &[],
+        ),
+        &[4],
+    );
+    asm.move_result(4, true);
+    asm.goto("kind_caps_family");
+    asm.label("kind_caps_own");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "getTypeface",
+            "Landroid/graphics/Typeface;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(4, true);
+    asm.label("kind_caps_family");
+    asm.sget(5, field("Landroid/os/Build$VERSION;", "SDK_INT", "I"));
+    asm.const_(3, 28);
+    asm.if_cmp("lt", 5, 3, "kind_caps_bold");
+    asm.const_(3, 600);
+    asm.const_(5, 0);
+    asm.invoke(
+        "static",
+        method(
+            "Landroid/graphics/Typeface;",
+            "create",
+            "Landroid/graphics/Typeface;",
+            &["Landroid/graphics/Typeface;", "I", "Z"],
+        ),
+        &[4, 3, 5],
+    );
+    asm.move_result(2, true);
+    asm.goto("kind_caps_face");
+    asm.label("kind_caps_bold");
+    asm.const_(3, 1);
+    asm.invoke(
+        "static",
+        method(
+            "Landroid/graphics/Typeface;",
+            "create",
+            "Landroid/graphics/Typeface;",
+            &["Landroid/graphics/Typeface;", "I"],
+        ),
+        &[4, 3],
+    );
+    asm.move_result(2, true);
+    asm.label("kind_caps_face");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "getTypeface",
+            "Landroid/graphics/Typeface;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(3, true);
+    asm.if_cmp("eq", 2, 3, "kind_caps_track");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setTypeface",
+            "V",
+            &["Landroid/graphics/Typeface;"],
+        ),
+        &[0, 2],
+    );
+    asm.label("kind_caps_track");
+    // tracking-wide is 0.025em. An equal value does not ask for layout.
+    asm.const_(2, 25);
+    asm.unop(0x82, 2, 2, "int-to-float");
+    asm.const_(3, 1000);
+    asm.unop(0x82, 3, 3, "int-to-float");
+    asm.binop(0xA9, 2, 2, 3, "div-float");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setLetterSpacing",
+            "V",
+            &["F"],
+        ),
+        &[0, 2],
+    );
+    asm.ret(0, "void");
+    asm.label("kind_tab");
+    // Tag 2 means this tab was already seated. setLayoutParams on a later
+    // bind posts another list layout.
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getTag", "Ljava/lang/Object;", &[]),
+        &[0],
+    );
+    asm.move_result(2, true);
+    asm.if_zero("eqz", 2, "kind_tab_null");
+    asm.check_cast(2, "Ljava/lang/Integer;");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Integer;", "intValue", "I", &[]),
+        &[2],
+    );
+    asm.move_result(2, false);
+    asm.const_(3, 2);
+    asm.if_cmp("eq", 2, 3, "kind_sat");
+    asm.const_(2, 0);
+    asm.goto("kind_seat");
+    asm.label("kind_tab_null");
+    asm.const_(2, 0);
+    asm.label("kind_seat");
+    asm.const_(2, 12);
+    asm.const_(3, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "addRule",
+            "V",
+            &["I", "I"],
+        ),
+        &[1, 2, 3],
+    );
+    asm.const_(2, 11);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "addRule",
+            "V",
+            &["I", "I"],
+        ),
+        &[1, 2, 3],
+    );
+    asm.const_(2, 10);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "addRule",
+            "V",
+            &["I"],
+        ),
+        &[1, 2],
+    );
+    asm.const_(2, 9);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "addRule",
+            "V",
+            &["I"],
+        ),
+        &[1, 2],
+    );
+    // plaque() pads the top by 46. The double rule ends 22px down, and
+    // 0.72rem above that inside edge is 8px above the card. 46 + -54 = -8.
+    asm.const_(2, 16);
+    asm.const_(3, -54);
+    asm.const_(4, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/ViewGroup$MarginLayoutParams;",
+            "setMargins",
+            "V",
+            &["I", "I", "I", "I"],
+        ),
+        &[1, 2, 3, 4, 4],
+    );
+    asm.const_(2, 2);
+    asm.invoke(
+        "static",
+        method("Ljava/lang/Integer;", "valueOf", "Ljava/lang/Integer;", &["I"]),
+        &[2],
+    );
+    asm.move_result(2, true);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setTag", "V", &["Ljava/lang/Object;"]),
+        &[0, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setLayoutParams",
+            "V",
+            &["Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[0, 1],
+    );
+    asm.label("kind_none");
+    asm.ret(0, "void");
+    asm.label("kind_sat");
+    asm.ret(0, "void");
+    // Catalog folder. Its own return: kind_none already joins the null exits.
+    asm.label("kind_file");
+    asm.const_(2, 12);
+    asm.const_(3, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "addRule",
+            "V",
+            &["I", "I"],
+        ),
+        &[1, 2, 3],
+    );
+    asm.const_(2, 11);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "addRule",
+            "V",
+            &["I", "I"],
+        ),
+        &[1, 2, 3],
+    );
+    asm.const_(2, 10);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "addRule",
+            "V",
+            &["I"],
+        ),
+        &[1, 2],
+    );
+    asm.const_(2, 9);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "addRule",
+            "V",
+            &["I"],
+        ),
+        &[1, 2],
+    );
+    // The tab fills the strip. Cancelling the padding puts its top on the row,
+    // and one dp past the face lines its border up with the card.
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingLeft", "I", &[]),
+        &[6],
+    );
+    asm.move_result(2, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingTop", "I", &[]),
+        &[6],
+    );
+    asm.move_result(3, false);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[6],
+    );
+    asm.move_result(5, true);
+    asm.const_(4, 1);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[5, 4],
+    );
+    asm.move_result(4, false);
+    asm.binop(0x90, 2, 2, 4, "add-int");
+    asm.const_(4, 0);
+    asm.binop(0x91, 2, 4, 2, "sub-int");
+    asm.binop(0x91, 3, 4, 3, "sub-int");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/ViewGroup$MarginLayoutParams;",
+            "setMargins",
+            "V",
+            &["I", "I", "I", "I"],
+        ),
+        &[1, 2, 3, 4, 4],
+    );
+    asm.const_(2, 15);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[5, 2],
+    );
+    asm.move_result(2, false);
+    asm.iput(2, 1, field("Landroid/view/ViewGroup$LayoutParams;", "height", "I"));
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setLayoutParams",
+            "V",
+            &["Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[0, 1],
+    );
+    // A recycled foot label leaves the time padded for the lower-right word.
+    asm.const_(3, 0x01020015);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[6, 3],
+    );
+    asm.move_result(2, true);
+    asm.if_zero("eqz", 2, "file_word");
+    asm.const_(3, 0);
+    asm.const_(4, 0);
+    asm.const_(5, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[2, 3, 4, 5, 3],
+    );
+    asm.label("file_word");
+    asm.check_cast(0, "Landroid/widget/TextView;");
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "getText", "Ljava/lang/CharSequence;", &[]),
+        &[0],
+    );
+    asm.move_result(1, true);
+    asm.if_zero("eqz", 1, "file_blank");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "toString", "Ljava/lang/String;", &[]),
+        &[1],
+    );
+    asm.move_result(1, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "toUpperCase", "Ljava/lang/String;", &[]),
+        &[1],
+    );
+    asm.move_result(1, true);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setText",
+            "V",
+            &["Ljava/lang/CharSequence;"],
+        ),
+        &[0, 1],
+    );
+    asm.const_(2, 10);
+    asm.unop(0x82, 2, 2, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setTextSize", "V", &["F"]),
+        &[0, 2],
+    );
+    asm.const_(2, 15);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setMinimumHeight", "V", &["I"]),
+        &[0, 2],
+    );
+    // 0.55rem on the sides, 0.12rem on the top. The bottom meets the face.
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(5, true);
+    asm.const_(2, 9);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[5, 2],
+    );
+    asm.move_result(2, false);
+    asm.const_(6, 2);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[5, 6],
+    );
+    asm.move_result(3, false);
+    asm.const_(4, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[0, 2, 3, 2, 4],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getBackground", "Landroid/graphics/drawable/Drawable;", &[]),
+        &[0],
+    );
+    asm.move_result(1, true);
+    asm.if_zero("eqz", 1, "file_bare");
+    asm.check_cast(1, "Landroid/graphics/drawable/ColorDrawable;");
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/drawable/ColorDrawable;", "getColor", "I", &[]),
+        &[1],
+    );
+    asm.move_result(3, false);
+    asm.new_instance(1, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "<init>",
+            "V",
+            &[],
+        ),
+        &[1],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[1, 3],
+    );
+    // Top corners only, 4px. The bottom edge meets the card.
+    emit_corner_radii(asm, 1, 2, 6, 3, 0, rt, [4, 4, 0, 0]);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(6, true);
+    asm.const_(2, 1);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[6, 2],
+    );
+    asm.move_result(2, false);
+    asm.const_(6, 0xFFB7_A78C);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setStroke",
+            "V",
+            &["I", "I"],
+        ),
+        &[1, 2, 6],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[0, 1],
+    );
+    asm.ret(0, "void");
+    asm.label("file_bare");
+    asm.ret(0, "void");
+    asm.label("file_blank");
+    asm.ret(0, "void");
+}
+
+/// A mark line ends with the kind, or with "Kind done". `v7` is that line.
+fn emit_catalog_hit(asm: &mut Asm, word: &str, hit: &str) {
+    asm.const_string(0, word);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[7, 0],
+    );
+    asm.move_result(1, false);
+    asm.if_zero("nez", 1, hit);
+    asm.const_string(0, &format!("{word} done"));
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[7, 0],
+    );
+    asm.move_result(1, false);
+    asm.if_zero("nez", 1, hit);
+}
+
+/// Catalog folder-tab face. Task, event, link, dream, and quote are dyed.
+/// Draft is the grey slip. Everything else is the manila tab.
+fn emit_catalog_face(asm: &mut Asm) {
+    asm.if_zero("eqz", 7, "face_none");
+    emit_catalog_hit(asm, "Task", "face_task");
+    emit_catalog_hit(asm, "Event", "face_event");
+    emit_catalog_hit(asm, "Link", "face_link");
+    emit_catalog_hit(asm, "Dream", "face_dream");
+    emit_catalog_hit(asm, "Quote", "face_quote");
+    emit_catalog_hit(asm, "Draft", "face_draft");
+    asm.const_(0, 0xFFE4_D3AE);
+    asm.ret(0, "int");
+    asm.label("face_none");
+    asm.const_(0, 0xFFE4_D3AE);
+    asm.ret(0, "int");
+    asm.label("face_task");
+    asm.const_(0, 0xFF2F_6F4E);
+    asm.ret(0, "int");
+    asm.label("face_event");
+    asm.const_(0, 0xFF9A_3B32);
+    asm.ret(0, "int");
+    asm.label("face_link");
+    asm.const_(0, 0xFF2C_5F7C);
+    asm.ret(0, "int");
+    asm.label("face_dream");
+    asm.const_(0, 0xFF6D_5B8A);
+    asm.ret(0, "int");
+    asm.label("face_quote");
+    asm.const_(0, 0xFF8A_6232);
+    asm.ret(0, "int");
+    asm.label("face_draft");
+    asm.const_(0, 0xFFD9_D3C8);
+    asm.ret(0, "int");
+}
+
+/// Light ink on the dyed tabs. Draft and the manila tab keep the dark ink.
+fn emit_catalog_ink(asm: &mut Asm) {
+    asm.if_zero("eqz", 7, "ink_none");
+    emit_catalog_hit(asm, "Task", "ink_light");
+    emit_catalog_hit(asm, "Event", "ink_light");
+    emit_catalog_hit(asm, "Link", "ink_light");
+    emit_catalog_hit(asm, "Dream", "ink_light");
+    emit_catalog_hit(asm, "Quote", "ink_light");
+    asm.const_(0, 0xFF2A_2118);
+    asm.ret(0, "int");
+    asm.label("ink_none");
+    asm.const_(0, 0xFF2A_2118);
+    asm.ret(0, "int");
+    asm.label("ink_light");
+    asm.const_(0, 0xFFF7_F1E4);
+    asm.ret(0, "int");
+}
+
+/// Turbo kind tab on the top edge of the card. `v12` view, `v13` mark line, `v14` face, `v15` ink.
 /// A null line hides a label left over from a recycled row.
 fn emit_badge(asm: &mut Asm) {
     asm.if_zero("eqz", 12, "badge_ret");
@@ -14376,6 +32861,7 @@ fn emit_badge(asm: &mut Asm) {
         ),
         &[2, 3, 4],
     );
+    // ALIGN_PARENT_TOP, then ALIGN_PARENT_LEFT. A small negative top sits the word on the border.
     asm.const_(3, 10);
     asm.invoke(
         "virtual",
@@ -14411,6 +32897,8 @@ fn emit_badge(asm: &mut Asm) {
         ),
         &[2, 3, 4, 5, 5],
     );
+    // Zero merges with the string this register holds on the done-task path.
+    asm.const_(5, 0);
     asm.check_cast(12, "Landroid/view/ViewGroup;");
     asm.invoke(
         "virtual",
@@ -14513,6 +33001,29 @@ fn emit_badge(asm: &mut Asm) {
     asm.label("badge_whole");
     asm.move_(0, 13, true);
     asm.label("badge_named");
+    // setText, setPadding and setBackgroundColor on a word that is already
+    // showing request another list layout.
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "getText", "Ljava/lang/CharSequence;", &[]),
+        &[1],
+    );
+    asm.move_result(2, true);
+    // The plain list then capitalises the same word. A case-sensitive
+    // compare never matches, so the two writes request layout forever.
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "toString", "Ljava/lang/String;", &[]),
+        &[2],
+    );
+    asm.move_result(2, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "equalsIgnoreCase", "Z", &["Ljava/lang/String;"]),
+        &[0, 2],
+    );
+    asm.move_result(3, false);
+    asm.if_zero("nez", 3, "badge_same");
     asm.invoke(
         "virtual",
         method(
@@ -14535,23 +33046,80 @@ fn emit_badge(asm: &mut Asm) {
         method("Landroid/widget/TextView;", "setTextSize", "V", &["F"]),
         &[1, 2],
     );
+    asm.const_(2, 32);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getMinimumHeight", "I", &[]),
+        &[1],
+    );
+    asm.move_result(3, false);
+    asm.if_cmp("eq", 3, 2, "badge_tall");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setMinimumHeight", "V", &["I"]),
+        &[1, 2],
+    );
+    asm.label("badge_tall");
     asm.invoke(
         "virtual",
         method("Landroid/view/View;", "setBackgroundColor", "V", &["I"]),
         &[1, 14],
     );
-    asm.const_(2, 10);
+    // 0.45rem beside the word, the website's kind tab.
+    asm.const_(2, 20);
     asm.const_(3, 0);
     asm.invoke(
         "virtual",
         method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
         &[1, 2, 3, 2, 3],
     );
+    // A recycled catalog tab must not keep its capitals or tracking.
+    asm.const_(2, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setAllCaps", "V", &["Z"]),
+        &[1, 2],
+    );
+    asm.unop(0x82, 2, 2, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setLetterSpacing",
+            "V",
+            &["F"],
+        ),
+        &[1, 2],
+    );
+    asm.const_(2, 0);
+    asm.goto("badge_order");
+    asm.label("badge_same");
+    asm.const_(2, 0);
+    asm.label("badge_order");
+    // bringChildToFront requests layout even when the word is already last.
+    asm.check_cast(12, "Landroid/view/ViewGroup;");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/ViewGroup;", "getChildCount", "I", &[]),
+        &[12],
+    );
+    asm.move_result(2, false);
+    asm.const_(3, 1);
+    asm.binop(0x91, 2, 2, 3, "sub-int");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/ViewGroup;", "getChildAt", "Landroid/view/View;", &["I"]),
+        &[12, 2],
+    );
+    asm.move_result(2, true);
+    asm.if_cmp("eq", 2, 1, "badge_front");
     asm.invoke(
         "virtual",
         method("Landroid/view/View;", "bringToFront", "V", &[]),
         &[1],
     );
+    asm.label("badge_front");
+    asm.ret(0, "void");
     asm.label("badge_ret");
     asm.ret(0, "void");
 }
@@ -14823,6 +33391,520 @@ fn emit_sill(asm: &mut Asm) {
         &[1],
     );
     asm.label("sill_ret");
+    asm.ret(0, "void");
+}
+
+/// `channel * 88 / 100`, plus 12% white. The Mac title's light stripe.
+fn mix_face_white(asm: &mut Asm, channel: u16) {
+    asm.const_(8, 88);
+    asm.binop(0x92, channel, channel, 8, "mul-int");
+    asm.const_(8, 3060);
+    asm.binop(0x90, channel, channel, 8, "add-int");
+    asm.const_(8, 100);
+    asm.binop(0x93, channel, channel, 8, "div-int");
+}
+
+/// `face * 72 / 100` plus `ink * 28 / 100`. The Mac title's dark stripe.
+fn mix_face_ink(asm: &mut Asm, face: u16, ink: u16) {
+    asm.const_(8, 72);
+    asm.binop(0x92, face, face, 8, "mul-int");
+    asm.const_(8, 28);
+    asm.binop(0x92, ink, ink, 8, "mul-int");
+    asm.binop(0x90, face, face, ink, "add-int");
+    asm.const_(8, 100);
+    asm.binop(0x93, face, face, 8, "div-int");
+}
+
+fn color_channel(asm: &mut Asm, color: u16, name: &str, dest: u16) {
+    asm.invoke(
+        "static",
+        method("Landroid/graphics/Color;", name, "I", &["I"]),
+        &[color],
+    );
+    asm.move_result(dest, false);
+}
+
+/// Mac window title. `v13` is the row, `v14` the card colour, `v15` the ink.
+/// A zero card colour hides the close box left by a recycled row.
+/// The kind words are the sill; this replaces that bar with pinstripes and a small square.
+fn emit_mac_stripe(asm: &mut Asm, rt: &str) {
+    asm.if_zero("eqz", 13, "mac_no_view");
+    asm.const_(0, 0x7f0f_00e3);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[13, 0],
+    );
+    asm.move_result(1, true);
+    asm.if_zero("nez", 14, "mac_show");
+    asm.if_zero("eqz", 1, "mac_no_box");
+    asm.const_(0, 8);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[1, 0],
+    );
+    asm.goto("mac_hid");
+    asm.label("mac_show");
+    asm.const_(0, 0x7f0f_00e2);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[13, 0],
+    );
+    asm.move_result(2, true);
+    asm.if_zero("eqz", 2, "mac_no_sill");
+    asm.check_cast(2, "Landroid/widget/TextView;");
+    asm.const_(0, 17);
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setGravity", "V", &["I"]),
+        &[2, 0],
+    );
+    // The card pads the words. The bar itself meets the inside of the 3px frame.
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingLeft", "I", &[]),
+        &[13],
+    );
+    asm.move_result(3, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingTop", "I", &[]),
+        &[13],
+    );
+    asm.move_result(4, false);
+    asm.const_(5, 3);
+    asm.binop(0x91, 3, 5, 3, "sub-int");
+    asm.binop(0x91, 4, 5, 4, "sub-int");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getLayoutParams",
+            "Landroid/view/ViewGroup$LayoutParams;",
+            &[],
+        ),
+        &[2],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("eqz", 0, "mac_no_params");
+    asm.check_cast(0, "Landroid/view/ViewGroup$MarginLayoutParams;");
+    asm.const_(5, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/ViewGroup$MarginLayoutParams;",
+            "setMargins",
+            "V",
+            &["I", "I", "I", "I"],
+        ),
+        &[0, 3, 4, 3, 5],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setLayoutParams",
+            "V",
+            &["Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[2, 0],
+    );
+    color_channel(asm, 14, "red", 3);
+    mix_face_white(asm, 3);
+    color_channel(asm, 14, "green", 4);
+    mix_face_white(asm, 4);
+    color_channel(asm, 14, "blue", 5);
+    mix_face_white(asm, 5);
+    asm.invoke(
+        "static",
+        method("Landroid/graphics/Color;", "rgb", "I", &["I", "I", "I"]),
+        &[3, 4, 5],
+    );
+    asm.move_result(6, false);
+    color_channel(asm, 14, "red", 3);
+    color_channel(asm, 15, "red", 7);
+    mix_face_ink(asm, 3, 7);
+    color_channel(asm, 14, "green", 4);
+    color_channel(asm, 15, "green", 7);
+    mix_face_ink(asm, 4, 7);
+    color_channel(asm, 14, "blue", 5);
+    color_channel(asm, 15, "blue", 7);
+    mix_face_ink(asm, 5, 7);
+    asm.invoke(
+        "static",
+        method("Landroid/graphics/Color;", "rgb", "I", &["I", "I", "I"]),
+        &[3, 4, 5],
+    );
+    asm.move_result(7, false);
+    // One CSS pixel is one dp. A 1px tile is a hairline on this screen.
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[13],
+    );
+    asm.move_result(0, true);
+    asm.const_(8, 1);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[0, 8],
+    );
+    asm.move_result(3, false);
+    asm.binop(0x90, 4, 3, 3, "add-int");
+    asm.sget_object(
+        0,
+        field(
+            "Landroid/graphics/Bitmap$Config;",
+            "ARGB_8888",
+            "Landroid/graphics/Bitmap$Config;",
+        ),
+    );
+    asm.const_(8, 2);
+    asm.invoke(
+        "static",
+        method(
+            "Landroid/graphics/Bitmap;",
+            "createBitmap",
+            "Landroid/graphics/Bitmap;",
+            &["I", "I", "Landroid/graphics/Bitmap$Config;"],
+        ),
+        &[8, 4, 0],
+    );
+    asm.move_result(5, true);
+    asm.const_(9, 0);
+    asm.const_(10, 0);
+    asm.label("mac_row");
+    asm.if_cmp("ge", 9, 4, "mac_rows_done");
+    asm.if_cmp("ge", 9, 3, "mac_row_dark");
+    asm.move_(8, 6, false);
+    asm.goto("mac_row_put");
+    asm.label("mac_row_dark");
+    asm.move_(8, 7, false);
+    asm.label("mac_row_put");
+    asm.const_(10, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Bitmap;", "setPixel", "V", &["I", "I", "I"]),
+        &[5, 10, 9, 8],
+    );
+    asm.const_(10, 1);
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Bitmap;", "setPixel", "V", &["I", "I", "I"]),
+        &[5, 10, 9, 8],
+    );
+    asm.const_(10, 1);
+    asm.binop(0x90, 9, 9, 10, "add-int");
+    asm.goto("mac_row");
+    asm.label("mac_rows_done");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[13],
+    );
+    asm.move_result(0, true);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/content/Context;",
+            "getResources",
+            "Landroid/content/res/Resources;",
+            &[],
+        ),
+        &[0],
+    );
+    asm.move_result(0, true);
+    asm.new_instance(1, "Landroid/graphics/drawable/BitmapDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/BitmapDrawable;",
+            "<init>",
+            "V",
+            &[
+                "Landroid/content/res/Resources;",
+                "Landroid/graphics/Bitmap;",
+            ],
+        ),
+        &[1, 0, 5],
+    );
+    asm.sget_object(
+        3,
+        field(
+            "Landroid/graphics/Shader$TileMode;",
+            "REPEAT",
+            "Landroid/graphics/Shader$TileMode;",
+        ),
+    );
+    asm.sget_object(
+        4,
+        field(
+            "Landroid/graphics/Shader$TileMode;",
+            "REPEAT",
+            "Landroid/graphics/Shader$TileMode;",
+        ),
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/BitmapDrawable;",
+            "setTileModeXY",
+            "V",
+            &[
+                "Landroid/graphics/Shader$TileMode;",
+                "Landroid/graphics/Shader$TileMode;",
+            ],
+        ),
+        &[1, 3, 4],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[2, 1],
+    );
+    asm.const_(0, 0x7f0f_00e3);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[13, 0],
+    );
+    asm.move_result(1, true);
+    asm.if_zero("nez", 1, "mac_box_clear");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[13],
+    );
+    asm.move_result(11, true);
+    asm.new_instance(1, "Landroid/view/View;");
+    asm.invoke(
+        "direct",
+        method("Landroid/view/View;", "<init>", "V", &["Landroid/content/Context;"]),
+        &[1, 11],
+    );
+    asm.const_(0, 0x7f0f_00e3);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setId", "V", &["I"]),
+        &[1, 0],
+    );
+    asm.const_(8, 12);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 8],
+    );
+    asm.move_result(10, false);
+    asm.new_instance(3, "Landroid/widget/RelativeLayout$LayoutParams;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "<init>",
+            "V",
+            &["I", "I"],
+        ),
+        &[3, 10, 10],
+    );
+    asm.const_(0, 10);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "addRule",
+            "V",
+            &["I"],
+        ),
+        &[3, 0],
+    );
+    asm.check_cast(13, "Landroid/view/ViewGroup;");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/ViewGroup;",
+            "addView",
+            "V",
+            &["Landroid/view/View;", "Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[13, 1, 3],
+    );
+    asm.const_(0, 0);
+    asm.const_(4, 0);
+    asm.const_(5, 0);
+    asm.goto("mac_box_ready");
+    asm.label("mac_box_clear");
+    asm.const_(0, 0);
+    asm.const_(4, 0);
+    asm.const_(5, 0);
+    asm.label("mac_box_ready");
+    // 0.35rem from the frame, 0.28rem down the bar. Both paths share this.
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[13],
+    );
+    asm.move_result(0, true);
+    asm.const_(8, 6);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[0, 8],
+    );
+    asm.move_result(8, false);
+    asm.const_(5, 3);
+    asm.binop(0x90, 8, 5, 8, "add-int");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingLeft", "I", &[]),
+        &[13],
+    );
+    asm.move_result(3, false);
+    asm.binop(0x91, 3, 8, 3, "sub-int");
+    asm.const_(8, 4);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[0, 8],
+    );
+    asm.move_result(8, false);
+    asm.binop(0x90, 8, 5, 8, "add-int");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingTop", "I", &[]),
+        &[13],
+    );
+    asm.move_result(4, false);
+    asm.binop(0x91, 4, 8, 4, "sub-int");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getLayoutParams",
+            "Landroid/view/ViewGroup$LayoutParams;",
+            &[],
+        ),
+        &[1],
+    );
+    asm.move_result(6, true);
+    asm.check_cast(6, "Landroid/view/ViewGroup$MarginLayoutParams;");
+    asm.const_(5, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/ViewGroup$MarginLayoutParams;",
+            "setMargins",
+            "V",
+            &["I", "I", "I", "I"],
+        ),
+        &[6, 3, 4, 5, 5],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setLayoutParams",
+            "V",
+            &["Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[1, 6],
+    );
+    asm.const_(0, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[1, 0],
+    );
+    asm.new_instance(0, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method("Landroid/graphics/drawable/GradientDrawable;", "<init>", "V", &[]),
+        &[0],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[0, 14],
+    );
+    asm.const_(2, 2);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setStroke",
+            "V",
+            &["I", "I"],
+        ),
+        &[0, 2, 15],
+    );
+    asm.const_(2, 0);
+    asm.unop(0x82, 2, 2, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setCornerRadius",
+            "V",
+            &["F"],
+        ),
+        &[0, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[1, 0],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "bringToFront", "V", &[]),
+        &[1],
+    );
+    asm.ret(0, "void");
+    asm.label("mac_no_view");
+    asm.ret(0, "void");
+    asm.label("mac_no_box");
+    asm.ret(0, "void");
+    asm.label("mac_hid");
+    asm.ret(0, "void");
+    asm.label("mac_no_sill");
+    asm.ret(0, "void");
+    asm.label("mac_no_params");
     asm.ret(0, "void");
 }
 
@@ -15118,6 +34200,27 @@ fn emit_flatten(asm: &mut Asm) {
     );
     asm.move_result(0, true);
     asm.if_zero("eqz", 0, "flat_skip");
+    // Stud, Crest, and Recess leave a colour in this slot. A later bend must keep that frame.
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "getClass", "Ljava/lang/Class;", &[]),
+        &[0],
+    );
+    asm.move_result(1, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Class;", "getName", "Ljava/lang/String;", &[]),
+        &[1],
+    );
+    asm.move_result(1, true);
+    asm.const_string(2, "GradientDrawable");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[1, 2],
+    );
+    asm.move_result(3, false);
+    asm.if_zero("eqz", 3, "flat_keep");
     asm.check_cast(0, "Landroid/graphics/drawable/GradientDrawable;");
     asm.unop(0x82, 2, 11, "int-to-float");
     asm.invoke(
@@ -15161,6 +34264,8 @@ fn emit_flatten(asm: &mut Asm) {
         &[10, 0],
     );
     asm.label("flat_skip");
+    asm.ret(0, "void");
+    asm.label("flat_keep");
     asm.ret(0, "void");
 }
 
@@ -15454,6 +34559,2067 @@ fn mix_toward_black(asm: &mut Asm, channel: u16, dest: u16) {
 }
 
 /// `v14` view, `v15` desk colour. Light at the top, the colour in the middle, dark at the bottom.
+/// A list keeps an 18-pixel gutter. The gutter drawable is what shows between notes.
+fn emit_list_gutter(asm: &mut Asm, view: u16, color: u16, tag: &str) {
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "getClass", "Ljava/lang/Class;", &[]),
+        &[view],
+    );
+    asm.move_result(0, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Class;", "getName", "Ljava/lang/String;", &[]),
+        &[0],
+    );
+    asm.move_result(0, true);
+    asm.const_string(1, "ListView");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[0, 1],
+    );
+    asm.move_result(2, false);
+    asm.if_zero("eqz", 2, &format!("gutter_skip_{tag}"));
+    asm.new_instance(1, "Landroid/graphics/drawable/ColorDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/ColorDrawable;",
+            "<init>",
+            "V",
+            &["I"],
+        ),
+        &[1, color],
+    );
+    asm.move_(3, view, true);
+    asm.check_cast(3, "Landroid/widget/ListView;");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/ListView;",
+            "setDivider",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[3, 1],
+    );
+    asm.label(&format!("gutter_skip_{tag}"));
+}
+
+fn emit_mix(asm: &mut Asm, paper: u16, ink: u16, dest: u16, name: &str) {
+    asm.invoke(
+        "static",
+        method("Landroid/graphics/Color;", name, "I", &["I"]),
+        &[ink],
+    );
+    asm.move_result(dest, false);
+    asm.invoke(
+        "static",
+        method("Landroid/graphics/Color;", name, "I", &["I"]),
+        &[paper],
+    );
+    asm.move_result(0, false);
+    asm.const_(1, 5);
+    asm.binop(0x92, 0, 0, 1, "mul-int");
+    asm.binop(0x90, dest, dest, 0, "add-int");
+    asm.const_(1, 6);
+    asm.binop(0x93, dest, dest, 1, "div-int");
+}
+
+fn emit_pic_clear(asm: &mut Asm, view: u16) {
+    asm.const_(0, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/ImageView;",
+            "setImageDrawable",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[view, 0],
+    );
+    asm.const_(0, 8);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[view, 0],
+    );
+    asm.ret(0, "void");
+}
+
+fn emit_thumb_clear(asm: &mut Asm, view: u16) {
+    asm.const_(0, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setCompoundDrawables",
+            "V",
+            &[
+                "Landroid/graphics/drawable/Drawable;",
+                "Landroid/graphics/drawable/Drawable;",
+                "Landroid/graphics/drawable/Drawable;",
+                "Landroid/graphics/drawable/Drawable;",
+            ],
+        ),
+        &[view, 0, 0, 0, 0],
+    );
+    asm.ret(0, "void");
+}
+
+/// `v15` is the title line of an image row. The photo is the note body.
+fn emit_thumb(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 15, "thumb_view");
+    asm.ret(0, "void");
+    asm.label("thumb_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "getText",
+            "Ljava/lang/CharSequence;",
+            &[],
+        ),
+        &[15],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("eqz", 0, "thumb_notext");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "toString", "Ljava/lang/String;", &[]),
+        &[0],
+    );
+    asm.move_result(7, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[7],
+    );
+    asm.move_result(0, false);
+    asm.if_zero("eqz", 0, "thumb_empty");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[15],
+    );
+    asm.move_result(11, true);
+    asm.const_string(1, "note-");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "concat", "Ljava/lang/String;", &["Ljava/lang/String;"]),
+        &[1, 7],
+    );
+    asm.move_result(1, true);
+    asm.invoke(
+        "static",
+        method(
+            rt,
+            "readText",
+            "Ljava/lang/String;",
+            &["Landroid/content/Context;", "Ljava/lang/String;"],
+        ),
+        &[11, 1],
+    );
+    asm.move_result(7, true);
+    asm.if_zero("eqz", 7, "thumb_empty");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[7],
+    );
+    asm.move_result(0, false);
+    asm.if_zero("eqz", 0, "thumb_empty");
+    asm.new_instance(8, "Landroid/graphics/BitmapFactory$Options;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/BitmapFactory$Options;",
+            "<init>",
+            "V",
+            &[],
+        ),
+        &[8],
+    );
+    asm.const_(1, 1);
+    asm.iput(
+        1,
+        8,
+        field(
+            "Landroid/graphics/BitmapFactory$Options;",
+            "inJustDecodeBounds",
+            "Z",
+        ),
+    );
+    asm.invoke(
+        "static",
+        method(
+            "Landroid/graphics/BitmapFactory;",
+            "decodeFile",
+            "Landroid/graphics/Bitmap;",
+            &[
+                "Ljava/lang/String;",
+                "Landroid/graphics/BitmapFactory$Options;",
+            ],
+        ),
+        &[7, 8],
+    );
+    asm.move_result(0, true);
+    asm.iget(
+        5,
+        8,
+        field("Landroid/graphics/BitmapFactory$Options;", "outWidth", "I"),
+    );
+    asm.iget(
+        6,
+        8,
+        field("Landroid/graphics/BitmapFactory$Options;", "outHeight", "I"),
+    );
+    asm.if_zero("eqz", 5, "thumb_bad");
+    asm.const_(4, 1);
+    asm.label("thumb_fit");
+    asm.const_(1, 160);
+    asm.if_cmp("gt", 5, 1, "thumb_shrink");
+    asm.if_cmp("gt", 6, 1, "thumb_shrink");
+    asm.goto("thumb_load");
+    asm.label("thumb_shrink");
+    asm.const_(1, 2);
+    asm.binop(0x93, 5, 5, 1, "div-int");
+    asm.binop(0x93, 6, 6, 1, "div-int");
+    asm.binop(0x92, 4, 4, 1, "mul-int");
+    asm.const_(1, 32);
+    asm.if_cmp("ge", 4, 1, "thumb_load");
+    asm.goto("thumb_fit");
+    asm.label("thumb_load");
+    asm.iput(
+        4,
+        8,
+        field(
+            "Landroid/graphics/BitmapFactory$Options;",
+            "inSampleSize",
+            "I",
+        ),
+    );
+    asm.const_(1, 0);
+    asm.iput(
+        1,
+        8,
+        field(
+            "Landroid/graphics/BitmapFactory$Options;",
+            "inJustDecodeBounds",
+            "Z",
+        ),
+    );
+    asm.invoke(
+        "static",
+        method(
+            "Landroid/graphics/BitmapFactory;",
+            "decodeFile",
+            "Landroid/graphics/Bitmap;",
+            &[
+                "Ljava/lang/String;",
+                "Landroid/graphics/BitmapFactory$Options;",
+            ],
+        ),
+        &[7, 8],
+    );
+    asm.move_result(9, true);
+    asm.if_zero("eqz", 9, "thumb_bad");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/content/Context;",
+            "getResources",
+            "Landroid/content/res/Resources;",
+            &[],
+        ),
+        &[11],
+    );
+    asm.move_result(0, true);
+    asm.new_instance(1, "Landroid/graphics/drawable/BitmapDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/BitmapDrawable;",
+            "<init>",
+            "V",
+            &[
+                "Landroid/content/res/Resources;",
+                "Landroid/graphics/Bitmap;",
+            ],
+        ),
+        &[1, 0, 9],
+    );
+    asm.const_(2, 48);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 2],
+    );
+    asm.move_result(2, false);
+    asm.const_(3, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/Drawable;",
+            "setBounds",
+            "V",
+            &["I", "I", "I", "I"],
+        ),
+        &[1, 3, 3, 2, 2],
+    );
+    asm.const_(0, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setCompoundDrawables",
+            "V",
+            &[
+                "Landroid/graphics/drawable/Drawable;",
+                "Landroid/graphics/drawable/Drawable;",
+                "Landroid/graphics/drawable/Drawable;",
+                "Landroid/graphics/drawable/Drawable;",
+            ],
+        ),
+        &[15, 1, 0, 0, 0],
+    );
+    asm.const_(0, 8);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(0, false);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setCompoundDrawablePadding",
+            "V",
+            &["I"],
+        ),
+        &[15, 0],
+    );
+    asm.ret(0, "void");
+    asm.label("thumb_bad");
+    emit_thumb_clear(asm, 15);
+    asm.label("thumb_empty");
+    emit_thumb_clear(asm, 15);
+    asm.label("thumb_notext");
+    emit_thumb_clear(asm, 15);
+}
+
+/// `v14` is the image and `v15` is a file path. Large photos are sampled down.
+fn emit_show_pic(asm: &mut Asm) {
+    asm.if_zero("nez", 14, "pic_view");
+    asm.ret(0, "void");
+    asm.label("pic_view");
+    asm.if_zero("eqz", 15, "pic_empty");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[15],
+    );
+    asm.move_result(0, false);
+    asm.if_zero("eqz", 0, "pic_empty");
+    asm.new_instance(8, "Landroid/graphics/BitmapFactory$Options;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/BitmapFactory$Options;",
+            "<init>",
+            "V",
+            &[],
+        ),
+        &[8],
+    );
+    asm.const_(1, 1);
+    asm.iput(
+        1,
+        8,
+        field(
+            "Landroid/graphics/BitmapFactory$Options;",
+            "inJustDecodeBounds",
+            "Z",
+        ),
+    );
+    asm.invoke(
+        "static",
+        method(
+            "Landroid/graphics/BitmapFactory;",
+            "decodeFile",
+            "Landroid/graphics/Bitmap;",
+            &[
+                "Ljava/lang/String;",
+                "Landroid/graphics/BitmapFactory$Options;",
+            ],
+        ),
+        &[15, 8],
+    );
+    asm.move_result(0, true);
+    asm.iget(
+        5,
+        8,
+        field("Landroid/graphics/BitmapFactory$Options;", "outWidth", "I"),
+    );
+    asm.iget(
+        6,
+        8,
+        field("Landroid/graphics/BitmapFactory$Options;", "outHeight", "I"),
+    );
+    asm.if_zero("eqz", 5, "pic_bad");
+    asm.const_(4, 1);
+    asm.label("pic_fit");
+    asm.const_(1, 1080);
+    asm.if_cmp("gt", 5, 1, "pic_shrink");
+    asm.if_cmp("gt", 6, 1, "pic_shrink");
+    asm.goto("pic_load");
+    asm.label("pic_shrink");
+    asm.const_(1, 2);
+    asm.binop(0x93, 5, 5, 1, "div-int");
+    asm.binop(0x93, 6, 6, 1, "div-int");
+    asm.binop(0x92, 4, 4, 1, "mul-int");
+    asm.const_(1, 32);
+    asm.if_cmp("ge", 4, 1, "pic_load");
+    asm.goto("pic_fit");
+    asm.label("pic_load");
+    asm.iput(
+        4,
+        8,
+        field(
+            "Landroid/graphics/BitmapFactory$Options;",
+            "inSampleSize",
+            "I",
+        ),
+    );
+    asm.const_(1, 0);
+    asm.iput(
+        1,
+        8,
+        field(
+            "Landroid/graphics/BitmapFactory$Options;",
+            "inJustDecodeBounds",
+            "Z",
+        ),
+    );
+    asm.invoke(
+        "static",
+        method(
+            "Landroid/graphics/BitmapFactory;",
+            "decodeFile",
+            "Landroid/graphics/Bitmap;",
+            &[
+                "Ljava/lang/String;",
+                "Landroid/graphics/BitmapFactory$Options;",
+            ],
+        ),
+        &[15, 8],
+    );
+    asm.move_result(7, true);
+    asm.if_zero("eqz", 7, "pic_blank");
+    asm.sget_object(
+        1,
+        field(
+            "Landroid/widget/ImageView$ScaleType;",
+            "CENTER_CROP",
+            "Landroid/widget/ImageView$ScaleType;",
+        ),
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/ImageView;",
+            "setScaleType",
+            "V",
+            &["Landroid/widget/ImageView$ScaleType;"],
+        ),
+        &[14, 1],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/ImageView;",
+            "setImageBitmap",
+            "V",
+            &["Landroid/graphics/Bitmap;"],
+        ),
+        &[14, 7],
+    );
+    asm.const_(0, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[14, 0],
+    );
+    asm.ret(0, "void");
+    asm.label("pic_bad");
+    emit_pic_clear(asm, 14);
+    asm.label("pic_blank");
+    emit_pic_clear(asm, 14);
+    asm.label("pic_empty");
+    emit_pic_clear(asm, 14);
+}
+
+/// `v12` view, `v13` kind, `v14` paper, `v15` ink.
+/// Kind 0 is flat. 1–3 are ruled, 4–5 a grid, 6 a falling diagonal, 7 a rising one.
+/// 8 is a close rule (Pocket), 9 a small grid (Dungeon), 10 tavern wood.
+/// 11 is the IRIX wash: one vertical gradient, not a repeating tile.
+fn emit_pattern(asm: &mut Asm, rt: &str) {
+    asm.if_zero("nez", 12, "pat_view");
+    asm.ret(0, "void");
+    asm.label("pat_view");
+    asm.if_zero("nez", 13, "pat_draw");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setBackgroundColor", "V", &["I"]),
+        &[12, 14],
+    );
+    emit_list_gutter(asm, 12, 14, "flat");
+    asm.ret(0, "void");
+    asm.label("pat_draw");
+    emit_mix(asm, 14, 15, 3, "red");
+    emit_mix(asm, 14, 15, 4, "green");
+    emit_mix(asm, 14, 15, 6, "blue");
+    asm.invoke(
+        "static",
+        method("Landroid/graphics/Color;", "rgb", "I", &["I", "I", "I"]),
+        &[3, 4, 6],
+    );
+    asm.move_result(5, false);
+    // Kind 9 is the dungeon grid: 7% gold, not the one-sixth ink mix.
+    asm.const_(1, 9);
+    asm.if_cmp("ne", 13, 1, "pat_mixed");
+    asm.const_(5, 0x12E8_C547u32 as i32 as i64);
+    asm.label("pat_mixed");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[12],
+    );
+    asm.move_result(11, true);
+    asm.const_(0, 24);
+    for (kind, _gap, tag) in [
+        (1i64, 32i64, "32"),
+        (2, 24, "24"),
+        (3, 4, "4"),
+        (4, 48, "48"),
+        (5, 28, "28"),
+        (7, 22, "22"),
+        (8, 3, "3"),
+        (9, 16, "16"),
+        (10, 28, "28w"),
+    ] {
+        asm.const_(1, kind);
+        asm.if_cmp("eq", 13, 1, &format!("pat_gap_{tag}"));
+    }
+    asm.goto("pat_gap");
+    for (gap, tag) in [
+        (32i64, "32"),
+        (24, "24"),
+        (4, "4"),
+        (48, "48"),
+        (28, "28"),
+        (22, "22"),
+        (3, "3"),
+        (16, "16"),
+        (28, "28w"),
+    ] {
+        asm.label(&format!("pat_gap_{tag}"));
+        asm.const_(0, gap);
+        asm.goto("pat_gap");
+    }
+    asm.label("pat_gap");
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(10, false);
+    asm.const_(1, 4);
+    asm.if_cmp("ge", 10, 1, "pat_tile");
+    asm.const_(10, 4);
+    asm.label("pat_tile");
+    asm.sget_object(
+        1,
+        field(
+            "Landroid/graphics/Bitmap$Config;",
+            "ARGB_8888",
+            "Landroid/graphics/Bitmap$Config;",
+        ),
+    );
+    asm.invoke(
+        "static",
+        method(
+            "Landroid/graphics/Bitmap;",
+            "createBitmap",
+            "Landroid/graphics/Bitmap;",
+            &["I", "I", "Landroid/graphics/Bitmap$Config;"],
+        ),
+        &[10, 10, 1],
+    );
+    asm.move_result(9, true);
+    // The paper is painted under the tile, so the lines can slide and a vignette can sit still.
+    asm.const_(1, 11);
+    asm.if_cmp("eq", 13, 1, "pat_wrap");
+    asm.const_(7, 0);
+    asm.const_(1, 4);
+    asm.if_cmp("eq", 13, 1, "pat_grid");
+    asm.const_(1, 5);
+    asm.if_cmp("eq", 13, 1, "pat_grid");
+    asm.const_(1, 9);
+    asm.if_cmp("eq", 13, 1, "pat_grid");
+    asm.const_(1, 10);
+    asm.if_cmp("eq", 13, 1, "pat_wood");
+    asm.const_(1, 6);
+    asm.if_cmp("eq", 13, 1, "pat_down");
+    asm.const_(1, 7);
+    asm.if_cmp("eq", 13, 1, "pat_up");
+    asm.label("pat_rule");
+    // Broadsheet. The website's scroll is a 24px tile: the page, then 1px of
+    // #1A1A1A at 4%. A one-pixel hairline in a clear tile does not show here.
+    asm.const_(1, 2);
+    asm.if_cmp("ne", 13, 1, "pat_hair");
+    asm.const_(7, 0);
+    asm.label("sheet_y");
+    asm.if_cmp("ge", 7, 10, "sheet_ink");
+    asm.const_(8, 0);
+    asm.label("sheet_x");
+    asm.if_cmp("ge", 8, 10, "sheet_next");
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Bitmap;", "setPixel", "V", &["I", "I", "I"]),
+        &[9, 8, 7, 14],
+    );
+    asm.const_(1, 1);
+    asm.binop(0x90, 8, 8, 1, "add-int");
+    asm.goto("sheet_x");
+    asm.label("sheet_next");
+    asm.const_(1, 1);
+    asm.binop(0x90, 7, 7, 1, "add-int");
+    asm.goto("sheet_y");
+    asm.label("sheet_ink");
+    asm.const_(3, 96);
+    asm.const_(4, 104);
+    asm.const_(6, 100);
+    for (name, dest) in [("red", 0u16), ("green", 1), ("blue", 2)] {
+        asm.invoke(
+            "static",
+            method("Landroid/graphics/Color;", name, "I", &["I"]),
+            &[14],
+        );
+        asm.move_result(dest, false);
+        asm.binop(0x92, dest, dest, 3, "mul-int");
+        asm.binop(0x90, dest, dest, 4, "add-int");
+        asm.binop(0x93, dest, dest, 6, "div-int");
+    }
+    asm.invoke(
+        "static",
+        method("Landroid/graphics/Color;", "rgb", "I", &["I", "I", "I"]),
+        &[0, 1, 2],
+    );
+    asm.move_result(5, false);
+    asm.const_(0, 1);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 0],
+    );
+    asm.move_result(6, false);
+    asm.const_(0, 1);
+    asm.if_cmp("ge", 6, 0, "sheet_thick");
+    asm.const_(6, 1);
+    asm.label("sheet_thick");
+    asm.binop(0x91, 7, 10, 6, "sub-int");
+    asm.const_(0, 0);
+    asm.if_cmp("ge", 7, 0, "sheet_row");
+    asm.const_(7, 0);
+    asm.label("sheet_row");
+    asm.if_cmp("ge", 7, 10, "pat_wrap");
+    asm.const_(8, 0);
+    asm.label("sheet_col");
+    asm.if_cmp("ge", 8, 10, "sheet_down");
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Bitmap;", "setPixel", "V", &["I", "I", "I"]),
+        &[9, 8, 7, 5],
+    );
+    asm.const_(1, 1);
+    asm.binop(0x90, 8, 8, 1, "add-int");
+    asm.goto("sheet_col");
+    asm.label("sheet_down");
+    asm.const_(1, 1);
+    asm.binop(0x90, 7, 7, 1, "add-int");
+    asm.goto("sheet_row");
+    asm.label("pat_hair");
+    asm.if_cmp("ge", 7, 10, "pat_wrap");
+    asm.const_(1, 1);
+    asm.binop(0x91, 2, 10, 1, "sub-int");
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Bitmap;", "setPixel", "V", &["I", "I", "I"]),
+        &[9, 7, 2, 5],
+    );
+    asm.const_(1, 1);
+    asm.binop(0x90, 7, 7, 1, "add-int");
+    asm.goto("pat_rule");
+    asm.label("pat_grid");
+    asm.if_cmp("ge", 7, 10, "pat_wrap");
+    asm.const_(1, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Bitmap;", "setPixel", "V", &["I", "I", "I"]),
+        &[9, 7, 1, 5],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Bitmap;", "setPixel", "V", &["I", "I", "I"]),
+        &[9, 1, 7, 5],
+    );
+    asm.const_(1, 1);
+    asm.binop(0x90, 7, 7, 1, "add-int");
+    asm.goto("pat_grid");
+    asm.label("pat_down");
+    asm.if_cmp("ge", 7, 10, "pat_wrap");
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Bitmap;", "setPixel", "V", &["I", "I", "I"]),
+        &[9, 7, 7, 5],
+    );
+    asm.const_(1, 1);
+    asm.binop(0x90, 7, 7, 1, "add-int");
+    asm.goto("pat_down");
+    asm.label("pat_up");
+    asm.if_cmp("ge", 7, 10, "pat_wrap");
+    asm.const_(1, 1);
+    asm.binop(0x91, 2, 10, 7, "sub-int");
+    asm.binop(0x91, 2, 2, 1, "sub-int");
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Bitmap;", "setPixel", "V", &["I", "I", "I"]),
+        &[9, 7, 2, 5],
+    );
+    asm.const_(1, 1);
+    asm.binop(0x90, 7, 7, 1, "add-int");
+    asm.goto("pat_up");
+    // Tavern grain: four bands across a 28-unit tile. #543622, #3a2415, #2a1810, #4a301c.
+    asm.label("pat_wood");
+    asm.const_(7, 0);
+    asm.label("wood_y");
+    asm.if_cmp("ge", 7, 10, "pat_wrap");
+    asm.const_(1, 28);
+    asm.binop(0x92, 0, 7, 1, "mul-int");
+    asm.binop(0x93, 0, 0, 10, "div-int");
+    asm.const_(1, 11);
+    asm.if_cmp("lt", 0, 1, "wood_a");
+    asm.const_(1, 13);
+    asm.if_cmp("lt", 0, 1, "wood_b");
+    asm.const_(1, 15);
+    asm.if_cmp("lt", 0, 1, "wood_c");
+    asm.const_(2, 0xFF4A301C);
+    asm.goto("wood_row");
+    asm.label("wood_a");
+    asm.const_(2, 0xFF543622);
+    asm.goto("wood_row");
+    asm.label("wood_b");
+    asm.const_(2, 0xFF3A2415);
+    asm.goto("wood_row");
+    asm.label("wood_c");
+    asm.const_(2, 0xFF2A1810);
+    asm.label("wood_row");
+    asm.const_(1, 0);
+    asm.label("wood_x");
+    asm.if_cmp("ge", 1, 10, "wood_next");
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Bitmap;", "setPixel", "V", &["I", "I", "I"]),
+        &[9, 1, 7, 2],
+    );
+    asm.const_(0, 1);
+    asm.binop(0x90, 1, 1, 0, "add-int");
+    asm.goto("wood_x");
+    asm.label("wood_next");
+    asm.const_(0, 1);
+    asm.binop(0x90, 7, 7, 0, "add-int");
+    asm.goto("wood_y");
+    asm.label("pat_wrap");
+    let weave = rt.replace("DroideRt", "DroideWeave");
+    asm.new_instance(1, &weave);
+    asm.invoke(
+        "direct",
+        method(&weave, "<init>", "V", &["Landroid/graphics/Bitmap;"]),
+        &[1, 9],
+    );
+    // The dungeon seat stays clear so the page vignette shows between cards.
+    asm.const_(4, 9);
+    asm.if_cmp("ne", 13, 4, "pat_paper");
+    asm.const_(14, 0);
+    asm.label("pat_paper");
+    asm.iput(14, 1, field(&weave, "paper", "I"));
+    asm.const_(2, 0);
+    asm.const_(4, 11);
+    asm.if_cmp("ne", 13, 4, "pat_flag");
+    asm.const_(2, 1);
+    asm.label("pat_flag");
+    asm.iput(2, 1, field(&weave, "wash", "I"));
+    asm.if_zero("eqz", 2, "pat_back");
+    asm.invoke(
+        "virtual",
+        method(&weave, "bindWash", "V", &[]),
+        &[1],
+    );
+    asm.label("pat_back");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[12, 1],
+    );
+    asm.const_(4, 9);
+    asm.if_cmp("ne", 13, 4, "pat_cache");
+    asm.check_cast(12, "Landroid/widget/AbsListView;");
+    asm.const_(4, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/AbsListView;", "setCacheColorHint", "V", &["I"]),
+        &[12, 4],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/AbsListView;",
+            "setScrollingCacheEnabled",
+            "V",
+            &["Z"],
+        ),
+        &[12, 4],
+    );
+    asm.label("pat_cache");
+    asm.const_(4, 0);
+    emit_list_gutter(asm, 12, 4, "rule");
+    asm.ret(0, "void");
+}
+
+/// `v15` is the list. A desk tile remembers how far the first row has moved and
+/// slides by that many pixels. Anything else is left alone.
+fn emit_drift(asm: &mut Asm, rt: &str) {
+    let weave = rt.replace("DroideRt", "DroideWeave");
+    asm.if_zero("nez", 15, "drift_view");
+    asm.ret(0, "void");
+    asm.label("drift_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getBackground",
+            "Landroid/graphics/drawable/Drawable;",
+            &[],
+        ),
+        &[15],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("nez", 0, "drift_bg");
+    asm.ret(0, "void");
+    asm.label("drift_bg");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "getClass", "Ljava/lang/Class;", &[]),
+        &[0],
+    );
+    asm.move_result(1, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Class;", "getName", "Ljava/lang/String;", &[]),
+        &[1],
+    );
+    asm.move_result(1, true);
+    asm.const_string(2, "DroideWeave");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[1, 2],
+    );
+    asm.move_result(3, false);
+    asm.if_zero("nez", 3, "drift_tile");
+    asm.ret(0, "void");
+    asm.label("drift_tile");
+    asm.check_cast(0, &weave);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "getClass", "Ljava/lang/Class;", &[]),
+        &[15],
+    );
+    asm.move_result(1, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Class;", "getName", "Ljava/lang/String;", &[]),
+        &[1],
+    );
+    asm.move_result(1, true);
+    asm.const_string(2, "ListView");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[1, 2],
+    );
+    asm.move_result(3, false);
+    asm.if_zero("nez", 3, "drift_list");
+    asm.ret(0, "void");
+    asm.label("drift_list");
+    asm.check_cast(15, "Landroid/widget/AbsListView;");
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/AdapterView;", "getFirstVisiblePosition", "I", &[]),
+        &[15],
+    );
+    asm.move_result(5, false);
+    asm.const_(2, 0);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/ViewGroup;", "getChildAt", "Landroid/view/View;", &["I"]),
+        &[15, 2],
+    );
+    asm.move_result(2, true);
+    asm.if_zero("nez", 2, "drift_child");
+    asm.ret(0, "void");
+    asm.label("drift_child");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getTop", "I", &[]),
+        &[2],
+    );
+    asm.move_result(3, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getHeight", "I", &[]),
+        &[2],
+    );
+    asm.move_result(4, false);
+    asm.invoke(
+        "virtual",
+        method(&weave, "follow", "V", &["I", "I", "I"]),
+        &[0, 5, 3, 4],
+    );
+    asm.ret(0, "void");
+}
+
+/// Letter spacing for one run. The preview shares the site's text view, so the
+/// view itself cannot carry tracking-wide.
+fn emit_track_class(dex: &mut crate::dex::DexFile, package: &str) {
+    let desc = class_desc(package, "DroideTrack");
+    let mut cls = ClassModel::new(
+        &desc,
+        "Landroid/text/style/MetricAffectingSpan;",
+        ACC_PUBLIC,
+        "DroideTrack",
+    );
+    cls.field("em", "F", ACC_PUBLIC);
+    let mut init = Asm::new();
+    init.invoke(
+        "direct",
+        method("Landroid/text/style/MetricAffectingSpan;", "<init>", "V", &[]),
+        &[2],
+    );
+    init.iput(3, 2, field(&desc, "em", "F"));
+    init.ret(0, "void");
+    cls.method(MethodModel::new(
+        "<init>",
+        "V",
+        vec!["F".into()],
+        ACC_PUBLIC | ACC_CONSTRUCTOR,
+        Some(init),
+        4,
+        2,
+        1,
+    ));
+    let mut draw = Asm::new();
+    emit_track_apply(&mut draw, &desc);
+    cls.method(MethodModel::new(
+        "updateDrawState",
+        "V",
+        vec!["Landroid/text/TextPaint;".into()],
+        ACC_PUBLIC,
+        Some(draw),
+        4,
+        2,
+        2,
+    ));
+    let mut measure = Asm::new();
+    emit_track_apply(&mut measure, &desc);
+    cls.method(MethodModel::new(
+        "updateMeasureState",
+        "V",
+        vec!["Landroid/text/TextPaint;".into()],
+        ACC_PUBLIC,
+        Some(measure),
+        4,
+        2,
+        2,
+    ));
+    dex.add(cls);
+}
+
+/// `v2` is the span, `v3` the paint. The stored em is tracking-wide.
+fn emit_track_apply(asm: &mut Asm, desc: &str) {
+    asm.iget(0, 2, field(desc, "em", "F"));
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Paint;", "setLetterSpacing", "V", &["F"]),
+        &[3, 0],
+    );
+    asm.ret(0, "void");
+}
+
+/// A tiled desk. `follow` adds the pixels the list has moved since the last call.
+/// Page colour, then an ellipse that stays clear until 42% of the way to the corner.
+fn emit_gloom_class(dex: &mut crate::dex::DexFile, package: &str) {
+    let desc = class_desc(package, "DroideGloom");
+    let mut cls = ClassModel::new(&desc, "Landroid/graphics/drawable/Drawable;", ACC_PUBLIC, "DroideGloom");
+    cls.field("paper", "I", ACC_PUBLIC);
+    cls.field("paint", "Landroid/graphics/Paint;", ACC_PUBLIC);
+    cls.field("veil", "Landroid/graphics/RadialGradient;", ACC_PUBLIC);
+    cls.field("matrix", "Landroid/graphics/Matrix;", ACC_PUBLIC);
+    let mut init = Asm::new();
+    init.invoke(
+        "direct",
+        method("Landroid/graphics/drawable/Drawable;", "<init>", "V", &[]),
+        &[14],
+    );
+    init.iput(15, 14, field(&desc, "paper", "I"));
+    init.new_instance(0, "Landroid/graphics/Paint;");
+    init.invoke(
+        "direct",
+        method("Landroid/graphics/Paint;", "<init>", "V", &[]),
+        &[0],
+    );
+    init.iput_obj(0, 14, field(&desc, "paint", "Landroid/graphics/Paint;"));
+    // Unit circle at the origin. Draw stretches it so the corner is the 100% stop.
+    init.const_(8, 2);
+    init.new_array(4, 8, "[I");
+    init.const_(8, 0);
+    init.const_(9, 0);
+    init.aput(9, 4, 8);
+    init.const_(8, 1);
+    init.const_(9, 0x3800_0000u32 as i32 as i64);
+    init.aput(9, 4, 8);
+    init.const_(8, 2);
+    init.new_array(5, 8, "[F");
+    init.const_(8, 42);
+    init.unop(0x82, 8, 8, "int-to-float");
+    init.const_(9, 100);
+    init.unop(0x82, 9, 9, "int-to-float");
+    init.binop(0xA9, 8, 8, 9, "div-float");
+    init.const_(9, 0);
+    init.aput(8, 5, 9);
+    init.const_(8, 1);
+    init.unop(0x82, 8, 8, "int-to-float");
+    init.const_(9, 1);
+    init.aput(8, 5, 9);
+    init.const_(1, 0);
+    init.unop(0x82, 1, 1, "int-to-float");
+    init.const_(2, 0);
+    init.unop(0x82, 2, 2, "int-to-float");
+    init.const_(3, 1);
+    init.unop(0x82, 3, 3, "int-to-float");
+    init.sget_object(
+        6,
+        field(
+            "Landroid/graphics/Shader$TileMode;",
+            "CLAMP",
+            "Landroid/graphics/Shader$TileMode;",
+        ),
+    );
+    init.new_instance(0, "Landroid/graphics/RadialGradient;");
+    init.invoke_range(
+        "direct",
+        method(
+            "Landroid/graphics/RadialGradient;",
+            "<init>",
+            "V",
+            &["F", "F", "F", "[I", "[F", "Landroid/graphics/Shader$TileMode;"],
+        ),
+        0,
+        7,
+    );
+    init.iput_obj(0, 14, field(&desc, "veil", "Landroid/graphics/RadialGradient;"));
+    init.new_instance(1, "Landroid/graphics/Matrix;");
+    init.invoke(
+        "direct",
+        method("Landroid/graphics/Matrix;", "<init>", "V", &[]),
+        &[1],
+    );
+    init.iput_obj(1, 14, field(&desc, "matrix", "Landroid/graphics/Matrix;"));
+    init.ret(0, "void");
+    cls.method(MethodModel::new(
+        "<init>",
+        "V",
+        vec!["I".into()],
+        ACC_PUBLIC | ACC_CONSTRUCTOR,
+        Some(init),
+        16,
+        2,
+        7,
+    ));
+    let mut draw = Asm::new();
+    emit_gloom_draw(&mut draw, &desc);
+    cls.method(MethodModel::new(
+        "draw",
+        "V",
+        vec!["Landroid/graphics/Canvas;".into()],
+        ACC_PUBLIC,
+        Some(draw),
+        16,
+        2,
+        3,
+    ));
+    let mut alpha = Asm::new();
+    alpha.ret(0, "void");
+    cls.method(MethodModel::new(
+        "setAlpha",
+        "V",
+        vec!["I".into()],
+        ACC_PUBLIC,
+        Some(alpha),
+        4,
+        2,
+        0,
+    ));
+    let mut filter = Asm::new();
+    filter.ret(0, "void");
+    cls.method(MethodModel::new(
+        "setColorFilter",
+        "V",
+        vec!["Landroid/graphics/ColorFilter;".into()],
+        ACC_PUBLIC,
+        Some(filter),
+        4,
+        2,
+        0,
+    ));
+    let mut opacity = Asm::new();
+    opacity.const_(0, -3);
+    opacity.ret(0, "int");
+    cls.method(MethodModel::new(
+        "getOpacity",
+        "I",
+        Vec::new(),
+        ACC_PUBLIC,
+        Some(opacity),
+        2,
+        1,
+        0,
+    ));
+    dex.add(cls);
+}
+
+/// `v14` is the gloom, `v15` the canvas. The unit circle is scaled so a corner lands on its rim.
+fn emit_gloom_draw(asm: &mut Asm, desc: &str) {
+    asm.iget_obj(0, 14, field(desc, "paint", "Landroid/graphics/Paint;"));
+    asm.const_(1, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Paint;",
+            "setShader",
+            "Landroid/graphics/Shader;",
+            &["Landroid/graphics/Shader;"],
+        ),
+        &[0, 1],
+    );
+    asm.move_result(2, true);
+    asm.iget(1, 14, field(desc, "paper", "I"));
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Paint;", "setColor", "V", &["I"]),
+        &[0, 1],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/drawable/Drawable;", "getBounds", "Landroid/graphics/Rect;", &[]),
+        &[14],
+    );
+    asm.move_result(1, true);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Canvas;",
+            "drawRect",
+            "V",
+            &["Landroid/graphics/Rect;", "Landroid/graphics/Paint;"],
+        ),
+        &[15, 1, 0],
+    );
+    asm.iget(2, 1, field("Landroid/graphics/Rect;", "left", "I"));
+    asm.iget(3, 1, field("Landroid/graphics/Rect;", "right", "I"));
+    asm.binop(0x91, 2, 3, 2, "sub-int");
+    asm.iget(4, 1, field("Landroid/graphics/Rect;", "top", "I"));
+    asm.iget(5, 1, field("Landroid/graphics/Rect;", "bottom", "I"));
+    asm.binop(0x91, 4, 5, 4, "sub-int");
+    asm.const_(6, 1);
+    asm.if_cmp("lt", 2, 6, "gloom_thin");
+    asm.if_cmp("lt", 4, 6, "gloom_thin");
+    asm.iget(6, 1, field("Landroid/graphics/Rect;", "left", "I"));
+    asm.iget(7, 1, field("Landroid/graphics/Rect;", "right", "I"));
+    asm.binop(0x90, 6, 6, 7, "add-int");
+    asm.const_(7, 2);
+    asm.binop(0x93, 6, 6, 7, "div-int");
+    asm.iget(7, 1, field("Landroid/graphics/Rect;", "top", "I"));
+    asm.iget(8, 1, field("Landroid/graphics/Rect;", "bottom", "I"));
+    asm.binop(0x90, 7, 7, 8, "add-int");
+    asm.const_(8, 2);
+    asm.binop(0x93, 7, 7, 8, "div-int");
+    // 1/sqrt(2) maps the unit circle onto the ellipse through the corners.
+    asm.unop(0x82, 2, 2, "int-to-float");
+    asm.const_(8, 70711);
+    asm.unop(0x82, 8, 8, "int-to-float");
+    asm.binop(0xA8, 2, 2, 8, "mul-float");
+    asm.const_(8, 100000);
+    asm.unop(0x82, 8, 8, "int-to-float");
+    asm.binop(0xA9, 2, 2, 8, "div-float");
+    asm.unop(0x82, 4, 4, "int-to-float");
+    asm.const_(8, 70711);
+    asm.unop(0x82, 8, 8, "int-to-float");
+    asm.binop(0xA8, 4, 4, 8, "mul-float");
+    asm.const_(8, 100000);
+    asm.unop(0x82, 8, 8, "int-to-float");
+    asm.binop(0xA9, 4, 4, 8, "div-float");
+    asm.unop(0x82, 6, 6, "int-to-float");
+    asm.unop(0x82, 7, 7, "int-to-float");
+    asm.iget_obj(0, 14, field(desc, "matrix", "Landroid/graphics/Matrix;"));
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Matrix;", "setScale", "V", &["F", "F"]),
+        &[0, 2, 4],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Matrix;", "postTranslate", "Z", &["F", "F"]),
+        &[0, 6, 7],
+    );
+    asm.move_result(8, false);
+    asm.iget_obj(3, 14, field(desc, "veil", "Landroid/graphics/RadialGradient;"));
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Shader;",
+            "setLocalMatrix",
+            "V",
+            &["Landroid/graphics/Matrix;"],
+        ),
+        &[3, 0],
+    );
+    asm.iget_obj(0, 14, field(desc, "paint", "Landroid/graphics/Paint;"));
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Paint;",
+            "setShader",
+            "Landroid/graphics/Shader;",
+            &["Landroid/graphics/Shader;"],
+        ),
+        &[0, 3],
+    );
+    asm.move_result(2, true);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Canvas;",
+            "drawRect",
+            "V",
+            &["Landroid/graphics/Rect;", "Landroid/graphics/Paint;"],
+        ),
+        &[15, 1, 0],
+    );
+    asm.ret(0, "void");
+    asm.label("gloom_thin");
+    asm.ret(0, "void");
+}
+
+/// `v6` is the activity and `v7` the page colour. Same two views as `page`.
+fn emit_gloom(asm: &mut Asm, rt: &str) {
+    asm.const_(0, 0x0102_0002);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/app/Activity;",
+            "findViewById",
+            "Landroid/view/View;",
+            &["I"],
+        ),
+        &[6, 0],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("eqz", 0, "gloom_content");
+    asm.check_cast(0, "Landroid/view/ViewGroup;");
+    asm.const_(1, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/ViewGroup;",
+            "getChildAt",
+            "Landroid/view/View;",
+            &["I"],
+        ),
+        &[0, 1],
+    );
+    asm.move_result(1, true);
+    asm.if_zero("eqz", 1, "gloom_scroll");
+    asm.invoke(
+        "static",
+        method(rt, "gloomView", "V", &["Landroid/view/View;", "I"]),
+        &[1, 7],
+    );
+    asm.check_cast(1, "Landroid/view/ViewGroup;");
+    asm.const_(0, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/ViewGroup;",
+            "getChildAt",
+            "Landroid/view/View;",
+            &["I"],
+        ),
+        &[1, 0],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("eqz", 0, "gloom_frame");
+    asm.invoke(
+        "static",
+        method(rt, "gloomView", "V", &["Landroid/view/View;", "I"]),
+        &[0, 7],
+    );
+    asm.ret(0, "void");
+    asm.label("gloom_content");
+    asm.ret(0, "void");
+    asm.label("gloom_scroll");
+    asm.ret(0, "void");
+    asm.label("gloom_frame");
+    asm.ret(0, "void");
+}
+
+/// `v6` is the view and `v7` the page colour.
+fn emit_gloom_view(asm: &mut Asm, package: &str) {
+    let gloom = class_desc(package, "DroideGloom");
+    asm.if_zero("nez", 6, "gloom_have");
+    asm.ret(0, "void");
+    asm.label("gloom_have");
+    asm.new_instance(0, &gloom);
+    asm.invoke(
+        "direct",
+        method(&gloom, "<init>", "V", &["I"]),
+        &[0, 7],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[6, 0],
+    );
+    asm.ret(0, "void");
+}
+
+fn emit_weave_class(dex: &mut crate::dex::DexFile, package: &str) {
+    let desc = class_desc(package, "DroideWeave");
+    let mut cls = ClassModel::new(&desc, "Landroid/graphics/drawable/Drawable;", ACC_PUBLIC, "DroideWeave");
+    cls.field("bitmap", "Landroid/graphics/Bitmap;", ACC_PUBLIC);
+    cls.field("paint", "Landroid/graphics/Paint;", ACC_PUBLIC);
+    cls.field("tile", "Landroid/graphics/BitmapShader;", ACC_PUBLIC);
+    cls.field("matrix", "Landroid/graphics/Matrix;", ACC_PUBLIC);
+    cls.field("shift", "I", ACC_PUBLIC);
+    cls.field("lastIndex", "I", ACC_PUBLIC);
+    cls.field("lastTop", "I", ACC_PUBLIC);
+    cls.field("lastHeight", "I", ACC_PUBLIC);
+    cls.field("paper", "I", ACC_PUBLIC);
+    cls.field("veil", "I", ACC_PUBLIC);
+    cls.field("wash", "I", ACC_PUBLIC);
+    cls.field("washTop", "I", ACC_PUBLIC);
+    cls.field("washEnd", "I", ACC_PUBLIC);
+    cls.field(
+        "veilDraw",
+        "Landroid/graphics/drawable/GradientDrawable;",
+        ACC_PUBLIC,
+    );
+    cls.field(
+        "washDraw",
+        "Landroid/graphics/drawable/GradientDrawable;",
+        ACC_PUBLIC,
+    );
+    let mut init = Asm::new();
+    init.invoke(
+        "direct",
+        method("Landroid/graphics/drawable/Drawable;", "<init>", "V", &[]),
+        &[6],
+    );
+    init.new_instance(0, "Landroid/graphics/Paint;");
+    init.invoke(
+        "direct",
+        method("Landroid/graphics/Paint;", "<init>", "V", &[]),
+        &[0],
+    );
+    init.sget_object(
+        1,
+        field(
+            "Landroid/graphics/Shader$TileMode;",
+            "REPEAT",
+            "Landroid/graphics/Shader$TileMode;",
+        ),
+    );
+    init.sget_object(
+        2,
+        field(
+            "Landroid/graphics/Shader$TileMode;",
+            "REPEAT",
+            "Landroid/graphics/Shader$TileMode;",
+        ),
+    );
+    init.new_instance(3, "Landroid/graphics/BitmapShader;");
+    init.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/BitmapShader;",
+            "<init>",
+            "V",
+            &[
+                "Landroid/graphics/Bitmap;",
+                "Landroid/graphics/Shader$TileMode;",
+                "Landroid/graphics/Shader$TileMode;",
+            ],
+        ),
+        &[3, 7, 1, 2],
+    );
+    init.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Paint;",
+            "setShader",
+            "Landroid/graphics/Shader;",
+            &["Landroid/graphics/Shader;"],
+        ),
+        &[0, 3],
+    );
+    init.move_result(1, true);
+    init.iput_obj(0, 6, field(&desc, "paint", "Landroid/graphics/Paint;"));
+    init.iput_obj(7, 6, field(&desc, "bitmap", "Landroid/graphics/Bitmap;"));
+    init.iput_obj(3, 6, field(&desc, "tile", "Landroid/graphics/BitmapShader;"));
+    init.new_instance(1, "Landroid/graphics/Matrix;");
+    init.invoke(
+        "direct",
+        method("Landroid/graphics/Matrix;", "<init>", "V", &[]),
+        &[1],
+    );
+    init.iput_obj(1, 6, field(&desc, "matrix", "Landroid/graphics/Matrix;"));
+    init.const_(0, -1);
+    init.iput(0, 6, field(&desc, "lastIndex", "I"));
+    init.const_(0, 0);
+    init.iput(0, 6, field(&desc, "shift", "I"));
+    init.iput(0, 6, field(&desc, "lastTop", "I"));
+    init.iput(0, 6, field(&desc, "lastHeight", "I"));
+    init.ret(0, "void");
+    cls.method(MethodModel::new(
+        "<init>",
+        "V",
+        vec!["Landroid/graphics/Bitmap;".into()],
+        ACC_PUBLIC | ACC_CONSTRUCTOR,
+        Some(init),
+        8,
+        2,
+        4,
+    ));
+    let mut follow = Asm::new();
+    emit_weave_follow(&mut follow, &desc);
+    cls.method(MethodModel::new(
+        "follow",
+        "V",
+        vec!["I".into(), "I".into(), "I".into()],
+        ACC_PUBLIC,
+        Some(follow),
+        16,
+        4,
+        1,
+    ));
+    let mut wash = Asm::new();
+    emit_weave_bind(&mut wash, &desc);
+    cls.method(MethodModel::new(
+        "bindWash",
+        "V",
+        Vec::new(),
+        ACC_PUBLIC,
+        Some(wash),
+        16,
+        1,
+        4,
+    ));
+    let mut draw = Asm::new();
+    emit_weave_draw(&mut draw, &desc);
+    cls.method(MethodModel::new(
+        "draw",
+        "V",
+        vec!["Landroid/graphics/Canvas;".into()],
+        ACC_PUBLIC,
+        Some(draw),
+        12,
+        2,
+        3,
+    ));
+    let mut alpha = Asm::new();
+    alpha.iget_obj(0, 4, field(&desc, "paint", "Landroid/graphics/Paint;"));
+    alpha.if_zero("eqz", 0, "weave_alpha");
+    alpha.invoke(
+        "virtual",
+        method("Landroid/graphics/Paint;", "setAlpha", "V", &["I"]),
+        &[0, 5],
+    );
+    alpha.label("weave_alpha");
+    alpha.ret(0, "void");
+    cls.method(MethodModel::new(
+        "setAlpha",
+        "V",
+        vec!["I".into()],
+        ACC_PUBLIC,
+        Some(alpha),
+        6,
+        2,
+        2,
+    ));
+    let mut filter = Asm::new();
+    filter.iget_obj(0, 4, field(&desc, "paint", "Landroid/graphics/Paint;"));
+    filter.if_zero("eqz", 0, "weave_filter");
+    filter.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Paint;",
+            "setColorFilter",
+            "Landroid/graphics/ColorFilter;",
+            &["Landroid/graphics/ColorFilter;"],
+        ),
+        &[0, 5],
+    );
+    filter.move_result(1, true);
+    filter.label("weave_filter");
+    filter.ret(0, "void");
+    cls.method(MethodModel::new(
+        "setColorFilter",
+        "V",
+        vec!["Landroid/graphics/ColorFilter;".into()],
+        ACC_PUBLIC,
+        Some(filter),
+        6,
+        2,
+        2,
+    ));
+    let mut opacity = Asm::new();
+    opacity.const_(0, -3);
+    opacity.ret(0, "int");
+    cls.method(MethodModel::new(
+        "getOpacity",
+        "I",
+        Vec::new(),
+        ACC_PUBLIC,
+        Some(opacity),
+        2,
+        1,
+        0,
+    ));
+    dex.add(cls);
+}
+
+/// `v12` tile, `v13` first row, `v14` its top, `v15` its height.
+fn emit_weave_follow(asm: &mut Asm, desc: &str) {
+    asm.iget(0, 12, field(desc, "lastIndex", "I"));
+    asm.const_(1, 0);
+    asm.if_cmp("ge", 0, 1, "weave_move");
+    asm.iput(13, 12, field(desc, "lastIndex", "I"));
+    asm.iput(14, 12, field(desc, "lastTop", "I"));
+    asm.iput(15, 12, field(desc, "lastHeight", "I"));
+    asm.ret(0, "void");
+    asm.label("weave_move");
+    asm.iget(1, 12, field(desc, "lastTop", "I"));
+    asm.iget(2, 12, field(desc, "lastHeight", "I"));
+    asm.if_cmp("eq", 13, 0, "weave_same");
+    asm.const_(4, 1);
+    asm.binop(0x90, 4, 0, 4, "add-int");
+    asm.if_cmp("eq", 13, 4, "weave_down");
+    asm.const_(5, 1);
+    asm.binop(0x91, 5, 0, 5, "sub-int");
+    asm.if_cmp("eq", 13, 5, "weave_up");
+    asm.binop(0x91, 3, 14, 1, "sub-int");
+    asm.binop(0x91, 4, 13, 0, "sub-int");
+    asm.binop(0x92, 4, 2, 4, "mul-int");
+    asm.binop(0x91, 3, 3, 4, "sub-int");
+    asm.goto("weave_add");
+    asm.label("weave_same");
+    asm.binop(0x91, 3, 14, 1, "sub-int");
+    asm.goto("weave_add");
+    asm.label("weave_down");
+    asm.binop(0x91, 3, 14, 2, "sub-int");
+    asm.binop(0x91, 3, 3, 1, "sub-int");
+    asm.goto("weave_add");
+    asm.label("weave_up");
+    asm.binop(0x90, 3, 14, 15, "add-int");
+    asm.binop(0x91, 3, 3, 1, "sub-int");
+    asm.label("weave_add");
+    asm.iget(4, 12, field(desc, "shift", "I"));
+    asm.binop(0x90, 4, 4, 3, "add-int");
+    asm.iput(4, 12, field(desc, "shift", "I"));
+    asm.iput(13, 12, field(desc, "lastIndex", "I"));
+    asm.iput(14, 12, field(desc, "lastTop", "I"));
+    asm.iput(15, 12, field(desc, "lastHeight", "I"));
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/drawable/Drawable;", "invalidateSelf", "V", &[]),
+        &[12],
+    );
+    asm.ret(0, "void");
+}
+
+/// `v10` tile, `v11` canvas. The lines repeat, shifted by the scroll.
+/// The paper, and a vignette, stay with the glass. The IRIX wash scrolls as one gradient.
+fn emit_weave_draw(asm: &mut Asm, desc: &str) {
+    asm.iget_obj(0, 10, field(desc, "bitmap", "Landroid/graphics/Bitmap;"));
+    asm.if_zero("eqz", 0, "weave_blank");
+    asm.iget(1, 10, field(desc, "wash", "I"));
+    asm.const_(2, 0);
+    asm.if_cmp("eq", 1, 2, "weave_tile");
+    emit_weave_scroll(asm, desc);
+    asm.label("weave_tile");
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Bitmap;", "getHeight", "I", &[]),
+        &[0],
+    );
+    asm.move_result(1, false);
+    asm.const_(2, 1);
+    asm.if_cmp("ge", 1, 2, "weave_h");
+    asm.const_(1, 1);
+    asm.label("weave_h");
+    asm.iget(2, 10, field(desc, "shift", "I"));
+    asm.binop(0x94, 3, 2, 1, "rem-int");
+    asm.const_(4, 0);
+    asm.if_cmp("ge", 3, 4, "weave_pos");
+    asm.binop(0x90, 3, 3, 1, "add-int");
+    asm.label("weave_pos");
+    asm.iget_obj(6, 10, field(desc, "matrix", "Landroid/graphics/Matrix;"));
+    asm.move_(5, 3, false);
+    asm.unop(0x82, 5, 5, "int-to-float");
+    asm.const_(4, 0);
+    asm.unop(0x82, 4, 4, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Matrix;", "setTranslate", "V", &["F", "F"]),
+        &[6, 4, 5],
+    );
+    asm.iget_obj(7, 10, field(desc, "tile", "Landroid/graphics/BitmapShader;"));
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Shader;",
+            "setLocalMatrix",
+            "V",
+            &["Landroid/graphics/Matrix;"],
+        ),
+        &[7, 6],
+    );
+    emit_weave_bed(asm, desc);
+    asm.iget_obj(0, 10, field(desc, "paint", "Landroid/graphics/Paint;"));
+    // A clear page colour leaves the paint alpha at 0, which would hide the lines.
+    asm.const_(2, 255);
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Paint;", "setAlpha", "V", &["I"]),
+        &[0, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/drawable/Drawable;", "getBounds", "Landroid/graphics/Rect;", &[]),
+        &[10],
+    );
+    asm.move_result(1, true);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Canvas;",
+            "drawRect",
+            "V",
+            &["Landroid/graphics/Rect;", "Landroid/graphics/Paint;"],
+        ),
+        &[11, 1, 0],
+    );
+    asm.ret(0, "void");
+    asm.label("weave_blank");
+    asm.ret(0, "void");
+}
+
+/// `v15` is the tile. Light, the desk, then dark, the same stops as Shade.
+fn emit_weave_bind(asm: &mut Asm, desc: &str) {
+    asm.iget(6, 15, field(desc, "paper", "I"));
+    for (name, dest) in [("red", 0u16), ("green", 1), ("blue", 2)] {
+        asm.invoke(
+            "static",
+            method("Landroid/graphics/Color;", name, "I", &["I"]),
+            &[6],
+        );
+        asm.move_result(dest, false);
+    }
+    mix_toward_white(asm, 0, 3);
+    mix_toward_white(asm, 1, 4);
+    mix_toward_white(asm, 2, 5);
+    asm.invoke(
+        "static",
+        method("Landroid/graphics/Color;", "rgb", "I", &["I", "I", "I"]),
+        &[3, 4, 5],
+    );
+    asm.move_result(10, false);
+    asm.iput(10, 15, field(desc, "washTop", "I"));
+    mix_toward_black(asm, 0, 3);
+    mix_toward_black(asm, 1, 4);
+    mix_toward_black(asm, 2, 5);
+    asm.invoke(
+        "static",
+        method("Landroid/graphics/Color;", "rgb", "I", &["I", "I", "I"]),
+        &[3, 4, 5],
+    );
+    asm.move_result(11, false);
+    asm.iput(11, 15, field(desc, "washEnd", "I"));
+    asm.const_(0, 3);
+    asm.new_array(1, 0, "[I");
+    asm.const_(0, 0);
+    asm.aput(10, 1, 0);
+    asm.const_(0, 1);
+    asm.aput(6, 1, 0);
+    asm.const_(0, 2);
+    asm.aput(11, 1, 0);
+    asm.new_instance(2, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method("Landroid/graphics/drawable/GradientDrawable;", "<init>", "V", &[]),
+        &[2],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColors",
+            "V",
+            &["[I"],
+        ),
+        &[2, 1],
+    );
+    asm.iput_obj(
+        2,
+        15,
+        field(desc, "washDraw", "Landroid/graphics/drawable/GradientDrawable;"),
+    );
+    asm.ret(0, "void");
+}
+
+/// Wash path of `draw`. The gradient moves with the notes. The colour it leaves behind stays.
+fn emit_weave_scroll(asm: &mut Asm, desc: &str) {
+    asm.iget_obj(
+        0,
+        10,
+        field(desc, "washDraw", "Landroid/graphics/drawable/GradientDrawable;"),
+    );
+    asm.if_zero("nez", 0, "wash_have");
+    asm.ret(0, "void");
+    asm.label("wash_have");
+    asm.iget(1, 10, field(desc, "shift", "I"));
+    asm.const_(2, 0);
+    asm.if_cmp("lt", 1, 2, "wash_end");
+    asm.iget(3, 10, field(desc, "washTop", "I"));
+    asm.goto("wash_fill");
+    asm.label("wash_end");
+    asm.iget(3, 10, field(desc, "washEnd", "I"));
+    asm.label("wash_fill");
+    asm.iget_obj(4, 10, field(desc, "paint", "Landroid/graphics/Paint;"));
+    asm.const_(5, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Paint;",
+            "setShader",
+            "Landroid/graphics/Shader;",
+            &["Landroid/graphics/Shader;"],
+        ),
+        &[4, 5],
+    );
+    asm.move_result(5, true);
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Paint;", "setColor", "V", &["I"]),
+        &[4, 3],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/drawable/Drawable;", "getBounds", "Landroid/graphics/Rect;", &[]),
+        &[10],
+    );
+    asm.move_result(6, true);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Canvas;",
+            "drawRect",
+            "V",
+            &["Landroid/graphics/Rect;", "Landroid/graphics/Paint;"],
+        ),
+        &[11, 6, 4],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Canvas;", "save", "I", &[]),
+        &[11],
+    );
+    asm.move_result(8, false);
+    asm.move_(5, 1, false);
+    asm.unop(0x82, 5, 5, "int-to-float");
+    asm.const_(7, 0);
+    asm.unop(0x82, 7, 7, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Canvas;", "translate", "V", &["F", "F"]),
+        &[11, 7, 5],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/drawable/Drawable;", "setBounds", "V", &["Landroid/graphics/Rect;"]),
+        &[0, 6],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/drawable/Drawable;", "draw", "V", &["Landroid/graphics/Canvas;"]),
+        &[0, 11],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Canvas;", "restore", "V", &[]),
+        &[11],
+    );
+    asm.ret(0, "void");
+}
+
+/// Paper, then the vignette, then the line shader. The vignette is not shifted.
+fn emit_weave_bed(asm: &mut Asm, desc: &str) {
+    asm.iget_obj(0, 10, field(desc, "paint", "Landroid/graphics/Paint;"));
+    asm.const_(1, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Paint;",
+            "setShader",
+            "Landroid/graphics/Shader;",
+            &["Landroid/graphics/Shader;"],
+        ),
+        &[0, 1],
+    );
+    asm.move_result(1, true);
+    asm.iget(2, 10, field(desc, "paper", "I"));
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Paint;", "setColor", "V", &["I"]),
+        &[0, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/drawable/Drawable;", "getBounds", "Landroid/graphics/Rect;", &[]),
+        &[10],
+    );
+    asm.move_result(1, true);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Canvas;",
+            "drawRect",
+            "V",
+            &["Landroid/graphics/Rect;", "Landroid/graphics/Paint;"],
+        ),
+        &[11, 1, 0],
+    );
+    asm.iget(2, 10, field(desc, "veil", "I"));
+    // A missing vignette leaves v3 zero so it can join the drawable.
+    asm.const_(3, 0);
+    asm.if_zero("eqz", 2, "weave_ink");
+    asm.iget_obj(
+        3,
+        10,
+        field(desc, "veilDraw", "Landroid/graphics/drawable/GradientDrawable;"),
+    );
+    asm.if_zero("eqz", 3, "weave_ink");
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/drawable/Drawable;", "getBounds", "Landroid/graphics/Rect;", &[]),
+        &[10],
+    );
+    asm.move_result(1, true);
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/drawable/Drawable;", "setBounds", "V", &["Landroid/graphics/Rect;"]),
+        &[3, 1],
+    );
+    asm.iget(8, 1, field("Landroid/graphics/Rect;", "left", "I"));
+    asm.iget(9, 1, field("Landroid/graphics/Rect;", "right", "I"));
+    asm.binop(0x91, 8, 9, 8, "sub-int");
+    asm.iget(9, 1, field("Landroid/graphics/Rect;", "top", "I"));
+    asm.iget(2, 1, field("Landroid/graphics/Rect;", "bottom", "I"));
+    asm.binop(0x91, 9, 2, 9, "sub-int");
+    asm.if_cmp("ge", 8, 9, "veil_wide");
+    asm.move_(8, 9, false);
+    asm.label("veil_wide");
+    asm.unop(0x82, 8, 8, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setGradientRadius",
+            "V",
+            &["F"],
+        ),
+        &[3, 8],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/drawable/Drawable;", "draw", "V", &["Landroid/graphics/Canvas;"]),
+        &[3, 11],
+    );
+    asm.label("weave_ink");
+    asm.iget_obj(3, 10, field(desc, "tile", "Landroid/graphics/BitmapShader;"));
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Paint;",
+            "setShader",
+            "Landroid/graphics/Shader;",
+            &["Landroid/graphics/Shader;"],
+        ),
+        &[0, 3],
+    );
+    asm.move_result(1, true);
+}
+
+/// `v14` is the list and `v15` the edge colour. Zero clears the vignette.
+fn emit_glass(asm: &mut Asm, rt: &str) {
+    let weave = rt.replace("DroideRt", "DroideWeave");
+    asm.if_zero("nez", 14, "glass_view");
+    asm.ret(0, "void");
+    asm.label("glass_view");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getBackground",
+            "Landroid/graphics/drawable/Drawable;",
+            &[],
+        ),
+        &[14],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("nez", 0, "glass_bg");
+    asm.ret(0, "void");
+    asm.label("glass_bg");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "getClass", "Ljava/lang/Class;", &[]),
+        &[0],
+    );
+    asm.move_result(1, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Class;", "getName", "Ljava/lang/String;", &[]),
+        &[1],
+    );
+    asm.move_result(1, true);
+    asm.const_string(2, "DroideWeave");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[1, 2],
+    );
+    asm.move_result(3, false);
+    asm.if_zero("nez", 3, "glass_tile");
+    asm.ret(0, "void");
+    asm.label("glass_tile");
+    asm.check_cast(0, &weave);
+    asm.iput(15, 0, field(&weave, "veil", "I"));
+    asm.if_zero("nez", 15, "glass_on");
+    asm.const_(1, 0);
+    asm.iput_obj(
+        1,
+        0,
+        field(&weave, "veilDraw", "Landroid/graphics/drawable/GradientDrawable;"),
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/drawable/Drawable;", "invalidateSelf", "V", &[]),
+        &[0],
+    );
+    asm.ret(0, "void");
+    asm.label("glass_on");
+    asm.new_instance(1, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method("Landroid/graphics/drawable/GradientDrawable;", "<init>", "V", &[]),
+        &[1],
+    );
+    asm.const_(2, 1);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setGradientType",
+            "V",
+            &["I"],
+        ),
+        &[1, 2],
+    );
+    asm.const_(2, 3);
+    asm.new_array(3, 2, "[I");
+    asm.const_(2, 0);
+    asm.const_(4, 0);
+    asm.aput(4, 3, 2);
+    asm.const_(2, 1);
+    asm.aput(4, 3, 2);
+    asm.const_(2, 2);
+    asm.aput(15, 3, 2);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColors",
+            "V",
+            &["[I"],
+        ),
+        &[1, 3],
+    );
+    asm.iput_obj(
+        1,
+        0,
+        field(&weave, "veilDraw", "Landroid/graphics/drawable/GradientDrawable;"),
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/drawable/Drawable;", "invalidateSelf", "V", &[]),
+        &[0],
+    );
+    asm.ret(0, "void");
+}
+
 fn emit_shade(asm: &mut Asm) {
     asm.if_zero("nez", 14, "shade_view");
     asm.ret(0, "void");
@@ -15645,6 +36811,2524 @@ fn emit_page(asm: &mut Asm, rt: &str) {
     asm.ret(0, "void");
 }
 
+fn emit_path_pt(asm: &mut Asm, path: u16, x: u16, y: u16, first: bool) {
+    asm.move_(9, x, false);
+    asm.unop(0x82, 9, 9, "int-to-float");
+    asm.move_(10, y, false);
+    asm.unop(0x82, 10, 10, "int-to-float");
+    let name = if first { "moveTo" } else { "lineTo" };
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Path;", name, "V", &["F", "F"]),
+        &[path, 9, 10],
+    );
+}
+
+/// The open cut, inset into the card by `inset`. `v2` width, `v3` height, `v4` top,
+/// `v5` bottom, `v7` the clip edge, `v11` the path. `v0` and `v12` stay put.
+fn emit_step_edge(asm: &mut Asm, card: &str, inset: u16, tag: &str) {
+    let right_top = format!("edge_{tag}_rt");
+    let right_bot = format!("edge_{tag}_rb");
+    let right_full = format!("edge_{tag}_rf");
+    let left = format!("edge_{tag}_l");
+    let left_top = format!("edge_{tag}_lt");
+    let left_bot = format!("edge_{tag}_lb");
+    let left_full = format!("edge_{tag}_lf");
+    let done = format!("edge_{tag}_d");
+    asm.iget(8, 14, field(card, "depth", "I"));
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Path;", "reset", "V", &[]),
+        &[11],
+    );
+    asm.const_(1, 0);
+    asm.if_cmp("lt", 8, 1, &left);
+    asm.binop(0x91, 1, 7, inset, "sub-int");
+    asm.const_(8, 1);
+    asm.if_cmp("le", 4, 8, &right_top);
+    asm.binop(0x91, 8, 4, inset, "sub-int");
+    emit_path_pt(asm, 11, 2, 8, true);
+    emit_path_pt(asm, 11, 1, 8, false);
+    asm.goto(&right_bot);
+    asm.label(&right_top);
+    asm.const_(8, 0);
+    emit_path_pt(asm, 11, 1, 8, true);
+    asm.label(&right_bot);
+    asm.const_(8, 1);
+    asm.binop(0x91, 8, 3, 8, "sub-int");
+    asm.if_cmp("ge", 5, 8, &right_full);
+    asm.binop(0x90, 8, 5, inset, "add-int");
+    emit_path_pt(asm, 11, 1, 8, false);
+    emit_path_pt(asm, 11, 2, 8, false);
+    asm.goto(&done);
+    asm.label(&right_full);
+    emit_path_pt(asm, 11, 1, 3, false);
+    asm.goto(&done);
+    asm.label(&left);
+    asm.binop(0x90, 1, 7, inset, "add-int");
+    asm.const_(8, 1);
+    asm.if_cmp("le", 4, 8, &left_top);
+    asm.binop(0x91, 8, 4, inset, "sub-int");
+    asm.const_(9, 0);
+    emit_path_pt(asm, 11, 9, 8, true);
+    emit_path_pt(asm, 11, 1, 8, false);
+    asm.goto(&left_bot);
+    asm.label(&left_top);
+    asm.const_(8, 0);
+    emit_path_pt(asm, 11, 1, 8, true);
+    asm.label(&left_bot);
+    asm.const_(8, 1);
+    asm.binop(0x91, 8, 3, 8, "sub-int");
+    asm.if_cmp("ge", 5, 8, &left_full);
+    asm.binop(0x90, 8, 5, inset, "add-int");
+    emit_path_pt(asm, 11, 1, 8, false);
+    asm.const_(9, 0);
+    emit_path_pt(asm, 11, 9, 8, false);
+    asm.goto(&done);
+    asm.label(&left_full);
+    emit_path_pt(asm, 11, 1, 3, false);
+    asm.label(&done);
+}
+
+/// One rectangle of the stepped card. `v0` left, `v1` top, `v6` right, `v12` bottom.
+/// `v14` is the card and `v15` the canvas. The save count lands in `v9`.
+fn emit_draw_band(asm: &mut Asm) {
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Canvas;", "save", "I", &[]),
+        &[15],
+    );
+    asm.move_result(9, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Canvas;", "clipRect", "Z", &["I", "I", "I", "I"]),
+        &[15, 0, 1, 6, 12],
+    );
+    asm.move_result(9, false);
+    asm.invoke(
+        "super",
+        method(
+            "Landroid/view/View;",
+            "draw",
+            "V",
+            &["Landroid/graphics/Canvas;"],
+        ),
+        &[14, 15],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Canvas;", "restore", "V", &[]),
+        &[15],
+    );
+}
+
+/// `v14` is the card and `v15` the canvas. Depth is a signed pixel inset.
+/// Positive steps the right edge, negative the left. Zero draws the usual card.
+/// The fill is clipped as rectangles, including the strip above the card where the
+/// kind tab sits, so the tab is not cut off. A software layer would flatten that
+/// strip away, and a concave clip path needs one, so the layer stays off.
+fn emit_plate_bar(
+    asm: &mut Asm,
+    rect: u16,
+    left: u16,
+    top: u16,
+    right: u16,
+    bottom: u16,
+    canvas: u16,
+    paint: u16,
+) {
+    for (name, reg) in [("left", left), ("top", top), ("right", right), ("bottom", bottom)] {
+        asm.iput(reg, rect, field("Landroid/graphics/Rect;", name, "I"));
+    }
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Canvas;",
+            "drawRect",
+            "V",
+            &["Landroid/graphics/Rect;", "Landroid/graphics/Paint;"],
+        ),
+        &[canvas, rect, paint],
+    );
+}
+
+/// Drop a recycled note's foot gap. A heading, period, or Now has no time line.
+/// Every exit zeros v3, v6, and v7. v0, v1, v4, and v5 stay.
+fn emit_clear_foot(asm: &mut Asm, tag: &str) {
+    let miss = format!("cftm{tag}");
+    let none = format!("cftn{tag}");
+    let dirty = format!("cftd{tag}");
+    let clean = format!("cftc{tag}");
+    let out = format!("cfto{tag}");
+    asm.const_(7, 0);
+    asm.const_(2, 0x0102_0015);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[0, 2],
+    );
+    asm.move_result(2, true);
+    asm.if_zero("eqz", 2, &miss);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getLayoutParams",
+            "Landroid/view/ViewGroup$LayoutParams;",
+            &[],
+        ),
+        &[2],
+    );
+    asm.move_result(6, true);
+    asm.if_zero("eqz", 6, &none);
+    asm.check_cast(6, "Landroid/view/ViewGroup$MarginLayoutParams;");
+    asm.iget(3, 6, field("Landroid/view/ViewGroup$MarginLayoutParams;", "topMargin", "I"));
+    asm.if_zero("nez", 3, &dirty);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingTop", "I", &[]),
+        &[2],
+    );
+    asm.move_result(3, false);
+    asm.if_zero("nez", 3, &dirty);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingRight", "I", &[]),
+        &[2],
+    );
+    asm.move_result(3, false);
+    asm.if_zero("eqz", 3, &clean);
+    asm.label(&dirty);
+    asm.const_(3, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/ViewGroup$MarginLayoutParams;",
+            "setMargins",
+            "V",
+            &["I", "I", "I", "I"],
+        ),
+        &[6, 7, 7, 7, 7],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "requestLayout", "V", &[]),
+        &[2],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[2, 7, 7, 7, 7],
+    );
+    asm.label(&clean);
+    asm.const_(3, 0);
+    asm.const_(6, 0);
+    asm.goto(&out);
+    asm.label(&miss);
+    asm.const_(3, 0);
+    asm.const_(6, 0);
+    asm.goto(&out);
+    asm.label(&none);
+    asm.const_(3, 0);
+    asm.const_(6, 0);
+    asm.label(&out);
+}
+
+/// A 1dp hairline across the top of the time line. Zero skips it.
+/// `v14` is the card and `v15` is the canvas. Each early return has its own
+/// label, so a missing line does not join a ref with an int.
+fn emit_draw_seam(asm: &mut Asm, card: &str) {
+    let rt = card.replace("DroideCard", "DroideRt");
+    asm.iget(0, 14, field(card, "seam", "I"));
+    asm.if_zero("eqz", 0, "seam_none");
+    asm.const_(1, 0x0102_0015);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "findViewById", "Landroid/view/View;", &["I"]),
+        &[14, 1],
+    );
+    asm.move_result(1, true);
+    asm.if_zero("eqz", 1, "seam_miss");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getVisibility", "I", &[]),
+        &[1],
+    );
+    asm.move_result(2, false);
+    asm.if_zero("nez", 2, "seam_gone");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getTop", "I", &[]),
+        &[1],
+    );
+    asm.move_result(2, false);
+    asm.const_(3, 0);
+    asm.if_cmp("le", 2, 3, "seam_high");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getLeft", "I", &[]),
+        &[1],
+    );
+    asm.move_result(7, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getRight", "I", &[]),
+        &[1],
+    );
+    asm.move_result(8, false);
+    asm.if_cmp("le", 8, 7, "seam_narrow");
+    asm.iget_obj(4, 14, field(card, "paint", "Landroid/graphics/Paint;"));
+    asm.sget_object(
+        5,
+        field(
+            "Landroid/graphics/Paint$Style;",
+            "FILL",
+            "Landroid/graphics/Paint$Style;",
+        ),
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Paint;",
+            "setStyle",
+            "V",
+            &["Landroid/graphics/Paint$Style;"],
+        ),
+        &[4, 5],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Paint;", "setColor", "V", &["I"]),
+        &[4, 0],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[14],
+    );
+    asm.move_result(5, true);
+    asm.const_(6, 1);
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[5, 6],
+    );
+    asm.move_result(6, false);
+    asm.const_(3, 1);
+    asm.if_cmp("ge", 6, 3, "seam_thick");
+    asm.const_(6, 1);
+    asm.label("seam_thick");
+    asm.binop(0x90, 3, 2, 6, "add-int");
+    asm.new_instance(9, "Landroid/graphics/Rect;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/Rect;",
+            "<init>",
+            "V",
+            &["I", "I", "I", "I"],
+        ),
+        &[9, 7, 2, 8, 3],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Canvas;",
+            "drawRect",
+            "V",
+            &["Landroid/graphics/Rect;", "Landroid/graphics/Paint;"],
+        ),
+        &[15, 9, 4],
+    );
+    asm.ret(0, "void");
+    asm.label("seam_narrow");
+    asm.ret(0, "void");
+    asm.label("seam_high");
+    asm.ret(0, "void");
+    asm.label("seam_gone");
+    asm.ret(0, "void");
+    asm.label("seam_miss");
+    asm.ret(0, "void");
+    asm.label("seam_none");
+    asm.ret(0, "void");
+}
+
+/// A 1dp ink line along the card's bottom edge. Zero skips it.
+/// `v14` is the card and `v15` is the canvas.
+fn emit_draw_foot(asm: &mut Asm, card: &str) {
+    let rt = card.replace("DroideCard", "DroideRt");
+    asm.iget(0, 14, field(card, "foot", "I"));
+    asm.if_zero("eqz", 0, "foot_none");
+    asm.iget_obj(1, 14, field(card, "paint", "Landroid/graphics/Paint;"));
+    asm.sget_object(
+        2,
+        field(
+            "Landroid/graphics/Paint$Style;",
+            "FILL",
+            "Landroid/graphics/Paint$Style;",
+        ),
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Paint;",
+            "setStyle",
+            "V",
+            &["Landroid/graphics/Paint$Style;"],
+        ),
+        &[1, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Paint;", "setColor", "V", &["I"]),
+        &[1, 0],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getWidth", "I", &[]),
+        &[14],
+    );
+    asm.move_result(2, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getHeight", "I", &[]),
+        &[14],
+    );
+    asm.move_result(3, false);
+    // The page gap sits under the face. The rule stops at the face.
+    asm.iget(9, 14, field(card, "seat", "I"));
+    asm.binop(0x91, 3, 3, 9, "sub-int");
+    asm.const_(4, 0);
+    asm.if_cmp("ge", 3, 4, "foot_seat");
+    asm.const_(3, 0);
+    asm.label("foot_seat");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[14],
+    );
+    asm.move_result(8, true);
+    // A year rule stores its thickness here. A note's rule stays one dp.
+    asm.iget(6, 14, field(card, "bar", "I"));
+    asm.const_(9, 0);
+    asm.if_cmp("gt", 6, 9, "foot_thick");
+    asm.const_(9, 1);
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[8, 9],
+    );
+    asm.move_result(6, false);
+    asm.const_(9, 1);
+    asm.if_cmp("ge", 6, 9, "foot_thick");
+    asm.const_(6, 1);
+    asm.label("foot_thick");
+    asm.const_(4, 0);
+    asm.move_(5, 2, false);
+    asm.binop(0x91, 7, 3, 6, "sub-int");
+    asm.const_(9, 0);
+    asm.if_cmp("ge", 7, 9, "foot_top");
+    asm.const_(7, 0);
+    asm.label("foot_top");
+    asm.iget(8, 14, field(card, "depth", "I"));
+    asm.const_(9, 0);
+    asm.const_(10, 0);
+    asm.const_(11, 0);
+    asm.if_cmp("eq", 8, 9, "foot_box");
+    asm.iget(9, 14, field(card, "y1", "I"));
+    asm.const_(10, 1);
+    asm.binop(0x91, 11, 3, 10, "sub-int");
+    asm.if_cmp("ge", 9, 11, "foot_box");
+    asm.const_(9, 0);
+    asm.if_cmp("gt", 8, 9, "foot_right");
+    asm.binop(0x91, 4, 9, 8, "sub-int");
+    asm.goto("foot_box");
+    asm.label("foot_right");
+    asm.binop(0x91, 5, 2, 8, "sub-int");
+    asm.label("foot_box");
+    // The page margin is the rail inset. A deeper button step already ends
+    // further in, so the line keeps the further edge.
+    asm.iget(8, 14, field(card, "rail", "I"));
+    asm.const_(9, 0);
+    asm.if_cmp("le", 8, 9, "foot_rail_left");
+    asm.binop(0x91, 9, 2, 8, "sub-int");
+    asm.if_cmp("le", 5, 9, "foot_rail");
+    asm.move_(5, 9, false);
+    asm.goto("foot_rail");
+    asm.label("foot_rail_left");
+    asm.if_cmp("ge", 8, 9, "foot_rail");
+    asm.const_(9, 0);
+    asm.binop(0x91, 9, 9, 8, "sub-int");
+    asm.if_cmp("ge", 4, 9, "foot_rail");
+    asm.move_(4, 9, false);
+    asm.label("foot_rail");
+    asm.if_cmp("le", 5, 4, "foot_narrow");
+    asm.if_cmp("le", 3, 7, "foot_narrow");
+    asm.new_instance(12, "Landroid/graphics/Rect;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/Rect;",
+            "<init>",
+            "V",
+            &["I", "I", "I", "I"],
+        ),
+        &[12, 4, 7, 5, 3],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Canvas;",
+            "drawRect",
+            "V",
+            &["Landroid/graphics/Rect;", "Landroid/graphics/Paint;"],
+        ),
+        &[15, 12, 1],
+    );
+    asm.ret(0, "void");
+    asm.label("foot_narrow");
+    asm.ret(0, "void");
+    asm.label("foot_none");
+    asm.ret(0, "void");
+}
+
+/// Blueprint title block: 74 by 25, pale rules, bottom-right. `v14` is the card, `v15` the canvas.
+fn emit_draw_plate(asm: &mut Asm, card: &str) {
+    asm.iget(0, 14, field(card, "plate", "I"));
+    asm.if_zero("eqz", 0, "plate_none");
+    asm.iget_obj(1, 14, field(card, "paint", "Landroid/graphics/Paint;"));
+    asm.sget_object(
+        2,
+        field(
+            "Landroid/graphics/Paint$Style;",
+            "FILL",
+            "Landroid/graphics/Paint$Style;",
+        ),
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Paint;",
+            "setStyle",
+            "V",
+            &["Landroid/graphics/Paint$Style;"],
+        ),
+        &[1, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Paint;", "setColor", "V", &["I"]),
+        &[1, 0],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getWidth", "I", &[]),
+        &[14],
+    );
+    asm.move_result(2, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getHeight", "I", &[]),
+        &[14],
+    );
+    asm.move_result(3, false);
+    asm.iget(8, 14, field(card, "seat", "I"));
+    asm.binop(0x91, 3, 3, 8, "sub-int");
+    asm.const_(4, 0);
+    asm.if_cmp("ge", 3, 4, "plate_seat");
+    asm.const_(3, 0);
+    asm.label("plate_seat");
+    asm.move_(6, 2, false);
+    asm.move_(7, 3, false);
+    asm.iget(8, 14, field(card, "depth", "I"));
+    asm.const_(9, 0);
+    asm.const_(10, 0);
+    asm.const_(11, 0);
+    asm.if_cmp("le", 8, 9, "plate_place");
+    asm.iget(9, 14, field(card, "y1", "I"));
+    asm.const_(10, 1);
+    asm.binop(0x91, 11, 3, 10, "sub-int");
+    asm.if_cmp("ge", 9, 11, "plate_place");
+    asm.binop(0x91, 6, 2, 8, "sub-int");
+    asm.label("plate_place");
+    asm.iget(8, 14, field(card, "rail", "I"));
+    asm.const_(9, 0);
+    asm.if_cmp("le", 8, 9, "plate_face");
+    asm.binop(0x91, 9, 2, 8, "sub-int");
+    asm.if_cmp("le", 6, 9, "plate_face");
+    asm.move_(6, 9, false);
+    asm.label("plate_face");
+    asm.const_(8, 74);
+    asm.binop(0x91, 4, 6, 8, "sub-int");
+    asm.const_(8, 25);
+    asm.binop(0x91, 5, 7, 8, "sub-int");
+    asm.const_(8, 0);
+    asm.if_cmp("lt", 4, 8, "plate_narrow");
+    asm.new_instance(12, "Landroid/graphics/Rect;");
+    asm.invoke(
+        "direct",
+        method("Landroid/graphics/Rect;", "<init>", "V", &[]),
+        &[12],
+    );
+    asm.const_(9, 1);
+    asm.binop(0x90, 10, 5, 9, "add-int");
+    emit_plate_bar(asm, 12, 4, 5, 6, 10, 15, 1);
+    asm.binop(0x90, 10, 4, 9, "add-int");
+    emit_plate_bar(asm, 12, 4, 5, 10, 7, 15, 1);
+    asm.binop(0x91, 11, 7, 5, "sub-int");
+    asm.const_(8, 2);
+    asm.binop(0x93, 11, 11, 8, "div-int");
+    asm.binop(0x90, 11, 5, 11, "add-int");
+    asm.binop(0x90, 10, 11, 9, "add-int");
+    emit_plate_bar(asm, 12, 4, 11, 6, 10, 15, 1);
+    asm.binop(0x91, 11, 6, 4, "sub-int");
+    asm.const_(8, 33);
+    asm.binop(0x92, 13, 11, 8, "mul-int");
+    asm.const_(8, 100);
+    asm.binop(0x93, 13, 13, 8, "div-int");
+    asm.binop(0x90, 13, 4, 13, "add-int");
+    asm.binop(0x90, 10, 13, 9, "add-int");
+    emit_plate_bar(asm, 12, 13, 5, 10, 7, 15, 1);
+    asm.const_(8, 66);
+    asm.binop(0x92, 13, 11, 8, "mul-int");
+    asm.const_(8, 100);
+    asm.binop(0x93, 13, 13, 8, "div-int");
+    asm.binop(0x90, 13, 4, 13, "add-int");
+    asm.binop(0x90, 10, 13, 9, "add-int");
+    emit_plate_bar(asm, 12, 13, 5, 10, 7, 15, 1);
+    asm.ret(0, "void");
+    asm.label("plate_narrow");
+    asm.ret(0, "void");
+    asm.label("plate_none");
+    asm.ret(0, "void");
+}
+
+/// One rounded band of the lift, shifted down by `v0`. The face covers the overlap.
+/// `v2` keeps the full length. `v3` is the face bottom, `v4` the top, `v6` the left,
+/// `v7` the right, `v8` the radius, `v9` the paint. `v14` is the card and `v15` the canvas.
+fn emit_shade_band(asm: &mut Asm, card: &str, color: i64) {
+    asm.const_(10, color);
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Paint;", "setColor", "V", &["I"]),
+        &[9, 10],
+    );
+    asm.binop(0x90, 10, 4, 0, "add-int");
+    asm.binop(0x90, 11, 3, 0, "add-int");
+    asm.unop(0x82, 10, 10, "int-to-float");
+    asm.unop(0x82, 11, 11, "int-to-float");
+    asm.unop(0x82, 12, 6, "int-to-float");
+    asm.unop(0x82, 13, 7, "int-to-float");
+    asm.new_instance(1, "Landroid/graphics/RectF;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/RectF;",
+            "<init>",
+            "V",
+            &["F", "F", "F", "F"],
+        ),
+        &[1, 12, 10, 13, 11],
+    );
+    asm.unop(0x82, 10, 8, "int-to-float");
+    asm.iget_obj(11, 14, field(card, "path", "Landroid/graphics/Path;"));
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Path;", "reset", "V", &[]),
+        &[11],
+    );
+    asm.sget_object(
+        12,
+        field(
+            "Landroid/graphics/Path$Direction;",
+            "CW",
+            "Landroid/graphics/Path$Direction;",
+        ),
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Path;",
+            "addRoundRect",
+            "V",
+            &[
+                "Landroid/graphics/RectF;",
+                "F",
+                "F",
+                "Landroid/graphics/Path$Direction;",
+            ],
+        ),
+        &[11, 1, 10, 10, 12],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Canvas;",
+            "drawPath",
+            "V",
+            &["Landroid/graphics/Path;", "Landroid/graphics/Paint;"],
+        ),
+        &[15, 11, 9],
+    );
+}
+
+/// The website lift, drawn in the seat so it does not cover the words.
+/// Four bands step from about 1% at the outer edge to about 4% against the face.
+/// `v14` is the card and `v15` is the canvas.
+fn emit_draw_shade(asm: &mut Asm, card: &str) {
+    asm.iget(0, 14, field(card, "shade", "I"));
+    asm.const_(1, 0);
+    asm.if_cmp("le", 0, 1, "shade_none");
+    asm.iget(1, 14, field(card, "seat", "I"));
+    asm.const_(2, 0);
+    asm.if_cmp("le", 1, 2, "shade_none");
+    asm.if_cmp("le", 0, 1, "shade_fit");
+    asm.move_(0, 1, false);
+    asm.label("shade_fit");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getWidth", "I", &[]),
+        &[14],
+    );
+    asm.move_result(2, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getHeight", "I", &[]),
+        &[14],
+    );
+    asm.move_result(3, false);
+    asm.binop(0x91, 3, 3, 1, "sub-int");
+    asm.const_(1, 0);
+    asm.if_cmp("le", 3, 1, "shade_none");
+    asm.iget(4, 14, field(card, "rise", "I"));
+    asm.if_cmp("le", 3, 4, "shade_none");
+    asm.iget(5, 14, field(card, "rail", "I"));
+    asm.const_(6, 0);
+    asm.move_(7, 2, false);
+    asm.if_cmp("le", 5, 6, "shade_left");
+    asm.binop(0x91, 7, 2, 5, "sub-int");
+    asm.goto("shade_span");
+    asm.label("shade_left");
+    asm.if_cmp("ge", 5, 6, "shade_span");
+    asm.const_(6, 0);
+    asm.binop(0x91, 6, 6, 5, "sub-int");
+    asm.label("shade_span");
+    asm.if_cmp("le", 7, 6, "shade_none");
+    asm.iget(8, 14, field(card, "curve", "I"));
+    asm.iget_obj(9, 14, field(card, "paint", "Landroid/graphics/Paint;"));
+    asm.sget_object(
+        10,
+        field(
+            "Landroid/graphics/Paint$Style;",
+            "FILL",
+            "Landroid/graphics/Paint$Style;",
+        ),
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Paint;",
+            "setStyle",
+            "V",
+            &["Landroid/graphics/Paint$Style;"],
+        ),
+        &[9, 10],
+    );
+    asm.const_(10, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Paint;",
+            "setShader",
+            "Landroid/graphics/Shader;",
+            &["Landroid/graphics/Shader;"],
+        ),
+        &[9, 10],
+    );
+    asm.move_result(10, true);
+    asm.move_(2, 0, false);
+    emit_shade_band(asm, card, 0x031C_1915);
+    asm.const_(1, 3);
+    asm.binop(0x92, 0, 2, 1, "mul-int");
+    asm.const_(1, 4);
+    asm.binop(0x93, 0, 0, 1, "div-int");
+    emit_shade_band(asm, card, 0x021C_1915);
+    asm.const_(1, 2);
+    asm.binop(0x93, 0, 2, 1, "div-int");
+    emit_shade_band(asm, card, 0x021C_1915);
+    asm.const_(1, 4);
+    asm.binop(0x93, 0, 2, 1, "div-int");
+    emit_shade_band(asm, card, 0x031C_1915);
+    asm.ret(0, "void");
+    asm.label("shade_none");
+    asm.ret(0, "void");
+}
+
+/// `v14` is the card and `v15` the canvas. `drop` is the dungeon shadow, in pixels.
+/// Two black strips sit just outside the gold: one along the right, one along the bottom.
+fn emit_draw_drop(asm: &mut Asm, card: &str) {
+    asm.iget(0, 14, field(card, "drop", "I"));
+    asm.if_zero("nez", 0, "drop_on");
+    asm.ret(0, "void");
+    asm.label("drop_on");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getWidth", "I", &[]),
+        &[14],
+    );
+    asm.move_result(1, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getHeight", "I", &[]),
+        &[14],
+    );
+    asm.move_result(2, false);
+    asm.iget(3, 14, field(card, "seat", "I"));
+    asm.iget(4, 14, field(card, "rail", "I"));
+    asm.binop(0x91, 7, 2, 3, "sub-int");
+    asm.const_(8, 0);
+    asm.if_cmp("ge", 7, 8, "drop_bottom");
+    asm.const_(7, 0);
+    asm.label("drop_bottom");
+    asm.const_(5, 0);
+    asm.move_(6, 1, false);
+    asm.if_cmp("le", 4, 8, "drop_left");
+    asm.binop(0x91, 6, 1, 4, "sub-int");
+    asm.goto("drop_side");
+    asm.label("drop_left");
+    asm.if_cmp("ge", 4, 8, "drop_side");
+    asm.binop(0x91, 5, 8, 4, "sub-int");
+    asm.label("drop_side");
+    asm.iget_obj(9, 14, field(card, "paint", "Landroid/graphics/Paint;"));
+    asm.sget_object(
+        10,
+        field(
+            "Landroid/graphics/Paint$Style;",
+            "FILL",
+            "Landroid/graphics/Paint$Style;",
+        ),
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Paint;",
+            "setStyle",
+            "V",
+            &["Landroid/graphics/Paint$Style;"],
+        ),
+        &[9, 10],
+    );
+    asm.const_(10, 0xFF00_0000u32 as i32 as i64);
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Paint;", "setColor", "V", &["I"]),
+        &[9, 10],
+    );
+    asm.const_(10, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Paint;",
+            "setShader",
+            "Landroid/graphics/Shader;",
+            &["Landroid/graphics/Shader;"],
+        ),
+        &[9, 10],
+    );
+    asm.move_result(10, true);
+    // Right strip: from the gold's right edge, 4dp wide, starting one step down.
+    asm.move_(2, 6, false);
+    asm.move_(3, 0, false);
+    asm.binop(0x90, 4, 6, 0, "add-int");
+    asm.binop(0x90, 8, 7, 0, "add-int");
+    asm.new_instance(11, "Landroid/graphics/Rect;");
+    asm.invoke(
+        "direct",
+        method("Landroid/graphics/Rect;", "<init>", "V", &["I", "I", "I", "I"]),
+        &[11, 2, 3, 4, 8],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Canvas;",
+            "drawRect",
+            "V",
+            &["Landroid/graphics/Rect;", "Landroid/graphics/Paint;"],
+        ),
+        &[15, 11, 9],
+    );
+    // Bottom strip: from one step in, under the gold, including the corner.
+    asm.binop(0x90, 2, 5, 0, "add-int");
+    asm.move_(3, 7, false);
+    asm.binop(0x90, 4, 6, 0, "add-int");
+    asm.binop(0x90, 8, 7, 0, "add-int");
+    asm.new_instance(11, "Landroid/graphics/Rect;");
+    asm.invoke(
+        "direct",
+        method("Landroid/graphics/Rect;", "<init>", "V", &["I", "I", "I", "I"]),
+        &[11, 2, 3, 4, 8],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Canvas;",
+            "drawRect",
+            "V",
+            &["Landroid/graphics/Rect;", "Landroid/graphics/Paint;"],
+        ),
+        &[15, 11, 9],
+    );
+    asm.ret(0, "void");
+}
+
+fn emit_card_draw(asm: &mut Asm, card: &str) {
+    asm.iget(8, 14, field(card, "depth", "I"));
+    asm.const_(0, 0);
+    asm.if_cmp("eq", 8, 0, "card_plain");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getWidth", "I", &[]),
+        &[14],
+    );
+    asm.move_result(2, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getHeight", "I", &[]),
+        &[14],
+    );
+    asm.move_result(3, false);
+    asm.iget(1, 14, field(card, "seat", "I"));
+    asm.binop(0x91, 3, 3, 1, "sub-int");
+    asm.if_cmp("ge", 3, 0, "card_seat");
+    asm.const_(3, 0);
+    asm.label("card_seat");
+    asm.const_(1, 2);
+    asm.if_cmp("lt", 2, 1, "card_plain");
+    asm.iget(4, 14, field(card, "y0", "I"));
+    asm.iget(5, 14, field(card, "y1", "I"));
+    asm.if_cmp("ge", 4, 5, "card_plain");
+    asm.if_cmp("gt", 8, 0, "card_abs");
+    asm.binop(0x91, 6, 0, 8, "sub-int");
+    asm.goto("card_depth");
+    asm.label("card_abs");
+    asm.move_(6, 8, false);
+    asm.label("card_depth");
+    asm.const_(1, 8);
+    asm.binop(0x91, 1, 2, 1, "sub-int");
+    asm.if_cmp("le", 6, 1, "card_fit");
+    asm.move_(6, 1, false);
+    asm.label("card_fit");
+    asm.const_(1, 1);
+    asm.if_cmp("le", 6, 1, "card_plain");
+    asm.binop(0x91, 7, 2, 6, "sub-int");
+    asm.if_cmp("gt", 8, 0, "card_inner");
+    asm.move_(7, 6, false);
+    asm.label("card_inner");
+    asm.iget_obj(11, 14, field(card, "path", "Landroid/graphics/Path;"));
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Path;", "reset", "V", &[]),
+        &[11],
+    );
+    asm.const_(0, 0);
+    asm.if_cmp("lt", 8, 0, "card_left");
+    emit_path_pt(asm, 11, 0, 0, true);
+    asm.const_(1, 1);
+    asm.if_cmp("le", 4, 1, "card_right_top");
+    emit_path_pt(asm, 11, 2, 0, false);
+    emit_path_pt(asm, 11, 2, 4, false);
+    emit_path_pt(asm, 11, 7, 4, false);
+    asm.goto("card_right_bot");
+    asm.label("card_right_top");
+    emit_path_pt(asm, 11, 7, 0, false);
+    asm.label("card_right_bot");
+    asm.const_(1, 1);
+    asm.binop(0x91, 1, 3, 1, "sub-int");
+    asm.if_cmp("ge", 5, 1, "card_right_full");
+    emit_path_pt(asm, 11, 7, 5, false);
+    emit_path_pt(asm, 11, 2, 5, false);
+    emit_path_pt(asm, 11, 2, 3, false);
+    asm.goto("card_right_end");
+    asm.label("card_right_full");
+    emit_path_pt(asm, 11, 7, 3, false);
+    asm.label("card_right_end");
+    emit_path_pt(asm, 11, 0, 3, false);
+    asm.goto("card_close");
+    asm.label("card_left");
+    emit_path_pt(asm, 11, 2, 0, true);
+    asm.const_(1, 1);
+    asm.if_cmp("le", 4, 1, "card_left_top");
+    emit_path_pt(asm, 11, 0, 0, false);
+    emit_path_pt(asm, 11, 0, 4, false);
+    emit_path_pt(asm, 11, 7, 4, false);
+    asm.goto("card_left_bot");
+    asm.label("card_left_top");
+    emit_path_pt(asm, 11, 7, 0, false);
+    asm.label("card_left_bot");
+    asm.const_(1, 1);
+    asm.binop(0x91, 1, 3, 1, "sub-int");
+    asm.if_cmp("ge", 5, 1, "card_left_full");
+    emit_path_pt(asm, 11, 7, 5, false);
+    emit_path_pt(asm, 11, 0, 5, false);
+    emit_path_pt(asm, 11, 0, 3, false);
+    asm.goto("card_left_end");
+    asm.label("card_left_full");
+    emit_path_pt(asm, 11, 7, 3, false);
+    asm.label("card_left_end");
+    emit_path_pt(asm, 11, 2, 3, false);
+    asm.label("card_close");
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Path;", "close", "V", &[]),
+        &[11],
+    );
+    asm.iget(0, 14, field(card, "castX", "I"));
+    asm.const_(1, 0);
+    asm.if_cmp("le", 0, 1, "card_clip");
+    asm.iget(1, 14, field(card, "castY", "I"));
+    asm.iget(6, 14, field(card, "castColor", "I"));
+    asm.iget_obj(12, 14, field(card, "paint", "Landroid/graphics/Paint;"));
+    asm.sget_object(
+        9,
+        field(
+            "Landroid/graphics/Paint$Style;",
+            "FILL",
+            "Landroid/graphics/Paint$Style;",
+        ),
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Paint;",
+            "setStyle",
+            "V",
+            &["Landroid/graphics/Paint$Style;"],
+        ),
+        &[12, 9],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Paint;", "setColor", "V", &["I"]),
+        &[12, 6],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Canvas;", "save", "I", &[]),
+        &[15],
+    );
+    asm.move_result(6, false);
+    asm.move_(9, 0, false);
+    asm.unop(0x82, 9, 9, "int-to-float");
+    asm.move_(10, 1, false);
+    asm.unop(0x82, 10, 10, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Canvas;", "translate", "V", &["F", "F"]),
+        &[15, 9, 10],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Canvas;",
+            "drawPath",
+            "V",
+            &["Landroid/graphics/Path;", "Landroid/graphics/Paint;"],
+        ),
+        &[15, 11, 12],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Canvas;", "restore", "V", &[]),
+        &[15],
+    );
+    asm.label("card_clip");
+    // The kind tab is marginTop -38. Height-1 distinguishes a full-height step.
+    asm.const_(0, 1);
+    asm.binop(0x91, 13, 3, 0, "sub-int");
+    asm.const_(9, 1);
+    asm.if_cmp("le", 4, 9, "face_cut");
+    asm.const_(0, 0);
+    asm.const_(1, -38);
+    asm.move_(6, 2, false);
+    asm.move_(12, 4, false);
+    emit_draw_band(asm);
+    asm.move_(1, 4, false);
+    asm.goto("face_mid");
+    asm.label("face_cut");
+    asm.const_(0, 0);
+    asm.const_(1, -38);
+    asm.move_(6, 2, false);
+    asm.const_(9, 0);
+    asm.const_(12, 0);
+    asm.label("face_mid");
+    asm.const_(9, 0);
+    asm.if_cmp("lt", 8, 9, "face_left");
+    asm.const_(0, 0);
+    asm.move_(6, 7, false);
+    asm.goto("face_span");
+    asm.label("face_left");
+    asm.move_(0, 7, false);
+    asm.move_(6, 2, false);
+    asm.label("face_span");
+    asm.if_cmp("ge", 5, 13, "face_tall");
+    asm.move_(12, 5, false);
+    asm.goto("face_body");
+    asm.label("face_tall");
+    asm.move_(12, 3, false);
+    asm.label("face_body");
+    emit_draw_band(asm);
+    asm.if_cmp("ge", 5, 13, "face_done");
+    asm.const_(0, 0);
+    asm.move_(1, 5, false);
+    asm.move_(6, 2, false);
+    asm.move_(12, 3, false);
+    emit_draw_band(asm);
+    asm.label("face_done");
+    // The stroke path still wants v9 as a float and v12 as the paint.
+    asm.iget_obj(12, 14, field(card, "paint", "Landroid/graphics/Paint;"));
+    asm.const_(9, 0);
+    asm.unop(0x82, 9, 9, "int-to-float");
+    asm.iget(0, 14, field(card, "rulePx", "I"));
+    asm.const_(1, 0);
+    asm.if_cmp("le", 0, 1, "card_ret");
+    asm.iget_obj(12, 14, field(card, "paint", "Landroid/graphics/Paint;"));
+    asm.sget_object(
+        1,
+        field(
+            "Landroid/graphics/Paint$Style;",
+            "STROKE",
+            "Landroid/graphics/Paint$Style;",
+        ),
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Paint;",
+            "setStyle",
+            "V",
+            &["Landroid/graphics/Paint$Style;"],
+        ),
+        &[12, 1],
+    );
+    asm.iget(1, 14, field(card, "ruleColor", "I"));
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Paint;", "setColor", "V", &["I"]),
+        &[12, 1],
+    );
+    asm.move_(9, 0, false);
+    asm.unop(0x82, 9, 9, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Paint;", "setStrokeWidth", "V", &["F"]),
+        &[12, 9],
+    );
+    asm.const_(1, 2);
+    asm.binop(0x93, 6, 0, 1, "div-int");
+    asm.iget(1, 14, field(card, "castX", "I"));
+    asm.const_(8, 0);
+    asm.if_cmp("le", 1, 8, "card_rule");
+    asm.const_(8, 2);
+    asm.binop(0x93, 1, 1, 8, "div-int");
+    asm.binop(0x90, 6, 6, 1, "add-int");
+    asm.label("card_rule");
+    emit_step_edge(asm, card, 6, "out");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Canvas;",
+            "drawPath",
+            "V",
+            &["Landroid/graphics/Path;", "Landroid/graphics/Paint;"],
+        ),
+        &[15, 11, 12],
+    );
+    asm.iget(1, 14, field(card, "castX", "I"));
+    asm.const_(8, 0);
+    asm.if_cmp("le", 1, 8, "card_ret");
+    asm.binop(0x90, 6, 6, 0, "add-int");
+    asm.binop(0x90, 6, 6, 0, "add-int");
+    emit_step_edge(asm, card, 6, "in");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Canvas;",
+            "drawPath",
+            "V",
+            &["Landroid/graphics/Path;", "Landroid/graphics/Paint;"],
+        ),
+        &[15, 11, 12],
+    );
+    asm.goto("card_ret");
+    asm.label("card_plain");
+    asm.invoke(
+        "virtual",
+        method(&card, "drawShade", "V", &["Landroid/graphics/Canvas;"]),
+        &[14, 15],
+    );
+    asm.invoke(
+        "super",
+        method(
+            "Landroid/view/View;",
+            "draw",
+            "V",
+            &["Landroid/graphics/Canvas;"],
+        ),
+        &[14, 15],
+    );
+    asm.invoke(
+        "virtual",
+        method(&card, "drawDrop", "V", &["Landroid/graphics/Canvas;"]),
+        &[14, 15],
+    );
+    asm.label("card_ret");
+    asm.invoke(
+        "virtual",
+        method(&card, "drawPlate", "V", &["Landroid/graphics/Canvas;"]),
+        &[14, 15],
+    );
+    asm.invoke(
+        "virtual",
+        method(&card, "drawFoot", "V", &["Landroid/graphics/Canvas;"]),
+        &[14, 15],
+    );
+    asm.invoke(
+        "virtual",
+        method(&card, "drawSeam", "V", &["Landroid/graphics/Canvas;"]),
+        &[14, 15],
+    );
+    // A catalog card draws a 2px red line under the top border. Zero skips it.
+    asm.iget(0, 14, field(card, "lip", "I"));
+    asm.if_zero("eqz", 0, "card_nolip");
+    asm.iget_obj(1, 14, field(card, "paint", "Landroid/graphics/Paint;"));
+    asm.sget_object(
+        2,
+        field(
+            "Landroid/graphics/Paint$Style;",
+            "FILL",
+            "Landroid/graphics/Paint$Style;",
+        ),
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Paint;",
+            "setStyle",
+            "V",
+            &["Landroid/graphics/Paint$Style;"],
+        ),
+        &[1, 2],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Paint;", "setColor", "V", &["I"]),
+        &[1, 0],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getWidth", "I", &[]),
+        &[14],
+    );
+    asm.move_result(2, false);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[14],
+    );
+    asm.move_result(6, true);
+    asm.const_(3, 1);
+    asm.invoke(
+        "static",
+        method(
+            &card.replace("DroideCard", "DroideRt"),
+            "dp",
+            "I",
+            &["Landroid/content/Context;", "I"],
+        ),
+        &[6, 3],
+    );
+    asm.move_result(3, false);
+    asm.binop(0x91, 4, 2, 3, "sub-int");
+    asm.const_(8, 0);
+    asm.iget(5, 14, field(card, "depth", "I"));
+    asm.const_(6, 0);
+    asm.if_cmp("eq", 5, 6, "lip_box");
+    asm.iget(6, 14, field(card, "y0", "I"));
+    asm.const_(8, 1);
+    asm.if_cmp("gt", 6, 8, "lip_box");
+    asm.const_(6, 0);
+    asm.if_cmp("gt", 5, 6, "lip_right");
+    asm.binop(0x91, 3, 6, 5, "sub-int");
+    asm.const_(6, 1);
+    asm.binop(0x90, 3, 3, 6, "add-int");
+    asm.goto("lip_box");
+    asm.label("lip_right");
+    asm.binop(0x91, 4, 2, 5, "sub-int");
+    asm.const_(6, 1);
+    asm.binop(0x91, 4, 4, 6, "sub-int");
+    asm.label("lip_box");
+    asm.if_cmp("le", 4, 3, "card_noline");
+    // The page margin is the rail inset. A deeper button step already ends
+    // further in, so the line keeps the further edge.
+    asm.iget(6, 14, field(card, "rail", "I"));
+    asm.const_(8, 0);
+    asm.if_cmp("le", 6, 8, "lip_rail_left");
+    asm.binop(0x91, 8, 2, 6, "sub-int");
+    asm.if_cmp("le", 4, 8, "lip_rail");
+    asm.move_(4, 8, false);
+    asm.goto("lip_rail");
+    asm.label("lip_rail_left");
+    asm.if_cmp("ge", 6, 8, "lip_rail");
+    asm.const_(8, 0);
+    asm.binop(0x91, 8, 8, 6, "sub-int");
+    asm.if_cmp("ge", 3, 8, "lip_rail");
+    asm.move_(3, 8, false);
+    asm.label("lip_rail");
+    asm.if_cmp("le", 4, 3, "card_noline");
+    // Zero keeps the catalog line on the top edge. A broadsheet month stores the
+    // margin, and the line starts there. A catalog card stores the tab strip.
+    asm.iget(5, 14, field(card, "rise", "I"));
+    asm.const_(6, 0);
+    asm.if_cmp("le", 5, 6, "lip_flat");
+    asm.move_(8, 5, false);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[14],
+    );
+    asm.move_result(6, true);
+    asm.const_(0, 2);
+    asm.invoke(
+        "static",
+        method(
+            &card.replace("DroideCard", "DroideRt"),
+            "dp",
+            "I",
+            &["Landroid/content/Context;", "I"],
+        ),
+        &[6, 0],
+    );
+    asm.move_result(6, false);
+    asm.binop(0x90, 5, 5, 6, "add-int");
+    asm.goto("lip_rect");
+    asm.label("lip_flat");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[14],
+    );
+    asm.move_result(6, true);
+    asm.const_(0, 1);
+    asm.invoke(
+        "static",
+        method(
+            &card.replace("DroideCard", "DroideRt"),
+            "dp",
+            "I",
+            &["Landroid/content/Context;", "I"],
+        ),
+        &[6, 0],
+    );
+    asm.move_result(8, false);
+    asm.const_(0, 2);
+    asm.invoke(
+        "static",
+        method(
+            &card.replace("DroideCard", "DroideRt"),
+            "dp",
+            "I",
+            &["Landroid/content/Context;", "I"],
+        ),
+        &[6, 0],
+    );
+    asm.move_result(6, false);
+    asm.binop(0x90, 5, 8, 6, "add-int");
+    asm.label("lip_rect");
+    asm.new_instance(6, "Landroid/graphics/Rect;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/Rect;",
+            "<init>",
+            "V",
+            &["I", "I", "I", "I"],
+        ),
+        &[6, 3, 8, 4, 5],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/Canvas;",
+            "drawRect",
+            "V",
+            &["Landroid/graphics/Rect;", "Landroid/graphics/Paint;"],
+        ),
+        &[15, 6, 1],
+    );
+    asm.ret(0, "void");
+    asm.label("card_noline");
+    asm.ret(0, "void");
+    asm.label("card_nolip");
+    asm.ret(0, "void");
+}
+
+/// `v10` is the card and `v11` is the context. The title sits at the top.
+/// A link address sits under the title, and the time sits under that address.
+/// A hidden address is skipped, so the time returns to the title.
+fn emit_card_init(asm: &mut Asm, desc: &str, prose: &str) {
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/widget/RelativeLayout;",
+            "<init>",
+            "V",
+            &["Landroid/content/Context;"],
+        ),
+        &[10, 11],
+    );
+    asm.new_instance(0, "Landroid/graphics/Path;");
+    asm.invoke(
+        "direct",
+        method("Landroid/graphics/Path;", "<init>", "V", &[]),
+        &[0],
+    );
+    asm.iput_obj(0, 10, field(desc, "path", "Landroid/graphics/Path;"));
+    asm.new_instance(0, "Landroid/graphics/Paint;");
+    asm.invoke(
+        "direct",
+        method("Landroid/graphics/Paint;", "<init>", "V", &[]),
+        &[0],
+    );
+    asm.const_(1, 1);
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Paint;", "setAntiAlias", "V", &["Z"]),
+        &[0, 1],
+    );
+    asm.iput_obj(0, 10, field(desc, "paint", "Landroid/graphics/Paint;"));
+    emit_card_line(asm, 0x0102_0014, 0, prose);
+    emit_card_address(asm, desc);
+    emit_card_line(asm, 0x0102_0015, ID_ADDRESS, "Landroid/widget/TextView;");
+    asm.ret(0, "void");
+}
+
+/// The boxed address under a link preview. It starts hidden. `v0` is the view
+/// and `v11` is the context. 8dp above it is the website's gap-2. The fill and
+/// the stroke are painted later, once the scheme is known.
+fn emit_card_address(asm: &mut Asm, desc: &str) {
+    let rt = desc.replace("DroideCard", "DroideRt");
+    asm.new_instance(0, "Landroid/widget/TextView;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/widget/TextView;",
+            "<init>",
+            "V",
+            &["Landroid/content/Context;"],
+        ),
+        &[0, 11],
+    );
+    asm.const_(1, ID_ADDRESS);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setId", "V", &["I"]),
+        &[0, 1],
+    );
+    asm.new_instance(2, "Landroid/widget/RelativeLayout$LayoutParams;");
+    asm.const_(1, -1);
+    asm.const_(3, -2);
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "<init>",
+            "V",
+            &["I", "I"],
+        ),
+        &[2, 1, 3],
+    );
+    asm.const_(1, 3);
+    asm.const_(3, 0x0102_0014);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "addRule",
+            "V",
+            &["I", "I"],
+        ),
+        &[2, 1, 3],
+    );
+    asm.const_(1, 8);
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 1],
+    );
+    asm.move_result(1, false);
+    asm.iput(
+        1,
+        2,
+        field("Landroid/view/ViewGroup$MarginLayoutParams;", "topMargin", "I"),
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/ViewGroup;",
+            "addView",
+            "V",
+            &["Landroid/view/View;", "Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[10, 0, 2],
+    );
+    asm.const_(1, 8);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setVisibility", "V", &["I"]),
+        &[0, 1],
+    );
+    asm.const_(3, 8);
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 3],
+    );
+    asm.move_result(3, false);
+    asm.const_(4, 6);
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 4],
+    );
+    asm.move_result(4, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setPadding", "V", &["I", "I", "I", "I"]),
+        &[0, 3, 4, 3, 4],
+    );
+    asm.const_(1, 12);
+    asm.unop(0x82, 1, 1, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "setTextSize", "V", &["F"]),
+        &[0, 1],
+    );
+    asm.sget_object(
+        1,
+        field(
+            "Landroid/graphics/Typeface;",
+            "MONOSPACE",
+            "Landroid/graphics/Typeface;",
+        ),
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "setTypeface",
+            "V",
+            &["Landroid/graphics/Typeface;"],
+        ),
+        &[0, 1],
+    );
+    asm.new_instance(1, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "<init>",
+            "V",
+            &[],
+        ),
+        &[1],
+    );
+    asm.const_(3, 6);
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 3],
+    );
+    asm.move_result(3, false);
+    asm.unop(0x82, 3, 3, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setCornerRadius",
+            "V",
+            &["F"],
+        ),
+        &[1, 3],
+    );
+    asm.const_(3, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[1, 3],
+    );
+    asm.const_(4, 1);
+    asm.invoke(
+        "static",
+        method(&rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[11, 4],
+    );
+    asm.move_result(4, false);
+    asm.const_(3, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setStroke",
+            "V",
+            &["I", "I"],
+        ),
+        &[1, 4, 3],
+    );
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setBackground",
+            "V",
+            &["Landroid/graphics/drawable/Drawable;"],
+        ),
+        &[0, 1],
+    );
+}
+
+fn emit_card_line(asm: &mut Asm, id: i64, anchor: i64, kind: &str) {
+    asm.new_instance(0, kind);
+    asm.invoke(
+        "direct",
+        method(kind, "<init>", "V", &["Landroid/content/Context;"]),
+        &[0, 11],
+    );
+    asm.const_(1, id);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "setId", "V", &["I"]),
+        &[0, 1],
+    );
+    asm.new_instance(2, "Landroid/widget/RelativeLayout$LayoutParams;");
+    asm.const_(1, -1);
+    asm.const_(3, -2);
+    asm.invoke(
+        "direct",
+        method(
+            "Landroid/widget/RelativeLayout$LayoutParams;",
+            "<init>",
+            "V",
+            &["I", "I"],
+        ),
+        &[2, 1, 3],
+    );
+    if anchor != 0 {
+        asm.const_(1, 3);
+        asm.const_(3, anchor);
+        asm.invoke(
+            "virtual",
+            method(
+                "Landroid/widget/RelativeLayout$LayoutParams;",
+                "addRule",
+                "V",
+                &["I", "I"],
+            ),
+            &[2, 1, 3],
+        );
+    } else {
+        asm.const_(1, 10);
+        asm.invoke(
+            "virtual",
+            method(
+                "Landroid/widget/RelativeLayout$LayoutParams;",
+                "addRule",
+                "V",
+                &["I"],
+            ),
+            &[2, 1],
+        );
+    }
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/ViewGroup;",
+            "addView",
+            "V",
+            &["Landroid/view/View;", "Landroid/view/ViewGroup$LayoutParams;"],
+        ),
+        &[10, 0, 2],
+    );
+}
+
+/// `v7` is the card. A stepped plaque hides its rectangular shadow so the
+/// offset block can follow the cut. Clearing the step puts that colour back.
+fn emit_hide_cast(asm: &mut Asm, card: &str) {
+    asm.iget(0, 7, field(card, "castX", "I"));
+    asm.const_(1, 0);
+    asm.if_cmp("gt", 0, 1, "hide_on");
+    asm.ret(0, "void");
+    asm.label("hide_on");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getBackground",
+            "Landroid/graphics/drawable/Drawable;",
+            &[],
+        ),
+        &[7],
+    );
+    asm.move_result(0, true);
+    asm.if_zero("nez", 0, "hide_bg");
+    asm.ret(0, "void");
+    asm.label("hide_bg");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "getClass", "Ljava/lang/Class;", &[]),
+        &[0],
+    );
+    asm.move_result(2, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Class;", "getName", "Ljava/lang/String;", &[]),
+        &[2],
+    );
+    asm.move_result(2, true);
+    asm.const_string(3, "LayerDrawable");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[2, 3],
+    );
+    asm.move_result(1, false);
+    asm.if_zero("nez", 1, "hide_layer");
+    asm.ret(0, "void");
+    asm.label("hide_layer");
+    asm.check_cast(0, "Landroid/graphics/drawable/LayerDrawable;");
+    asm.const_(1, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/LayerDrawable;",
+            "getDrawable",
+            "Landroid/graphics/drawable/Drawable;",
+            &["I"],
+        ),
+        &[0, 1],
+    );
+    asm.move_result(2, true);
+    asm.if_zero("nez", 2, "hide_draw");
+    asm.ret(0, "void");
+    asm.label("hide_draw");
+    // A heading's page colour is wrapped so the row gap stays transparent.
+    // That layer is not the plaque's fill. Leave it alone.
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "getClass", "Ljava/lang/Class;", &[]),
+        &[2],
+    );
+    asm.move_result(4, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Class;", "getName", "Ljava/lang/String;", &[]),
+        &[4],
+    );
+    asm.move_result(4, true);
+    asm.const_string(5, "GradientDrawable");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "endsWith", "Z", &["Ljava/lang/String;"]),
+        &[4, 5],
+    );
+    asm.move_result(1, false);
+    asm.if_zero("nez", 1, "hide_fill");
+    asm.ret(0, "void");
+    asm.label("hide_fill");
+    asm.check_cast(2, "Landroid/graphics/drawable/GradientDrawable;");
+    asm.iget(1, 7, field(card, "depth", "I"));
+    asm.const_(3, 0);
+    asm.if_cmp("eq", 1, 3, "hide_restore");
+    asm.const_(1, 0);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[2, 1],
+    );
+    asm.ret(0, "void");
+    asm.label("hide_restore");
+    asm.iget(1, 7, field(card, "castColor", "I"));
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/graphics/drawable/GradientDrawable;",
+            "setColor",
+            "V",
+            &["I"],
+        ),
+        &[2, 1],
+    );
+    asm.ret(0, "void");
+}
+
+/// The title. A stepped card indents the lines that cross the cut, instead of
+/// clipping the glyphs. The height stays the unindented measurement, so extra
+/// lines disappear at the bottom.
+fn emit_prose_class(dex: &mut crate::dex::DexFile, package: &str) {
+    let desc = class_desc(package, "DroideProse");
+    let rt = class_desc(package, "DroideRt");
+    let mut cls = ClassModel::new(&desc, "Landroid/widget/TextView;", ACC_PUBLIC, "DroideProse");
+    cls.field("bow", "I", ACC_PUBLIC);
+    cls.field("bowTop", "I", ACC_PUBLIC);
+    cls.field("bowBot", "I", ACC_PUBLIC);
+    cls.field("bowRight", "I", ACC_PUBLIC);
+    let mut init = Asm::new();
+    init.invoke(
+        "direct",
+        method(
+            "Landroid/widget/TextView;",
+            "<init>",
+            "V",
+            &["Landroid/content/Context;"],
+        ),
+        &[0, 1],
+    );
+    init.ret(0, "void");
+    cls.method(MethodModel::new(
+        "<init>",
+        "V",
+        vec!["Landroid/content/Context;".into()],
+        ACC_PUBLIC | ACC_CONSTRUCTOR,
+        Some(init),
+        2,
+        2,
+        2,
+    ));
+    let mut bow = Asm::new();
+    emit_prose_bow(&mut bow, &desc, &rt);
+    cls.method(MethodModel::new(
+        "setBow",
+        "V",
+        vec!["I".into(), "I".into(), "I".into()],
+        ACC_PUBLIC,
+        Some(bow),
+        16,
+        4,
+        2,
+    ));
+    let mut draw = Asm::new();
+    emit_prose_draw(&mut draw, &desc);
+    cls.method(MethodModel::new(
+        "onDraw",
+        "V",
+        vec!["Landroid/graphics/Canvas;".into()],
+        ACC_PUBLIC,
+        Some(draw),
+        16,
+        2,
+        5,
+    ));
+    dex.add(cls);
+}
+
+/// `v12` is the prose, `v13` the signed depth, `v14` and `v15` the overlap in
+/// the card. The bow is as wide as that step, the same width the site floats
+/// inside the prose, plus the 0.4rem kept beside it.
+fn emit_prose_bow(asm: &mut Asm, prose: &str, rt: &str) {
+    asm.const_(0, 0);
+    asm.if_cmp("eq", 13, 0, "bow_off");
+    asm.const_(9, 0);
+    asm.if_cmp("gt", 13, 9, "bow_abs");
+    asm.unop(0x7B, 8, 13, "neg-int");
+    asm.const_(11, 0);
+    asm.goto("bow_side");
+    asm.label("bow_abs");
+    asm.move_(8, 13, false);
+    asm.const_(11, 1);
+    asm.label("bow_side");
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getWidth", "I", &[]),
+        &[12],
+    );
+    asm.move_result(7, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingLeft", "I", &[]),
+        &[12],
+    );
+    asm.move_result(5, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingRight", "I", &[]),
+        &[12],
+    );
+    asm.move_result(6, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getTop", "I", &[]),
+        &[12],
+    );
+    asm.move_result(4, false);
+    asm.const_(9, 1);
+    asm.if_cmp("lt", 8, 9, "bow_off");
+    asm.binop(0x91, 7, 7, 5, "sub-int");
+    asm.binop(0x91, 7, 7, 6, "sub-int");
+    asm.const_(9, 8);
+    asm.binop(0x91, 7, 7, 9, "sub-int");
+    asm.const_(9, 1);
+    asm.if_cmp("le", 7, 9, "bow_off");
+    asm.if_cmp("le", 8, 7, "bow_room");
+    asm.move_(8, 7, false);
+    asm.label("bow_room");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "getContext",
+            "Landroid/content/Context;",
+            &[],
+        ),
+        &[12],
+    );
+    asm.move_result(9, true);
+    asm.if_zero("eqz", 9, "bow_px");
+    asm.const_(10, 6);
+    asm.invoke(
+        "static",
+        method(rt, "dp", "I", &["Landroid/content/Context;", "I"]),
+        &[9, 10],
+    );
+    asm.move_result(10, false);
+    asm.goto("bow_add");
+    asm.label("bow_px");
+    asm.const_(10, 6);
+    asm.label("bow_add");
+    asm.binop(0x90, 8, 8, 10, "add-int");
+    asm.if_cmp("le", 8, 7, "bow_fit");
+    asm.move_(8, 7, false);
+    asm.label("bow_fit");
+    asm.binop(0x91, 14, 14, 4, "sub-int");
+    asm.binop(0x91, 15, 15, 4, "sub-int");
+    asm.binop(0x91, 10, 15, 14, "sub-int");
+    asm.const_(9, 1);
+    asm.if_cmp("lt", 10, 9, "bow_off");
+    asm.iput(8, 12, field(prose, "bow", "I"));
+    asm.iput(14, 12, field(prose, "bowTop", "I"));
+    asm.iput(15, 12, field(prose, "bowBot", "I"));
+    asm.iput(11, 12, field(prose, "bowRight", "I"));
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "invalidate", "V", &[]),
+        &[12],
+    );
+    asm.ret(0, "void");
+    asm.label("bow_off");
+    asm.const_(10, 0);
+    asm.iput(10, 12, field(prose, "bow", "I"));
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "invalidate", "V", &[]),
+        &[12],
+    );
+    asm.ret(0, "void");
+}
+
+fn prose_plain(asm: &mut Asm) {
+    asm.invoke(
+        "super",
+        method(
+            "Landroid/widget/TextView;",
+            "onDraw",
+            "V",
+            &["Landroid/graphics/Canvas;"],
+        ),
+        &[14, 15],
+    );
+    asm.ret(0, "void");
+}
+
+/// `v14` is the prose and `v15` the canvas. Lines whose band crosses the cut
+/// are indented. The last indent is 0 unless the cut runs through the last
+/// line, because a short array repeats its last value.
+fn emit_prose_draw(asm: &mut Asm, prose: &str) {
+    asm.iget(7, 14, field(prose, "bow", "I"));
+    asm.const_(0, 0);
+    asm.if_cmp("gt", 7, 0, "prose_live");
+    prose_plain(asm);
+    asm.label("prose_live");
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "getLayout", "Landroid/text/Layout;", &[]),
+        &[14],
+    );
+    asm.move_result(8, true);
+    asm.if_zero("nez", 8, "prose_laid");
+    prose_plain(asm);
+    asm.label("prose_laid");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "getText",
+            "Ljava/lang/CharSequence;",
+            &[],
+        ),
+        &[14],
+    );
+    asm.move_result(1, true);
+    asm.if_zero("nez", 1, "prose_words");
+    prose_plain(asm);
+    asm.label("prose_words");
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/Object;", "toString", "Ljava/lang/String;", &[]),
+        &[1],
+    );
+    asm.move_result(1, true);
+    asm.invoke(
+        "virtual",
+        method("Ljava/lang/String;", "length", "I", &[]),
+        &[1],
+    );
+    asm.move_result(2, false);
+    asm.const_(0, 0);
+    asm.if_cmp("lt", 0, 2, "prose_len");
+    prose_plain(asm);
+    asm.label("prose_len");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/TextView;",
+            "getPaint",
+            "Landroid/text/TextPaint;",
+            &[],
+        ),
+        &[14],
+    );
+    asm.move_result(3, true);
+    asm.invoke(
+        "virtual",
+        method("Landroid/text/Layout;", "getWidth", "I", &[]),
+        &[8],
+    );
+    asm.move_result(4, false);
+    asm.const_(0, 1);
+    asm.if_cmp("ge", 4, 0, "prose_wide");
+    prose_plain(asm);
+    asm.label("prose_wide");
+    asm.invoke(
+        "virtual",
+        method("Landroid/text/Layout;", "getLineCount", "I", &[]),
+        &[8],
+    );
+    asm.move_result(9, false);
+    asm.const_(0, 1);
+    asm.if_cmp("ge", 9, 0, "prose_lines");
+    prose_plain(asm);
+    asm.label("prose_lines");
+    asm.iget(12, 14, field(prose, "bowTop", "I"));
+    asm.iget(13, 14, field(prose, "bowBot", "I"));
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingTop", "I", &[]),
+        &[14],
+    );
+    asm.move_result(0, false);
+    asm.binop(0x91, 12, 12, 0, "sub-int");
+    asm.binop(0x91, 13, 13, 0, "sub-int");
+    asm.new_array(10, 9, "[I");
+    asm.new_array(11, 9, "[I");
+    asm.const_(6, 0);
+    asm.label("prose_line");
+    asm.if_cmp("ge", 6, 9, "prose_build");
+    asm.invoke(
+        "virtual",
+        method("Landroid/text/Layout;", "getLineTop", "I", &["I"]),
+        &[8, 6],
+    );
+    asm.move_result(0, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/text/Layout;", "getLineBottom", "I", &["I"]),
+        &[8, 6],
+    );
+    asm.move_result(5, false);
+    asm.if_cmp("le", 5, 12, "prose_skip");
+    asm.if_cmp("ge", 0, 13, "prose_skip");
+    asm.iget(0, 14, field(prose, "bowRight", "I"));
+    asm.const_(5, 0);
+    asm.if_cmp("ne", 0, 5, "prose_right");
+    asm.aput(7, 10, 6);
+    asm.goto("prose_skip");
+    asm.label("prose_right");
+    asm.aput(7, 11, 6);
+    asm.label("prose_skip");
+    asm.const_(0, 1);
+    asm.binop(0x90, 6, 6, 0, "add-int");
+    asm.goto("prose_line");
+    asm.label("prose_build");
+    asm.const_(0, 0);
+    asm.invoke(
+        "static",
+        method(
+            "Landroid/text/StaticLayout$Builder;",
+            "obtain",
+            "Landroid/text/StaticLayout$Builder;",
+            &[
+                "Ljava/lang/CharSequence;",
+                "I",
+                "I",
+                "Landroid/text/TextPaint;",
+                "I",
+            ],
+        ),
+        &[1, 0, 2, 3, 4],
+    );
+    asm.move_result(8, true);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/text/StaticLayout$Builder;",
+            "setIndents",
+            "Landroid/text/StaticLayout$Builder;",
+            &["[I", "[I"],
+        ),
+        &[8, 10, 11],
+    );
+    asm.move_result(8, true);
+    asm.invoke(
+        "virtual",
+        method("Landroid/widget/TextView;", "getMaxLines", "I", &[]),
+        &[14],
+    );
+    asm.move_result(0, false);
+    asm.const_(5, 0);
+    asm.if_cmp("le", 0, 5, "prose_built");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/text/StaticLayout$Builder;",
+            "setMaxLines",
+            "Landroid/text/StaticLayout$Builder;",
+            &["I"],
+        ),
+        &[8, 0],
+    );
+    asm.move_result(8, true);
+    asm.label("prose_built");
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/text/StaticLayout$Builder;",
+            "build",
+            "Landroid/text/StaticLayout;",
+            &[],
+        ),
+        &[8],
+    );
+    asm.move_result(8, true);
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Canvas;", "save", "I", &[]),
+        &[15],
+    );
+    asm.move_result(0, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingLeft", "I", &[]),
+        &[14],
+    );
+    asm.move_result(5, false);
+    asm.invoke(
+        "virtual",
+        method("Landroid/view/View;", "getPaddingTop", "I", &[]),
+        &[14],
+    );
+    asm.move_result(6, false);
+    asm.unop(0x82, 5, 5, "int-to-float");
+    asm.unop(0x82, 6, 6, "int-to-float");
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Canvas;", "translate", "V", &["F", "F"]),
+        &[15, 5, 6],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/text/Layout;", "draw", "V", &["Landroid/graphics/Canvas;"]),
+        &[8, 15],
+    );
+    asm.invoke(
+        "virtual",
+        method("Landroid/graphics/Canvas;", "restore", "V", &[]),
+        &[15],
+    );
+    asm.ret(0, "void");
+}
+
+fn emit_card_class(dex: &mut crate::dex::DexFile, package: &str) {
+    let desc = class_desc(package, "DroideCard");
+    let mut cls = ClassModel::new(
+        &desc,
+        "Landroid/widget/RelativeLayout;",
+        ACC_PUBLIC,
+        "DroideCard",
+    );
+    cls.field("depth", "I", ACC_PUBLIC);
+    cls.field("y0", "I", ACC_PUBLIC);
+    cls.field("y1", "I", ACC_PUBLIC);
+    cls.field("path", "Landroid/graphics/Path;", ACC_PUBLIC);
+    cls.field("paint", "Landroid/graphics/Paint;", ACC_PUBLIC);
+    cls.field("ruleColor", "I", ACC_PUBLIC);
+    cls.field("rulePx", "I", ACC_PUBLIC);
+    cls.field("lip", "I", ACC_PUBLIC);
+    cls.field("rise", "I", ACC_PUBLIC);
+    cls.field("seat", "I", ACC_PUBLIC);
+    cls.field("rail", "I", ACC_PUBLIC);
+    cls.field("shade", "I", ACC_PUBLIC);
+    cls.field("curve", "I", ACC_PUBLIC);
+    cls.field("seam", "I", ACC_PUBLIC);
+    cls.field("foot", "I", ACC_PUBLIC);
+    cls.field("bar", "I", ACC_PUBLIC);
+    cls.field("plate", "I", ACC_PUBLIC);
+    cls.field("castColor", "I", ACC_PUBLIC);
+    cls.field("castX", "I", ACC_PUBLIC);
+    cls.field("castY", "I", ACC_PUBLIC);
+    cls.field("drop", "I", ACC_PUBLIC);
+    cls.field("glowFrom", "I", ACC_PUBLIC);
+    cls.field("glowTo", "I", ACC_PUBLIC);
+    cls.field("glowInk", "I", ACC_PUBLIC);
+    cls.field("glowRun", "Landroid/animation/ValueAnimator;", ACC_PUBLIC);
+    let prose = class_desc(package, "DroideProse");
+    let mut init = Asm::new();
+    emit_card_init(&mut init, &desc, &prose);
+    cls.method(MethodModel::new(
+        "<init>",
+        "V",
+        vec!["Landroid/content/Context;".into()],
+        ACC_PUBLIC | ACC_CONSTRUCTOR,
+        Some(init),
+        12,
+        2,
+        5,
+    ));
+    let mut rule = Asm::new();
+    rule.iput(6, 5, field(&desc, "ruleColor", "I"));
+    rule.iput(7, 5, field(&desc, "rulePx", "I"));
+    rule.ret(0, "void");
+    cls.method(MethodModel::new(
+        "setRule",
+        "V",
+        vec!["I".into(), "I".into()],
+        ACC_PUBLIC,
+        Some(rule),
+        8,
+        3,
+        0,
+    ));
+    let mut lip = Asm::new();
+    lip.iput(7, 6, field(&desc, "lip", "I"));
+    lip.invoke(
+        "virtual",
+        method("Landroid/view/View;", "invalidate", "V", &[]),
+        &[6],
+    );
+    lip.ret(0, "void");
+    cls.method(MethodModel::new(
+        "setLip",
+        "V",
+        vec!["I".into()],
+        ACC_PUBLIC,
+        Some(lip),
+        8,
+        2,
+        1,
+    ));
+    let mut plate = Asm::new();
+    plate.iput(7, 6, field(&desc, "plate", "I"));
+    plate.invoke(
+        "virtual",
+        method("Landroid/view/View;", "invalidate", "V", &[]),
+        &[6],
+    );
+    plate.ret(0, "void");
+    cls.method(MethodModel::new(
+        "setPlate",
+        "V",
+        vec!["I".into()],
+        ACC_PUBLIC,
+        Some(plate),
+        8,
+        2,
+        1,
+    ));
+    let mut foot = Asm::new();
+    foot.iput(7, 6, field(&desc, "foot", "I"));
+    foot.invoke(
+        "virtual",
+        method("Landroid/view/View;", "invalidate", "V", &[]),
+        &[6],
+    );
+    foot.ret(0, "void");
+    cls.method(MethodModel::new(
+        "setFoot",
+        "V",
+        vec!["I".into()],
+        ACC_PUBLIC,
+        Some(foot),
+        8,
+        2,
+        1,
+    ));
+    let mut bar = Asm::new();
+    bar.iput(7, 6, field(&desc, "bar", "I"));
+    bar.invoke(
+        "virtual",
+        method("Landroid/view/View;", "invalidate", "V", &[]),
+        &[6],
+    );
+    bar.ret(0, "void");
+    cls.method(MethodModel::new(
+        "setBar",
+        "V",
+        vec!["I".into()],
+        ACC_PUBLIC,
+        Some(bar),
+        8,
+        2,
+        1,
+    ));
+    let mut rise = Asm::new();
+    rise.iput(7, 6, field(&desc, "rise", "I"));
+    rise.invoke(
+        "virtual",
+        method("Landroid/view/View;", "invalidate", "V", &[]),
+        &[6],
+    );
+    rise.ret(0, "void");
+    cls.method(MethodModel::new(
+        "setRise",
+        "V",
+        vec!["I".into()],
+        ACC_PUBLIC,
+        Some(rise),
+        8,
+        2,
+        1,
+    ));
+    let mut shade = Asm::new();
+    shade.iput(6, 5, field(&desc, "shade", "I"));
+    shade.iput(7, 5, field(&desc, "curve", "I"));
+    shade.ret(0, "void");
+    cls.method(MethodModel::new(
+        "setShade",
+        "V",
+        vec!["I".into(), "I".into()],
+        ACC_PUBLIC,
+        Some(shade),
+        8,
+        3,
+        0,
+    ));
+    let mut seam = Asm::new();
+    seam.iput(7, 6, field(&desc, "seam", "I"));
+    seam.ret(0, "void");
+    cls.method(MethodModel::new(
+        "setSeam",
+        "V",
+        vec!["I".into()],
+        ACC_PUBLIC,
+        Some(seam),
+        8,
+        2,
+        0,
+    ));
+    let mut draw_shade = Asm::new();
+    emit_draw_shade(&mut draw_shade, &desc);
+    cls.method(MethodModel::new(
+        "drawShade",
+        "V",
+        vec!["Landroid/graphics/Canvas;".into()],
+        ACC_PUBLIC,
+        Some(draw_shade),
+        16,
+        2,
+        5,
+    ));
+    let mut draw_foot = Asm::new();
+    emit_draw_foot(&mut draw_foot, &desc);
+    cls.method(MethodModel::new(
+        "drawFoot",
+        "V",
+        vec!["Landroid/graphics/Canvas;".into()],
+        ACC_PUBLIC,
+        Some(draw_foot),
+        16,
+        2,
+        5,
+    ));
+    let mut draw_seam = Asm::new();
+    emit_draw_seam(&mut draw_seam, &desc);
+    cls.method(MethodModel::new(
+        "drawSeam",
+        "V",
+        vec!["Landroid/graphics/Canvas;".into()],
+        ACC_PUBLIC,
+        Some(draw_seam),
+        16,
+        2,
+        5,
+    ));
+    let mut draw_plate = Asm::new();
+    emit_draw_plate(&mut draw_plate, &desc);
+    cls.method(MethodModel::new(
+        "drawPlate",
+        "V",
+        vec!["Landroid/graphics/Canvas;".into()],
+        ACC_PUBLIC,
+        Some(draw_plate),
+        16,
+        2,
+        3,
+    ));
+    let mut cast = Asm::new();
+    cast.iput(5, 4, field(&desc, "castColor", "I"));
+    cast.iput(6, 4, field(&desc, "castX", "I"));
+    cast.iput(7, 4, field(&desc, "castY", "I"));
+    cast.ret(0, "void");
+    cls.method(MethodModel::new(
+        "setCast",
+        "V",
+        vec!["I".into(), "I".into(), "I".into()],
+        ACC_PUBLIC,
+        Some(cast),
+        8,
+        4,
+        0,
+    ));
+    let mut hide = Asm::new();
+    emit_hide_cast(&mut hide, &desc);
+    cls.method(MethodModel::new(
+        "hideCast",
+        "V",
+        Vec::new(),
+        ACC_PUBLIC,
+        Some(hide),
+        8,
+        1,
+        2,
+    ));
+    let mut notch = Asm::new();
+    notch.iput(5, 4, field(&desc, "depth", "I"));
+    notch.iput(6, 4, field(&desc, "y0", "I"));
+    notch.iput(7, 4, field(&desc, "y1", "I"));
+    notch.invoke(
+        "virtual",
+        method(&desc, "hideCast", "V", &[]),
+        &[4],
+    );
+    // No software layer. Its bitmap is the view bounds, which cuts off the tab above the card.
+    notch.const_(0, 0);
+    notch.const_(1, 0);
+    notch.invoke(
+        "virtual",
+        method(
+            "Landroid/view/View;",
+            "setLayerType",
+            "V",
+            &["I", "Landroid/graphics/Paint;"],
+        ),
+        &[4, 0, 1],
+    );
+    notch.invoke(
+        "virtual",
+        method("Landroid/view/View;", "invalidate", "V", &[]),
+        &[4],
+    );
+    notch.ret(0, "void");
+    cls.method(MethodModel::new(
+        "setNotch",
+        "V",
+        vec!["I".into(), "I".into(), "I".into()],
+        ACC_PUBLIC,
+        Some(notch),
+        8,
+        4,
+        3,
+    ));
+    let mut glow = Asm::new();
+    emit_set_glow(&mut glow, &desc, &class_desc(package, "DroideRt"));
+    cls.method(MethodModel::new(
+        "setGlow",
+        "V",
+        vec!["I".into()],
+        ACC_PUBLIC,
+        Some(glow),
+        16,
+        2,
+        4,
+    ));
+    let mut draw_drop = Asm::new();
+    emit_draw_drop(&mut draw_drop, &desc);
+    cls.method(MethodModel::new(
+        "drawDrop",
+        "V",
+        vec!["Landroid/graphics/Canvas;".into()],
+        ACC_PUBLIC,
+        Some(draw_drop),
+        16,
+        2,
+        5,
+    ));
+    let mut draw = Asm::new();
+    emit_card_draw(&mut draw, &desc);
+    cls.method(MethodModel::new(
+        "draw",
+        "V",
+        vec!["Landroid/graphics/Canvas;".into()],
+        ACC_PUBLIC,
+        Some(draw),
+        16,
+        2,
+        5,
+    ));
+    dex.add(cls);
+}
+
 fn emit_rows_class(dex: &mut crate::dex::DexFile, package: &str) {
     let desc = class_desc(package, "DroideRows");
     let mut cls = ClassModel::new(&desc, "Landroid/widget/ArrayAdapter;", ACC_PUBLIC, "DroideRows");
@@ -15657,6 +39341,13 @@ fn emit_rows_class(dex: &mut crate::dex::DexFile, package: &str) {
     cls.field("bend", "I", ACC_PUBLIC);
     cls.field("rule", "I", ACC_PUBLIC);
     cls.field("shade", "I", ACC_PUBLIC);
+    cls.field("accent", "I", ACC_PUBLIC);
+    cls.field("weight", "I", ACC_PUBLIC);
+    cls.field("face", "I", ACC_PUBLIC);
+    cls.field("chrome", "I", ACC_PUBLIC);
+    cls.field("key", "I", ACC_PUBLIC);
+    cls.field("hand", "I", ACC_PUBLIC);
+    cls.field("plain", "I", ACC_PUBLIC);
     cls.field("picked", "Ljava/lang/String;", ACC_PUBLIC);
     let mut init = Asm::new();
     emit_rows_init(&mut init, &desc);
@@ -15735,7 +39426,8 @@ fn emit_set_spinner(asm: &mut Asm) {
     asm.move_result(0, true);
     asm.label("lines_ready");
     asm.check_cast(0, "[Ljava/lang/Object;");
-    asm.const_(2, 0x01090003);
+    // simple_spinner_item (0x01090008) is one line. simple_list_item_1 wraps.
+    asm.const_(2, 0x01090008);
     asm.new_instance(1, "Landroid/widget/ArrayAdapter;");
     asm.invoke(
         "direct",
@@ -15750,6 +39442,18 @@ fn emit_set_spinner(asm: &mut Asm) {
             ],
         ),
         &[1, 6, 2, 0],
+    );
+    // simple_spinner_dropdown_item (0x01090009) is the open list.
+    asm.const_(2, 0x01090009);
+    asm.invoke(
+        "virtual",
+        method(
+            "Landroid/widget/ArrayAdapter;",
+            "setDropDownViewResource",
+            "V",
+            &["I"],
+        ),
+        &[1, 2],
     );
     asm.invoke(
         "virtual",
